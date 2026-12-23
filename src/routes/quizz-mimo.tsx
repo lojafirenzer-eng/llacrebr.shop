@@ -44,6 +44,7 @@ import {
   type ShippingMethodId,
 } from "@/lib/cart";
 import { absUrl } from "@/lib/site-url";
+import { trackXAddToCart } from "@/lib/x-events";
 
 export const Route = createFileRoute("/quizz-mimo")({
   head: () => ({
@@ -61,8 +62,8 @@ export const Route = createFileRoute("/quizz-mimo")({
           "Experiência consultiva Lacrê: encontre seu sabor ideal de morango lacrente com chocolate, monte seu mix de 3 pacotes e finalize no Pix ou no cartão.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: absUrl("/lacre/embalagens/linha-completa.webp?v=3") },
-      { name: "twitter:image", content: absUrl("/lacre/embalagens/linha-completa.webp?v=3") },
+      { property: "og:image", content: absUrl("/lacre/embalagens/linha-completa.webp?v=4") },
+      { name: "twitter:image", content: absUrl("/lacre/embalagens/linha-completa.webp?v=4") },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
@@ -246,6 +247,7 @@ function QuizzMimoPage() {
     const nextCart = { ...existing, items: addItem(existing.items, kitId, 1), coupon: null, pix: null };
     saveCart(nextCart);
     trackFunil("adicionou-ao-carrinho");
+    trackXAddToCart([{ id: kitId, qty: 1 }]);
     window.dispatchEvent(new CustomEvent("lacre:cart-updated", { detail: { count: summarize(nextCart.items).count } }));
     window.__lacreCart?.sync?.();
     void navigate({ to: "/checkout" });
@@ -304,6 +306,7 @@ function QuizzMimoPage() {
     };
     saveCart(nextCart);
     trackFunil("adicionou-ao-carrinho");
+    trackXAddToCart(selectedItems);
     try {
       sessionStorage.setItem("ps-checkout-shipping-v1", selectedShip);
     } catch {
@@ -1295,7 +1298,7 @@ function QuizzMimoPage() {
                   <div className="grid items-center gap-4 rounded-3xl border border-[#1B3B2B]/12 bg-[#1B3B2B]/[0.04] p-5 sm:grid-cols-[110px_1fr] sm:p-6">
                     <div className="aspect-square w-24 overflow-hidden rounded-2xl bg-[#FBF9F5] p-2 sm:w-full">
                       <ProductImage
-                        src="/lacre/embalagens/mix-3-sabores.webp?v=3"
+                        src="/lacre/embalagens/mix-3-sabores.webp?v=4"
                         alt="Mix Lacrê com 3 sabores"
                         fallbackTitle="Mix 3 sabores"
                         width={240}

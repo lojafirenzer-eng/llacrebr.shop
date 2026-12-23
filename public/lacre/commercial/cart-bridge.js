@@ -56,28 +56,46 @@ export function addBundleToCart(entries) {
 
   try { window.lacreFunil?.("adicionou-ao-carrinho"); } catch { /* ignore */ }
 
-  // Emit one consolidated TikTok AddToCart event for the entire bundle/kit
+  // Emit one consolidated TikTok + X AddToCart event for the entire bundle/kit
   try {
-    const ttq = window.ttq;
-    if (ttq && typeof ttq.track === "function") {
-      const contents = [];
-      let value = 0;
-      for (const entry of valid) {
-        const kit = findKit(entry.id);
-        const quantity = Math.min(20, Math.max(1, Math.floor(Number(entry.qty))));
-        if (!kit) continue;
-        contents.push({
-          content_id: kit.id,
-          content_type: "product",
-          content_name: `${PRODUCT_NAME} (${kit.title} · ${kit.dose})`,
-          quantity,
-          price: kit.price,
-        });
-        value += kit.price * quantity;
+    const contents = [];
+    const xContents = [];
+    let value = 0;
+    for (const entry of valid) {
+      const kit = findKit(entry.id);
+      const quantity = Math.min(20, Math.max(1, Math.floor(Number(entry.qty))));
+      if (!kit) continue;
+      contents.push({
+        content_id: kit.id,
+        content_type: "product",
+        content_name: `${PRODUCT_NAME} (${kit.title} · ${kit.dose})`,
+        quantity,
+        price: kit.price,
+      });
+      xContents.push({
+        content_type: "product",
+        content_id: kit.id,
+        content_name: `${PRODUCT_NAME} (${kit.title} · ${kit.dose})`,
+        content_price: kit.price,
+        num_items: quantity,
+        content_group_id: "lacre",
+      });
+      value += kit.price * quantity;
+    }
+    if (contents.length) {
+      const rounded = Math.round(value * 100) / 100;
+      const eventId = `addtocart-${typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : Date.now()}`;
+      const ttq = window.ttq;
+      if (ttq && typeof ttq.track === "function") {
+        ttq.track("AddToCart", { contents, value: rounded, currency: "BRL" }, { event_id: eventId });
       }
-      if (contents.length) {
-        const eventId = `addtocart-${typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : Date.now()}`;
-        ttq.track("AddToCart", { contents, value: Math.round(value * 100) / 100, currency: "BRL" }, { event_id: eventId });
+      if (typeof window.twq === "function") {
+        window.twq("event", "tw-ro9yz-rocts", {
+          value: rounded,
+          currency: "BRL",
+          contents: xContents,
+          conversion_id: eventId,
+        });
       }
     }
   } catch {

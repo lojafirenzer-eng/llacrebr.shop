@@ -47,7 +47,7 @@ export function injectCart(html: string): string {
 
 // Metadados de compartilhamento: endereço canônico, og:url, nome do site, idioma e imagem
 // com endereço absoluto (o X, o TikTok e o WhatsApp não leem imagem com caminho relativo).
-const DEFAULT_SHARE_IMAGE = "/lacre/embalagens/linha-completa.webp?v=3";
+const DEFAULT_SHARE_IMAGE = "/lacre/embalagens/linha-completa.webp?v=4";
 
 export function injectSeo(html: string, name: PageName): string {
   const path = name === "index" ? "/" : name.startsWith("mimo-") ? `/mimo/${name.slice(5)}` : `/${name}`;

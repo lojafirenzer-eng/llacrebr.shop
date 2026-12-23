@@ -166,7 +166,7 @@ export const COMBO_KITS = [
     category: "750g",
     grams: 750,
     description: "Os 3 campeões de recompra: cremoso ao leite, frutado rubi e cítrico limão siciliano.",
-    image: "/lacre/embalagens/mix-3-sabores.webp?v=3",
+    image: "/lacre/embalagens/mix-3-sabores.webp?v=4",
     tags: ["3 × 250 g", "Frete grátis"],
     items: [
       { id: "lacre-leite", qty: 1 },
@@ -242,7 +242,7 @@ export const COMBO_KITS = [
     category: "bulk",
     grams: 1750,
     description: "Um pacote de 250 g de cada um dos 7 sabores Lacrê — do clássico ao rubi e os dois zero açúcar.",
-    image: "/lacre/embalagens/linha-completa.webp?v=3",
+    image: "/lacre/embalagens/linha-completa.webp?v=4",
     tags: ["7 × 250 g", "Todos os sabores", "Frete grátis"],
     items: KITS.map((k) => ({ id: k.id, qty: 1 })),
   },
@@ -253,7 +253,7 @@ export const COMBO_KITS = [
     category: "bulk",
     grams: 2500,
     description: "A linha completa (7 sabores) + 3 pacotes extras dos campeões Ao Leite, Rubi e Branco.",
-    image: "/lacre/embalagens/linha-completa.webp?v=3",
+    image: "/lacre/embalagens/linha-completa.webp?v=4",
     tags: ["10 × 250 g", "2,5 kg", "Frete grátis"],
     items: [
       { id: "lacre-leite", qty: 2 },
@@ -274,7 +274,7 @@ export const GIFT_KITS = [
     title: "Kit Presente Trio Carinho (750 g)",
     occasion: "Aniversário · Mimo especial",
     description: "Combinação equilibrada com Ao Leite, Branco e Rubi (3 × 250 g) — visual delicado e sabor que agrada a todos.",
-    image: "/lacre/embalagens/rubi.webp?v=3",
+    image: "/lacre/embalagens/rubi.webp?v=4",
     badge: "Pronto para presentear",
     items: [
       { id: "lacre-leite", qty: 1 },
@@ -287,7 +287,7 @@ export const GIFT_KITS = [
     title: "Kit Degustação Presente (1,25 kg)",
     occasion: "Casais · Agradecimento · Família",
     description: "Os 5 sabores clássicos da linha Lacrê (5 × 250 g) para uma experiência completa de degustação em casa.",
-    image: "/lacre/embalagens/mix-3-sabores.webp?v=3",
+    image: "/lacre/embalagens/mix-3-sabores.webp?v=4",
     badge: "Frete grátis",
     items: [
       { id: "lacre-leite", qty: 1 },
@@ -302,7 +302,7 @@ export const GIFT_KITS = [
     title: "Coleção Presente Completa (1,75 kg)",
     occasion: "Datas comemorativas · Presente premium",
     description: "Todos os 7 pacotes selados de 250 g, incluindo as duas versões zero açúcar & veganas para ninguém ficar de fora.",
-    image: "/lacre/embalagens/linha-completa.webp?v=3",
+    image: "/lacre/embalagens/linha-completa.webp?v=4",
     badge: "Coleção completa",
     items: KITS.map((k) => ({ id: k.id, qty: 1 })),
   },

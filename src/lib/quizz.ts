@@ -40,7 +40,7 @@ export const FLAVOR_PROFILES: FlavorProfile[] = [
     kitId: "lacre-leite",
     name: "Lacrê Ao Leite",
     shortName: "Ao Leite",
-    image: "/lacre/embalagens/leite.webp?v=3",
+    image: "/lacre/embalagens/leite.webp?v=4",
     coatHex: "#7A4A2E",
     tagline: "Clássico, cremoso e equilibrado",
     description:
@@ -52,7 +52,7 @@ export const FLAVOR_PROFILES: FlavorProfile[] = [
     kitId: "lacre-branco",
     name: "Lacrê Branco",
     shortName: "Branco",
-    image: "/lacre/embalagens/branco.webp?v=3",
+    image: "/lacre/embalagens/branco.webp?v=4",
     coatHex: "#E9D9BC",
     tagline: "Aveludado e doce na medida",
     description:
@@ -64,7 +64,7 @@ export const FLAVOR_PROFILES: FlavorProfile[] = [
     kitId: "lacre-rubi",
     name: "Lacrê Rubi",
     shortName: "Rubi",
-    image: "/lacre/embalagens/rubi.webp?v=3",
+    image: "/lacre/embalagens/rubi.webp?v=4",
     coatHex: "#D45F75",
     tagline: "Visual marcante e notas frutadas",
     description:
@@ -76,7 +76,7 @@ export const FLAVOR_PROFILES: FlavorProfile[] = [
     kitId: "lacre-limao",
     name: "Lacrê Limão Siciliano",
     shortName: "Limão Siciliano",
-    image: "/lacre/embalagens/limao.webp?v=3",
+    image: "/lacre/embalagens/limao.webp?v=4",
     coatHex: "#EBCF4E",
     tagline: "Cítrico, leve e zero enjoativo",
     description:
@@ -88,7 +88,7 @@ export const FLAVOR_PROFILES: FlavorProfile[] = [
     kitId: "lacre-70",
     name: "Lacrê 70% Cacau",
     shortName: "70% Cacau",
-    image: "/lacre/embalagens/70-cacau.webp?v=3",
+    image: "/lacre/embalagens/70-cacau.webp?v=4",
     coatHex: "#4A2A1F",
     tagline: "Intenso, sofisticado e marcante",
     description:
@@ -101,7 +101,7 @@ export const FLAVOR_PROFILES: FlavorProfile[] = [
     name: "Lacrê Preto Zero Açúcar & Vegano",
     shortName: "Preto Zero",
     badge: "Zero & Vegano",
-    image: "/lacre/embalagens/zero-preto.webp?v=3",
+    image: "/lacre/embalagens/zero-preto.webp?v=4",
     coatHex: "#3A2219",
     tagline: "Cacau intenso sem açúcar adicionado",
     description:
@@ -114,7 +114,7 @@ export const FLAVOR_PROFILES: FlavorProfile[] = [
     name: "Lacrê Branco Zero Açúcar & Vegano",
     shortName: "Branco Zero",
     badge: "Zero & Vegano",
-    image: "/lacre/embalagens/zero-branco.webp?v=3",
+    image: "/lacre/embalagens/zero-branco.webp?v=4",
     coatHex: "#E5D6B8",
     tagline: "Cremoso, suave e zero açúcar",
     description:
@@ -144,28 +144,28 @@ export const CHOCOLATE_OPTIONS: {
     label: "Chocolate ao leite",
     hint: "Clássico, cremoso e irresistível",
     swatch: "#7A4A2E",
-    previewImage: "/lacre/embalagens/leite.webp?v=3",
+    previewImage: "/lacre/embalagens/leite.webp?v=4",
   },
   {
     value: "branco",
     label: "Chocolate branco",
     hint: "Aveludado, suave e delicado",
     swatch: "#E9D9BC",
-    previewImage: "/lacre/embalagens/branco.webp?v=3",
+    previewImage: "/lacre/embalagens/branco.webp?v=4",
   },
   {
     value: "intenso",
     label: "Chocolate mais intenso",
     hint: "70% Cacau ou Zero Açúcar marcante",
     swatch: "#4A2A1F",
-    previewImage: "/lacre/embalagens/70-cacau.webp?v=3",
+    previewImage: "/lacre/embalagens/70-cacau.webp?v=4",
   },
   {
     value: "novidades",
     label: "Gosto de experimentar novidades",
     hint: "Rubi frutado ou Limão Siciliano",
     swatch: "#D45F75",
-    previewImage: "/lacre/embalagens/rubi.webp?v=3",
+    previewImage: "/lacre/embalagens/rubi.webp?v=4",
   },
 ];
 
@@ -314,8 +314,8 @@ export const HERO_MEDIA_SLIDES = [
   {
     id: "linha-completa",
     type: "image" as const,
-    src: "/lacre/embalagens/linha-completa.webp?v=3",
-    thumb: "/lacre/embalagens/linha-completa.webp?v=3",
+    src: "/lacre/embalagens/linha-completa.webp?v=4",
+    thumb: "/lacre/embalagens/linha-completa.webp?v=4",
     label: "Os 7 sabores (250 g)",
     caption: "Linha Lacrê com os 7 sabores em embalagens stand-up seladas de 250 g.",
   },
@@ -338,8 +338,8 @@ export const HERO_MEDIA_SLIDES = [
   {
     id: "mix-3",
     type: "image" as const,
-    src: "/lacre/embalagens/mix-3-sabores.webp?v=3",
-    thumb: "/lacre/embalagens/mix-3-sabores.webp?v=3",
+    src: "/lacre/embalagens/mix-3-sabores.webp?v=4",
+    thumb: "/lacre/embalagens/mix-3-sabores.webp?v=4",
     label: "Mix 3 sabores (750 g)",
     caption: "Mix Lacrê com 3 pacotes de 250 g: ideal para provar diferentes sabores com Correios Grátis para todo o Brasil.",
   },
@@ -481,13 +481,13 @@ export const MOMENTO_OPTIONS: { value: MimoGuia; label: string }[] = [
 ];
 
 const FOTO: Record<string, { foto: string; nome: string }> = {
-  leite: { foto: "/lacre/embalagens/leite.webp?v=3", nome: "Ao Leite" },
-  branco: { foto: "/lacre/embalagens/branco.webp?v=3", nome: "Branco" },
-  rubi: { foto: "/lacre/embalagens/rubi.webp?v=3", nome: "Rubi" },
-  limao: { foto: "/lacre/embalagens/limao.webp?v=3", nome: "Limão Siciliano" },
-  "70": { foto: "/lacre/embalagens/70-cacau.webp?v=3", nome: "70% Cacau" },
-  "zero-preto": { foto: "/lacre/embalagens/zero-preto.webp?v=3", nome: "Preto Zero Açúcar & Vegano" },
-  "zero-branco": { foto: "/lacre/embalagens/zero-branco.webp?v=3", nome: "Branco Zero Açúcar & Vegano" },
+  leite: { foto: "/lacre/embalagens/leite.webp?v=4", nome: "Ao Leite" },
+  branco: { foto: "/lacre/embalagens/branco.webp?v=4", nome: "Branco" },
+  rubi: { foto: "/lacre/embalagens/rubi.webp?v=4", nome: "Rubi" },
+  limao: { foto: "/lacre/embalagens/limao.webp?v=4", nome: "Limão Siciliano" },
+  "70": { foto: "/lacre/embalagens/70-cacau.webp?v=4", nome: "70% Cacau" },
+  "zero-preto": { foto: "/lacre/embalagens/zero-preto.webp?v=4", nome: "Preto Zero Açúcar & Vegano" },
+  "zero-branco": { foto: "/lacre/embalagens/zero-branco.webp?v=4", nome: "Branco Zero Açúcar & Vegano" },
 };
 
 const KIT_POR_MOMENTO: Record<MimoGuia, { id: string; sabores: string[]; porque: string }> = {

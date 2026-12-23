@@ -40,7 +40,7 @@ export function mountQuantityOffers(qtyRowEl) {
 
   function render() {
     const tiers = buildProgressiveTiers(currentFlavorId);
-    const flavor = findKit(currentFlavorId) || { title: "Ao Leite", image: "/lacre/embalagens/leite.webp?v=3" };
+    const flavor = findKit(currentFlavorId) || { title: "Ao Leite", image: "/lacre/embalagens/leite.webp?v=4" };
     const active = tiers.find((t) => t.qty === selectedQty) || null;
 
     const cards = tiers

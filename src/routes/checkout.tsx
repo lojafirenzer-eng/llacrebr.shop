@@ -237,7 +237,7 @@ function CheckoutPage() {
     }).catch(() => { /* tracking must never interrupt checkout */ });
   }, [cart, shippingMethod]);
 
-  // X "Adição de informações de pagamento": uma vez por visita ao checkout, só quando o cliente
+  // X "Adição de informações de pagamento" (tw-ro9yz-roctv): uma vez por visita ao checkout, só quando o cliente
   // realmente preencheu o pagamento (cartão completo e válido, ou clique para gerar o Pix).
   const xPaymentInfoFired = useRef(false);
   const fireXPaymentInfo = useCallback(
@@ -248,51 +248,39 @@ function CheckoutPage() {
       if (typeof twq !== "function") return;
       xPaymentInfoFired.current = true;
       const s = summarize(cart.items, { coupon: via === "pix" ? cart.coupon : null, cep: cart.cep, method: via, shippingMethod });
+      const rawPhone = (form.phone || "").replace(/\D/g, "");
+      const phoneE164 = rawPhone.length >= 10 ? `+${rawPhone.startsWith("55") && rawPhone.length >= 12 ? rawPhone : `55${rawPhone}`}` : undefined;
+      const cleanEmail = (form.email || "").trim().toLowerCase() || undefined;
       try {
         twq("event", eventId, {
-          ...(s.total > 0 ? { value: s.total, currency: "BRL" } : {}),
-          contents: s.lines.map((l) => ({ content_type: "product", content_id: l.id, num_items: l.qty })),
+          ...(s.total > 0 ? { value: Math.round(s.total * 100) / 100, currency: "BRL" } : {}),
+          ...(s.lines.length
+            ? {
+                contents: s.lines.map((l) => ({
+                  content_type: "product",
+                  content_id: l.id,
+                  content_name: `Lacrê (${l.kit.title} · ${l.kit.dose})`,
+                  content_price: Math.round(l.kit.price * 100) / 100,
+                  num_items: l.qty,
+                  content_group_id: "lacre",
+                })),
+              }
+            : {}),
           conversion_id: `pi-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
+          ...(cleanEmail ? { email_address: cleanEmail } : {}),
+          ...(phoneE164 ? { phone_number: phoneE164 } : {}),
         });
       } catch {
         /* tracking must never interrupt checkout */
       }
     },
-    [cart, shippingMethod],
+    [cart, shippingMethod, form.email, form.phone],
   );
   useEffect(() => {
     if (method !== "card" || xPaymentInfoFired.current) return;
     if (!card.number || !card.holder || !card.expiry || !card.cvv) return;
     if (Object.keys(validateCard(card)).length === 0) fireXPaymentInfo("card");
   }, [method, card, fireXPaymentInfo]);
-
-  const xFired = useRef(false);
-  useEffect(() => {
-    if (!cart || xFired.current) return;
-    const twq = (window as unknown as { twq?: (...a: unknown[]) => void }).twq;
-    if (typeof twq !== "function") return;
-    xFired.current = true;
-    const s = summarize(cart.items, { coupon: cart.coupon, cep: cart.cep });
-    twq("event", "tw-rj2co-rjegc", {
-      value: s.total > 0 ? s.total : null,
-      currency: "BRL",
-      contents: s.lines.map((l) => ({ content_id: l.id, num_items: l.qty })),
-    });
-    // "Checkout iniciado" (pixel rmwk8): once per checkout visit with items in the cart.
-    if (s.lines.length) {
-      twq("event", "tw-rmwk8-rna0d", {
-        ...(s.total > 0 ? { value: s.total, currency: "BRL" } : {}),
-        contents: s.lines.map((l) => ({
-          content_type: "product",
-          content_id: l.id,
-          content_name: `Lacrê (${l.kit.title} · ${l.kit.dose})`,
-          content_price: l.kit.price,
-          num_items: l.qty,
-        })),
-        conversion_id: `co-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
-      });
-    }
-  }, [cart]);
 
   useEffect(() => {
     try {
@@ -635,7 +623,7 @@ function CheckoutPage() {
       trackPixGenerated(data, { currency: "BRL", value: data.amount, contents: pixContents });
       markPurchaseCompletedLocally(data.code);
       setValidatedRecovery(null);
-      const pixCart: CartState = { items: [], coupon: null, cep: "", pix: { ...data, email: form.email.trim(), contents: pixContents, createdAt: Date.now() }, recovery: null };
+      const pixCart: CartState = { items: [], coupon: null, cep: "", pix: { ...data, email: form.email.trim(), phone: form.phone.trim(), contents: pixContents, createdAt: Date.now() }, recovery: null };
       saveCart(pixCart);
       // O efeito "Pix em aberto" leva o cliente para /pix-gerado (navegação completa, para os
       // pixels registrarem a URL nova).

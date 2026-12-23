@@ -1,17 +1,12 @@
-// X (Twitter) conversion tracking base code, pixel rmwk8. Shared by the raw store pages
+// X (Twitter) conversion tracking base code, pixel ro9yz. Shared by the raw store pages
 // (static-page.ts) and the React pages (__root.tsx), mirroring google-tag.ts.
-export const X_PIXEL_ID = "rmwk8";
-// Pixel antigo, mantido enquanto os eventos tw-rj2co-* ainda estão no site.
-export const X_PIXEL_ID_OLD = "rj2co";
+export const X_PIXEL_ID = "ro9yz";
 
 // The snippet exactly as X provides it (script body only).
 export const X_PIXEL_SCRIPT = `!function(e,t,n,s,u,a){e.twq||(s=e.twq=function(){s.exe?s.exe.apply(s,arguments):s.queue.push(arguments);
 },s.version='1.1',s.queue=[],u=t.createElement(n),u.async=!0,u.src='https://static.ads-twitter.com/uwt.js',
 a=t.getElementsByTagName(n)[0],a.parentNode.insertBefore(u,a))}(window,document,'script');
-twq('config','${X_PIXEL_ID}');
-twq('config','${X_PIXEL_ID_OLD}');
-twq('event','tw-rmwk8-rna0i',{});`;
-// The last line is the "Visitante do site" event (pixel rmwk8): one per page load, feeds the remarketing audience.
+twq('config','${X_PIXEL_ID}');`;
 
 const HEAD_TAG = `<!-- X conversion tracking base code --><script>${X_PIXEL_SCRIPT}</script><!-- End X conversion tracking base code -->`;
 

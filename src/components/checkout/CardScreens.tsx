@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button";
 import { formatBRL } from "@/lib/cart";
 import { saveLastOrder } from "@/lib/last-order";
 import { VIZZIONPAY_3DS_SDK, type threeDsParams } from "@/lib/vizzionpay";
+// @ts-expect-error plain browser module without type declarations
+import { X_EVENTS } from "../../../public/x/x-core.js";
 
 export type PaidContent = { content_id: string; content_name: string; price: number; quantity: number };
 
@@ -22,7 +24,8 @@ export function PaidScreen({ code, amount, email, phone, contents, transaction, 
   // The Pix screen uses the same storage key, so a Pix sale is never counted twice.
   useEffect(() => {
     const conversionId = transaction || code;
-    if (!conversionId) return;
+    const eventId = (X_EVENTS as { purchase?: string }).purchase || "";
+    if (!conversionId || !eventId) return;
     const twq = (window as unknown as { twq?: (...a: unknown[]) => void }).twq;
     if (typeof twq !== "function") return;
     try {
@@ -33,8 +36,9 @@ export function PaidScreen({ code, amount, email, phone, contents, transaction, 
       /* still fire once per mount */
     }
     const e164 = phoneE164(phone);
-    twq("event", "tw-rmwk8-rnm7h", {
-      value: amount,
+    const cleanEmail = (email || "").trim().toLowerCase() || undefined;
+    twq("event", eventId, {
+      value: Math.round(amount * 100) / 100,
       currency: "BRL",
       ...(contents && contents.length
         ? {
@@ -42,13 +46,14 @@ export function PaidScreen({ code, amount, email, phone, contents, transaction, 
               content_type: "product",
               content_id: c.content_id,
               content_name: c.content_name,
-              content_price: c.price,
+              content_price: Math.round(c.price * 100) / 100,
               num_items: c.quantity,
+              content_group_id: "lacre",
             })),
           }
         : {}),
       conversion_id: conversionId,
-      ...(email ? { email_address: email } : {}),
+      ...(cleanEmail ? { email_address: cleanEmail } : {}),
       ...(e164 ? { phone_number: e164 } : {}),
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps -- fire once per order

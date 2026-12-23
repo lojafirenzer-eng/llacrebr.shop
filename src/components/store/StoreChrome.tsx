@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { addItem, loadCart, saveCart, summarize } from "@/lib/cart";
 import { COMPANY_INFO } from "@/lib/company";
+import { trackXAddToCart } from "@/lib/x-events";
 
 declare global {
   interface Window {
@@ -45,6 +46,7 @@ export function addToStoreCart(kitId: string, qty = 1): void {
   const current = loadCart();
   const next = { ...current, items: addItem(current.items, kitId, qty) };
   saveCart(next);
+  trackXAddToCart([{ id: kitId, qty }]);
   const count = summarize(next.items).count;
   window.dispatchEvent(new CustomEvent("lacre:cart-updated", { detail: { count } }));
   const tryOpen = (attempts: number) => {

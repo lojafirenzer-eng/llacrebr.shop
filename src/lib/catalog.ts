@@ -109,7 +109,7 @@ export const STRAWBERRY_CLASSIC = {
   name: "Lacrê Morango (7 sabores)",
   shortDescription: "Morango inteiro liofilizado e lacrente coberto de chocolate, em 7 sabores.",
   href: "/",
-  image: "/lacre/embalagens/linha-completa.webp?v=3",
+  image: "/lacre/embalagens/linha-completa.webp?v=4",
   category: "Linha Clássica",
   weight: "250 g",
   normalPriceLabel: "R$ 35,89",

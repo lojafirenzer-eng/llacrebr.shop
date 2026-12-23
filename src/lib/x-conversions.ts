@@ -1,6 +1,6 @@
 // X Conversion API, called only from server code (never from the browser).
 // The token comes from the X_PIXEL_TOKEN environment variable (never hard-code it).
-// Event IDs (tw-rmwk8-xxxxx) live in public/x/x-core.js (X_EVENTS); an empty ID sends nothing.
+// Event IDs (tw-ro9yz-xxxxx) live in public/x/x-core.js (X_EVENTS); an empty ID sends nothing.
 // @ts-expect-error plain browser module without type declarations
 import { X_PIXEL_ID, X_EVENTS } from "../../public/x/x-core.js";
 import { readEnv } from "@/lib/recovery/edge-crypto";

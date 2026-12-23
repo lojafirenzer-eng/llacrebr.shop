@@ -1,5 +1,6 @@
 // Lacrê cart drawer (built for the original store): replaces the original store's cart (which depended on a checkout that no longer exists).
 import { MAX_ORDER_VALUE, KITS, PRODUCT_NAME, findKit, isSellableKit, addItemLimited as addItem, setQtyLimited as setQty, summarize, formatBRL, normalizeCoupon, isValidCep, COUPONS } from "./cart-core.js";
+import { X_EVENTS } from "/x/x-core.js";
 
 const STORAGE_KEY = "ps-cart-v1";
 const PIX_TTL_MS = 60 * 60 * 1000;
@@ -29,8 +30,43 @@ function ttqEventId(prefix) {
   try { return `${prefix}-${crypto.randomUUID()}`; } catch { return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`; }
 }
 
+function trackXAddToCart(entries) {
+  const eventId = X_EVENTS?.addToCart || "";
+  if (!eventId || typeof window.twq !== "function") return;
+  const contents = [];
+  let value = 0;
+  for (const entry of entries || []) {
+    const kit = findKit(entry.id);
+    const qty = Math.max(1, Number(entry.qty) || 1);
+    if (!kit) continue;
+    contents.push({
+      content_type: "product",
+      content_id: kit.id,
+      content_name: `${PRODUCT_NAME} (${kit.title} · ${kit.dose})`,
+      content_price: kit.price,
+      num_items: qty,
+      content_group_id: "lacre",
+    });
+    value += kit.price * qty;
+  }
+  if (!contents.length) return;
+  try {
+    window.twq("event", eventId, {
+      value: Math.round(value * 100) / 100,
+      currency: "BRL",
+      contents,
+      conversion_id: ttqEventId("atc"),
+    });
+  } catch {
+    /* tracking must never interrupt cart */
+  }
+}
+
 function trackTikTokStore(event, entries) {
-  if (event === "AddToCart") { try { window.lacreFunil?.("adicionou-ao-carrinho"); } catch { /* ignore */ } }
+  if (event === "AddToCart") {
+    try { window.lacreFunil?.("adicionou-ao-carrinho"); } catch { /* ignore */ }
+    trackXAddToCart(entries);
+  }
   const ttq = window.ttq;
   if (!ttq || typeof ttq.track !== "function") return;
   const contents = [];

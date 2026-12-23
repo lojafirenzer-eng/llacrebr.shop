@@ -142,7 +142,27 @@
       window.dispatchEvent(new CustomEvent("ps-cart:updated"));
     } catch (e) {}
     try {
-      if (window.ttq) window.ttq.track("AddToCart", { currency: "BRL", value: PRICE * (1 - offer.pct / 100), content_id: items[0].id, content_type: "product" });
+      var discountedPrice = Math.round(PRICE * (1 - offer.pct / 100) * 100) / 100;
+      if (window.ttq) window.ttq.track("AddToCart", { currency: "BRL", value: discountedPrice, content_id: items[0].id, content_type: "product" });
+      if (typeof window.twq === "function") {
+        var exitConvId = "atc-exit-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
+        var totalQty = items.reduce(function (acc, it) { return acc + (Number(it.qty) || 1); }, 0);
+        window.twq("event", "tw-ro9yz-rocts", {
+          value: Math.round(discountedPrice * totalQty * 100) / 100,
+          currency: "BRL",
+          contents: items.map(function (it) {
+            return {
+              content_type: "product",
+              content_id: String(it.id),
+              content_name: String(it.id),
+              content_price: discountedPrice,
+              num_items: Number(it.qty) || 1,
+              content_group_id: "lacre",
+            };
+          }),
+          conversion_id: exitConvId,
+        });
+      }
     } catch (e) {}
     window.location.href = "/checkout";
   }

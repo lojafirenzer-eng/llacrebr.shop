@@ -354,7 +354,7 @@ export function buildAovKitOptions(
       marginPct,
       inStock: stockSet.has(primary.id) && stockSet.has(second.id),
       badge: "Mais pedido em dupla",
-      image: "/lacre/embalagens/linha-completa.webp?v=3",
+      image: "/lacre/embalagens/linha-completa.webp?v=4",
     });
   }
 
@@ -386,7 +386,7 @@ export function buildAovKitOptions(
       marginPct,
       inStock: stockSet.has(primary.id) && stockSet.has(second.id) && stockSet.has(third.id),
       badge: "Frete Grátis + Maior desconto",
-      image: "/lacre/embalagens/mix-3-sabores.webp?v=3",
+      image: "/lacre/embalagens/mix-3-sabores.webp?v=4",
     });
   }
 

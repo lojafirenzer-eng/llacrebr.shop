@@ -320,8 +320,8 @@ function initRecoveryEngine() {
     backdrop.setAttribute("aria-labelledby", "cr-rec-title");
 
     const heroImage = campaign.isAovUpsell
-      ? "/lacre/embalagens/linha-completa.webp?v=3"
-      : "/lacre/embalagens/mix-3-sabores.webp?v=3";
+      ? "/lacre/embalagens/linha-completa.webp?v=4"
+      : "/lacre/embalagens/mix-3-sabores.webp?v=4";
 
     const kitsHtml =
       kits.length > 0

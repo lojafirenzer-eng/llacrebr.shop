@@ -38,6 +38,7 @@ import {
   type ShippingMethodId,
 } from "@/lib/cart";
 import { absUrl } from "@/lib/site-url";
+import { trackXAddToCart } from "@/lib/x-events";
 
 export const Route = createFileRoute("/novidas")({
   head: () => ({
@@ -369,6 +370,7 @@ function NovidasFunnelPage() {
     if (soundFx) playSoftStepTone(680);
     setDrawerItems(items);
     syncItemsToStore(items);
+    trackXAddToCart(items);
     setDrawerOpen(true);
   };
 
@@ -599,7 +601,7 @@ function NovidasFunnelPage() {
                   <div className="flex items-center gap-3.5">
                     <div className="size-16 shrink-0 overflow-hidden rounded-2xl bg-[#FBF9F5] p-1.5">
                       <ProductImage
-                        src="/lacre/embalagens/linha-completa.webp?v=3"
+                        src="/lacre/embalagens/linha-completa.webp?v=4"
                         alt="Os 7 sabores Lacrê"
                         fallbackTitle="7 sabores Lacrê"
                         width={160}
@@ -791,7 +793,7 @@ function NovidasFunnelPage() {
                   >
                     <div className="size-20 shrink-0 overflow-hidden rounded-2xl border border-[#1B3B2B]/12 bg-[#FBF9F5] p-2">
                       <ProductImage
-                        src={isMix ? "/lacre/embalagens/mix-3-sabores.webp?v=3" : "/lacre/embalagens/leite.webp?v=3"}
+                        src={isMix ? "/lacre/embalagens/mix-3-sabores.webp?v=4" : "/lacre/embalagens/leite.webp?v=4"}
                         alt={opt.title}
                         fallbackTitle={opt.title}
                         width={180}
