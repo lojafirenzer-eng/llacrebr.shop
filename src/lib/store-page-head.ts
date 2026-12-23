@@ -12,7 +12,7 @@ const CONTENT = {
   sobre: ["Sobre Nós | Lacrê", "Conheça a Lacrê, marca de morango liofilizado com chocolate da Lacrê Presentes e Confeitaria Ltda."],
   contato: ["Contato | Lacrê", "Canais oficiais de atendimento da Lacrê: e-mail, WhatsApp, telefone e endereço."],
   "como-funciona": ["Como Funciona | Lacrê", "Como é feito o Lacrê e como funcionam pagamento, envio, rastreio e devolução."],
-  "aviso-legal": ["Aviso Legal | Lacrê", "Aviso legal do site www.lacre.shop: responsável, uso do conteúdo e legislação aplicável."],
+  "aviso-legal": ["Aviso Legal | Lacrê", "Aviso legal do site lacrebr.shop: responsável, uso do conteúdo e legislação aplicável."],
   "mimo-anfitria": ["O Efeito Anfitriã Magnética | Lacrê", "Receba visitas em 10 minutos: checklist, combinações de mesa e mini-quiz da Lacrê."],
   "mimo-encontro": ["O Roteiro do Encontro Inesquecível | Lacrê", "Checklist, jogo dos sabores às cegas, perguntas para a conversa e cartão de dedicatória."],
   "colecao-presentes": ["Coleção Presentes Lacrê | Carta Secreta, Baú Dourado e mais", "Escolha sua caixa de presente Lacrê: doces finos, bombons e mais. Pix ou cartão em até 5x e Correios Grátis."],

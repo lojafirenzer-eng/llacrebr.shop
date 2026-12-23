@@ -2,8 +2,9 @@
 // Campos obrigatórios do X: id, title, description, availability, condition, price ("70.34 BRL"),
 // link, image_link e brand. O preço vem do carrinho (cart-core), então muda junto com o site.
 import { findKit } from "@/lib/cart";
+import { SITE_URL } from "@/lib/site-url";
 
-const SITE = "https://www.lacre.shop";
+const SITE = SITE_URL;
 const IMG = `${SITE}/lacre/presentes/`;
 
 type ItemCatalogo = { id: string; slug: string; descricao: string; fotos: string[]; tipo: string };

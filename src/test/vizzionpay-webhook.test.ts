@@ -4,7 +4,7 @@ import { _resetVizzionStatusStore } from "@/lib/vizzionpay-status";
 
 const post = (body: unknown) =>
   handleVizzionWebhookPost(
-    new Request("https://www.lacre.shop/api/public/vizzionpay-webhook", {
+    new Request("https://lacrebr.shop/api/public/vizzionpay-webhook", {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify(body),
@@ -129,7 +129,7 @@ describe("webhook VizzionPay -> pedido pago no painel", () => {
     );
 
     const res = await handleVizzionWebhookPost(
-      new Request("https://www.lacre.shop/api/public/vizzionpay-webhook?order=PSREAL9988", {
+      new Request("https://lacrebr.shop/api/public/vizzionpay-webhook?order=PSREAL9988", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({

@@ -4,8 +4,9 @@
 // link, image_link (arte exclusiva do feed), additional_image_link, brand e product_type.
 // Os preços vêm diretamente do carrinho (cart-core), mantendo sincronia automática com o site.
 import { findKit } from "@/lib/cart";
+import { SITE_URL } from "@/lib/site-url";
 
-const SITE = "https://www.lacre.shop";
+const SITE = SITE_URL;
 const FEED_IMG = `${SITE}/lacre/natal/feed/`;
 const SITE_IMG = `${SITE}/lacre/natal/img/`;
 

@@ -10,11 +10,11 @@ const envUrl =
 
 export const SITE_DOMAIN = envUrl
   ? envUrl.replace(/^https?:\/\//, "").replace(/\/+$/, "")
-  : "lacre.shop";
+  : "lacrebr.shop";
 
 export const SITE_URL = envUrl
   ? envUrl.replace(/\/+$/, "")
-  : "https://www.lacre.shop";
+  : "https://lacrebr.shop";
 
 export function absUrl(path: string): string {
   if (/^https?:\/\//.test(path)) return path;

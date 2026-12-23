@@ -34,7 +34,7 @@ describe("order e-mail", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it("sends once per transaction from vendas@lacre.shop", async () => {
+  it("sends once per transaction from vendas@lacrebr.shop", async () => {
     vi.stubEnv("RESEND_API_KEY", "re_test");
     const fetchMock = vi.fn().mockResolvedValue(new Response("{}", { status: 200 }));
     vi.stubGlobal("fetch", fetchMock);
@@ -45,7 +45,7 @@ describe("order e-mail", () => {
     expect(headers["idempotency-key"]).toBe("order-tx_123");
     const body = JSON.parse(String(init.body));
     expect(body.from).toBe(ORDER_EMAIL_FROM);
-    expect(body.from).toContain("vendas@lacre.shop");
+    expect(body.from).toContain("vendas@lacrebr.shop");
     expect(body.to).toEqual(["cliente@example.com"]);
   });
 

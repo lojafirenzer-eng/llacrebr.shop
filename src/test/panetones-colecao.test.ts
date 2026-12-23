@@ -51,7 +51,7 @@ describe("Coleção Panetones & Brinde Lacrê (/panetones)", () => {
         { id: "panetone-lata-pistache", qty: 1 },
       ],
       {},
-      "https://www.lacre.shop",
+      "https://lacrebr.shop",
     );
     expect(products).toHaveLength(2);
     expect(products[0]!.name).toContain("Cofre Branco Chandon Rosé & Brigadeiros");

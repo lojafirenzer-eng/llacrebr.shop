@@ -43,12 +43,12 @@ const STEPPER_STEPS = [
 
 function badgeClasses(statusEnvio: string): string {
   if (statusEnvio === "Entregue") {
-    return "bg-[#C21A35]/[0.08] text-[#C21A35] border-[#C21A35]/25";
+    return "bg-[#C9A86A]/16 text-[#C9A86A] border-[#C9A86A]/25";
   }
   if (statusEnvio === "Saiu para entrega") {
-    return "bg-[#1E120D]/[0.05] text-[#1E120D] border-[#1E120D]/15";
+    return "bg-[#1B3B2B]/[0.05] text-[#1B3B2B] border-[#1B3B2B]/15";
   }
-  return "bg-[#1E120D]/[0.04] text-[#C21A35] border-[#C21A35]/25";
+  return "bg-[#1B3B2B]/[0.04] text-[#C9A86A] border-[#C9A86A]/25";
 }
 
 function RastreioPage() {
@@ -142,7 +142,7 @@ function RastreioPage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-b from-[#C21A35] via-[#C21A35] to-[#C21A35] px-4 py-8 text-[#1E120D] sm:py-12">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-b from-[#C9A86A] via-[#C9A86A] to-[#C9A86A] px-4 py-8 text-[#1B3B2B] sm:py-12">
       {/* Marca Lacrê no topo sobre o fundo colorido (estrutura visual Patch Sleep) */}
       <a
         href="/"
@@ -159,13 +159,13 @@ function RastreioPage() {
       </a>
 
       {/* Cartão central de rastreio */}
-      <main className="w-full max-w-[540px] rounded-[26px] bg-[#FFFDF9] px-5 py-7 shadow-[0_24px_64px_rgba(40,8,14,0.38)] sm:px-8 sm:py-9">
+      <main className="w-full max-w-[540px] rounded-[26px] bg-[#FBF9F5] px-5 py-7 shadow-[0_24px_64px_rgba(27,59,43,0.38)] sm:px-8 sm:py-9">
         <header className="text-center">
-          <h1 className="text-2xl font-extrabold tracking-tight text-[#1E120D] sm:text-[26px]">
+          <h1 className="text-2xl font-extrabold tracking-tight text-[#1B3B2B] sm:text-[26px]">
             Status da Entrega
           </h1>
-          <p className="mt-1 text-sm text-[#1E120D]/70">
-            Pedido oficial <strong className="font-bold text-[#1E120D]">Lacrê</strong>
+          <p className="mt-1 text-sm text-[#1B3B2B]/70">
+            Pedido oficial <strong className="font-bold text-[#1B3B2B]">Lacrê</strong>
           </p>
         </header>
 
@@ -175,13 +175,13 @@ function RastreioPage() {
               <div>
                 <label
                   htmlFor="rastreio-input"
-                  className="mb-1.5 block text-xs font-bold uppercase tracking-[0.08em] text-[#1E120D]/60"
+                  className="mb-1.5 block text-xs font-bold uppercase tracking-[0.08em] text-[#1B3B2B]/60"
                 >
                   Código de rastreio, pedido ou e-mail
                 </label>
                 <div className="relative">
                   <Search
-                    className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[#1E120D]/60"
+                    className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[#1B3B2B]/60"
                     aria-hidden="true"
                   />
                   <input
@@ -191,7 +191,7 @@ function RastreioPage() {
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder="Ex.: CR58204176BR, CRCTXEHJ9R ou seu e-mail"
                     autoComplete="off"
-                    className="h-12 w-full rounded-xl border border-[#1E120D]/12 bg-[#FFFDF9] pl-10 pr-4 text-[15px] font-medium text-[#1E120D] placeholder:text-[#1E120D]/45 focus:border-[#C21A35] focus:outline-none focus:ring-3 focus:ring-[#C21A35]/15"
+                    className="h-12 w-full rounded-xl border border-[#1B3B2B]/12 bg-[#FBF9F5] pl-10 pr-4 text-[15px] font-medium text-[#1B3B2B] placeholder:text-[#1B3B2B]/45 focus:border-[#C9A86A] focus:outline-none focus:ring-3 focus:ring-[#C9A86A]/15"
                   />
                 </div>
               </div>
@@ -199,7 +199,7 @@ function RastreioPage() {
               {error ? (
                 <p
                   role="alert"
-                  className="rounded-xl border border-[#C21A35]/25 bg-[#1E120D]/[0.04] px-3.5 py-2.5 text-sm font-medium text-[#C21A35]"
+                  className="rounded-xl border border-[#C9A86A]/25 bg-[#1B3B2B]/[0.04] px-3.5 py-2.5 text-sm font-medium text-[#C9A86A]"
                 >
                   {error}
                 </p>
@@ -208,7 +208,7 @@ function RastreioPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#C21A35] px-5 py-3 text-[15px] font-bold text-[#FFFDF9] transition-colors hover:bg-[#C21A35]/90 disabled:opacity-60"
+                className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#1B3B2B] px-5 py-3 text-[15px] font-bold text-[#FBF9F5] transition-colors hover:bg-[#1B3B2B]/90 hover:ring-2 hover:ring-[#C9A86A]/70 disabled:opacity-60"
               >
                 {loading ? (
                   <>
@@ -222,39 +222,39 @@ function RastreioPage() {
             </form>
 
             {recentOrderCode ? (
-              <div className="mt-4 rounded-xl border border-[#1E120D]/12 bg-[#FFFDF9]/80 p-3.5 text-center">
-                <p className="text-xs text-[#1E120D]/60">Encontramos seu pedido recente neste dispositivo:</p>
+              <div className="mt-4 rounded-xl border border-[#1B3B2B]/12 bg-[#FBF9F5]/80 p-3.5 text-center">
+                <p className="text-xs text-[#1B3B2B]/60">Encontramos seu pedido recente neste dispositivo:</p>
                 <button
                   type="button"
                   onClick={() => {
                     setQuery(recentOrderCode);
                     void lookup(recentOrderCode, true);
                   }}
-                  className="mt-1.5 inline-flex min-h-[40px] items-center justify-center rounded-lg bg-[#1E120D]/[0.04] px-4 py-1.5 text-sm font-bold text-[#C21A35] transition-colors hover:bg-[#C21A35]/[0.08]"
+                  className="mt-1.5 inline-flex min-h-[40px] items-center justify-center rounded-lg bg-[#1B3B2B]/[0.04] px-4 py-1.5 text-sm font-bold text-[#C9A86A] transition-colors hover:bg-[#C9A86A]/16"
                 >
                   Rastrear pedido #{recentOrderCode}
                 </button>
               </div>
             ) : null}
 
-            <div className="mt-6 grid grid-cols-1 gap-3 border-t border-[#1E120D]/12 pt-5 sm:grid-cols-2">
-              <div className="rounded-xl border border-[#1E120D]/12 bg-[#1E120D]/[0.04] px-4 py-3">
-                <p className="text-[10px] font-bold uppercase tracking-[0.09em] text-[#1E120D]/60">
+            <div className="mt-6 grid grid-cols-1 gap-3 border-t border-[#1B3B2B]/12 pt-5 sm:grid-cols-2">
+              <div className="rounded-xl border border-[#1B3B2B]/12 bg-[#1B3B2B]/[0.04] px-4 py-3">
+                <p className="text-[10px] font-bold uppercase tracking-[0.09em] text-[#1B3B2B]/60">
                   Previsão de entrega
                 </p>
-                <p className="mt-1 text-sm font-bold text-[#1E120D]">9 a 12 dias úteis</p>
+                <p className="mt-1 text-sm font-bold text-[#1B3B2B]">9 a 12 dias úteis</p>
               </div>
-              <div className="rounded-xl border border-[#1E120D]/12 bg-[#1E120D]/[0.04] px-4 py-3">
-                <p className="text-[10px] font-bold uppercase tracking-[0.09em] text-[#1E120D]/60">
+              <div className="rounded-xl border border-[#1B3B2B]/12 bg-[#1B3B2B]/[0.04] px-4 py-3">
+                <p className="text-[10px] font-bold uppercase tracking-[0.09em] text-[#1B3B2B]/60">
                   Transportadora
                 </p>
-                <p className="mt-1 text-sm font-bold text-[#1E120D]">Correios Sedex / Loggi</p>
+                <p className="mt-1 text-sm font-bold text-[#1B3B2B]">Correios Sedex / Loggi</p>
               </div>
             </div>
 
-            <p className="mt-5 text-center text-xs text-[#1E120D]/60">
+            <p className="mt-5 text-center text-xs text-[#1B3B2B]/60">
               Quer consultar os itens e o comprovante do pagamento?{" "}
-              <a href="/meu-pedido" className="font-bold text-[#C21A35] underline">
+              <a href="/meu-pedido" className="font-bold text-[#C9A86A] underline">
                 Abrir Meu Pedido
               </a>
             </p>
@@ -270,8 +270,8 @@ function RastreioPage() {
                     onClick={() => setSelectedIdx(idx)}
                     className={`min-h-[36px] rounded-lg border px-3 py-1 text-xs font-bold transition-colors ${
                       idx === selectedIdx
-                        ? "border-[#C21A35] bg-[#C21A35] text-[#FFFDF9]"
-                        : "border-[#1E120D]/12 bg-[#FFFDF9] text-[#1E120D] hover:border-[#C21A35]"
+                        ? "border-[#C9A86A] bg-[#1B3B2B] text-[#FBF9F5]"
+                        : "border-[#1B3B2B]/12 bg-[#FBF9F5] text-[#1B3B2B] hover:border-[#C9A86A]"
                     }`}
                   >
                     Pedido {item.orderCode}
@@ -281,26 +281,26 @@ function RastreioPage() {
             ) : null}
 
             {/* Caixa de código de rastreio + badge de status */}
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#1E120D]/12 bg-[#1E120D]/[0.04] px-4 py-4 sm:px-5">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#1B3B2B]/12 bg-[#1B3B2B]/[0.04] px-4 py-4 sm:px-5">
               <div className="min-w-0">
-                <p className="text-[11px] font-bold uppercase tracking-[0.09em] text-[#1E120D]/60">
+                <p className="text-[11px] font-bold uppercase tracking-[0.09em] text-[#1B3B2B]/60">
                   Código de rastreio
                 </p>
                 <div className="mt-0.5 flex items-center gap-2">
-                  <span className="break-all font-mono text-lg font-extrabold tracking-wider text-[#1E120D] sm:text-xl">
+                  <span className="break-all font-mono text-lg font-extrabold tracking-wider text-[#1B3B2B] sm:text-xl">
                     {activeOrder.tracking.trackingCode}
                   </span>
                   <button
                     type="button"
                     onClick={() => handleCopyCode(activeOrder.tracking.trackingCode)}
                     aria-label="Copiar código de rastreio"
-                    className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg border border-[#1E120D]/12 bg-[#FFFDF9] text-[#1E120D]/70 transition-colors hover:border-[#C21A35] hover:text-[#C21A35]"
+                    className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg border border-[#1B3B2B]/12 bg-[#FBF9F5] text-[#1B3B2B]/70 transition-colors hover:border-[#C9A86A] hover:text-[#C9A86A]"
                   >
-                    {copied ? <Check className="size-3.5 text-[#C21A35]" /> : <Copy className="size-3.5" />}
+                    {copied ? <Check className="size-3.5 text-[#C9A86A]" /> : <Copy className="size-3.5" />}
                   </button>
                 </div>
-                <p className="mt-1 text-xs text-[#1E120D]/60">
-                  Pedido <strong className="font-semibold text-[#1E120D]">{activeOrder.orderCode}</strong>
+                <p className="mt-1 text-xs text-[#1B3B2B]/60">
+                  Pedido <strong className="font-semibold text-[#1B3B2B]">{activeOrder.orderCode}</strong>
                   {activeOrder.customerName ? ` · ${activeOrder.customerName}` : ""}
                 </p>
               </div>
@@ -317,10 +317,10 @@ function RastreioPage() {
             <div className="relative px-1 pt-1">
               <div
                 aria-hidden="true"
-                className="absolute left-[12.5%] right-[12.5%] top-6 h-[2.5px] bg-[#1E120D]/[0.04]"
+                className="absolute left-[12.5%] right-[12.5%] top-6 h-[2.5px] bg-[#1B3B2B]/[0.04]"
               >
                 <div
-                  className="h-full bg-[#C21A35] transition-all duration-300"
+                  className="h-full bg-[#C9A86A] transition-all duration-300"
                   style={{
                     width: `${(activeOrder.tracking.stepperIndex / 3) * 100}%`,
                   }}
@@ -337,17 +337,17 @@ function RastreioPage() {
                       <div
                         className={`flex size-10 items-center justify-center rounded-full border-2 transition-all sm:size-11 ${
                           isDone
-                            ? "border-[#C21A35] bg-[#C21A35] text-[#FFFDF9]"
+                            ? "border-[#C9A86A] bg-[#1B3B2B] text-[#FBF9F5]"
                             : isCurrent
-                              ? "border-[#C21A35] bg-[#FFFDF9] text-[#C21A35] ring-4 ring-[#C21A35]/15"
-                              : "border-[#1E120D]/12 bg-[#1E120D]/[0.04] text-[#1E120D]/45"
+                              ? "border-[#C9A86A] bg-[#FBF9F5] text-[#C9A86A] ring-4 ring-[#C9A86A]/15"
+                              : "border-[#1B3B2B]/12 bg-[#1B3B2B]/[0.04] text-[#1B3B2B]/45"
                         }`}
                       >
                         <Icon className="size-4 sm:size-[18px]" aria-hidden="true" />
                       </div>
                       <span
                         className={`mt-2 text-[11px] leading-tight sm:text-xs ${
-                          isDone || isCurrent ? "font-bold text-[#1E120D]" : "font-medium text-[#1E120D]/60"
+                          isDone || isCurrent ? "font-bold text-[#1B3B2B]" : "font-medium text-[#1B3B2B]/60"
                         }`}
                       >
                         {step.label}
@@ -360,19 +360,19 @@ function RastreioPage() {
 
             {/* Cards Previsão & Transportadora */}
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <div className="rounded-xl border border-[#1E120D]/12 bg-[#1E120D]/[0.04] px-4 py-3.5">
-                <p className="text-[10px] font-bold uppercase tracking-[0.09em] text-[#1E120D]/60">
+              <div className="rounded-xl border border-[#1B3B2B]/12 bg-[#1B3B2B]/[0.04] px-4 py-3.5">
+                <p className="text-[10px] font-bold uppercase tracking-[0.09em] text-[#1B3B2B]/60">
                   Previsão de entrega
                 </p>
-                <p className="mt-1 text-sm font-extrabold text-[#1E120D]">
+                <p className="mt-1 text-sm font-extrabold text-[#1B3B2B]">
                   {activeOrder.tracking.deliveryEstimate}
                 </p>
               </div>
-              <div className="rounded-xl border border-[#1E120D]/12 bg-[#1E120D]/[0.04] px-4 py-3.5">
-                <p className="text-[10px] font-bold uppercase tracking-[0.09em] text-[#1E120D]/60">
+              <div className="rounded-xl border border-[#1B3B2B]/12 bg-[#1B3B2B]/[0.04] px-4 py-3.5">
+                <p className="text-[10px] font-bold uppercase tracking-[0.09em] text-[#1B3B2B]/60">
                   Transportadora
                 </p>
-                <p className="mt-1 text-sm font-extrabold text-[#1E120D]">
+                <p className="mt-1 text-sm font-extrabold text-[#1B3B2B]">
                   {activeOrder.tracking.carrier}
                 </p>
               </div>
@@ -380,28 +380,28 @@ function RastreioPage() {
 
             {/* Histórico de Rastreio (linha do tempo vertical) */}
             <section aria-label="Histórico de Rastreio">
-              <h2 className="text-[15px] font-extrabold text-[#1E120D]">Histórico de Rastreio</h2>
-              <ol className="relative mt-4 space-y-5 pl-6 before:absolute before:bottom-2 before:left-[7px] before:top-2 before:w-[2px] before:bg-[#1E120D]/[0.04]">
+              <h2 className="text-[15px] font-extrabold text-[#1B3B2B]">Histórico de Rastreio</h2>
+              <ol className="relative mt-4 space-y-5 pl-6 before:absolute before:bottom-2 before:left-[7px] before:top-2 before:w-[2px] before:bg-[#1B3B2B]/[0.04]">
                 {activeOrder.tracking.events.map((ev) => (
                   <li key={ev.id} className="relative">
                     <span
                       aria-hidden="true"
                       className={`absolute -left-6 top-1 flex size-4 items-center justify-center rounded-full ${
                         ev.isCurrent
-                          ? "bg-[#C21A35] ring-4 ring-[#C21A35]/20"
-                          : "border-2 border-[#C21A35] bg-[#FFFDF9]"
+                          ? "bg-[#C9A86A] ring-4 ring-[#C9A86A]/20"
+                          : "border-2 border-[#C9A86A] bg-[#FBF9F5]"
                       }`}
                     />
                     <div className="flex flex-col gap-0.5">
                       <p
                         className={`text-sm leading-snug ${
-                          ev.isCurrent ? "font-extrabold text-[#1E120D]" : "font-bold text-[#1E120D]"
+                          ev.isCurrent ? "font-extrabold text-[#1B3B2B]" : "font-bold text-[#1B3B2B]"
                         }`}
                       >
                         {ev.title}
                       </p>
-                      <p className="text-xs leading-relaxed text-[#1E120D]/70">{ev.description}</p>
-                      <p className="mt-0.5 text-[11px] font-medium tabular-nums text-[#1E120D]/60">
+                      <p className="text-xs leading-relaxed text-[#1B3B2B]/70">{ev.description}</p>
+                      <p className="mt-0.5 text-[11px] font-medium tabular-nums text-[#1B3B2B]/60">
                         {ev.formattedDateTime} · {ev.location}
                       </p>
                     </div>
@@ -415,14 +415,14 @@ function RastreioPage() {
               <button
                 type="button"
                 onClick={handleReset}
-                className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[#1E120D]/[0.04] px-4 py-3 text-sm font-bold text-[#1E120D] transition-colors hover:bg-[#1E120D]/10"
+                className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[#1B3B2B]/[0.04] px-4 py-3 text-sm font-bold text-[#1B3B2B] transition-colors hover:bg-[#1B3B2B]/10"
               >
                 <ArrowLeft className="size-4" aria-hidden="true" />
                 Rastrear outro pedido
               </button>
               <a
                 href={`/meu-pedido?codigo=${encodeURIComponent(activeOrder.orderCode)}`}
-                className="flex min-h-[40px] w-full items-center justify-center text-xs font-bold text-[#C21A35] underline-offset-2 hover:underline"
+                className="flex min-h-[40px] w-full items-center justify-center text-xs font-bold text-[#C9A86A] underline-offset-2 hover:underline"
               >
                 Ver resumo dos itens em Meu Pedido →
               </a>
@@ -432,24 +432,24 @@ function RastreioPage() {
       </main>
 
       {/* Rodapé abaixo do cartão */}
-      <footer className="mt-6 flex flex-col items-center gap-2 text-center text-xs text-[#FFFDF9]/85">
+      <footer className="mt-6 flex flex-col items-center gap-2 text-center text-xs text-[#FBF9F5]/85">
         <p className="flex items-center gap-2">
           <span className="opacity-80">Rastreio oficial</span>
-          <span className="rounded-md bg-[#FFFDF9] px-2.5 py-1 text-[11px] font-extrabold tracking-wide text-[#C21A35]">
+          <span className="rounded-md bg-[#FBF9F5] px-2.5 py-1 text-[11px] font-extrabold tracking-wide text-[#C9A86A]">
             LACRÊ · CORREIOS SEDEX / LOGGI
           </span>
         </p>
         <div className="mt-1 flex flex-wrap items-center justify-center gap-4">
           <a
             href="/"
-            className="inline-flex items-center gap-1.5 font-semibold text-[#FFFDF9]/95 transition-opacity hover:opacity-80"
+            className="inline-flex items-center gap-1.5 font-semibold text-[#FBF9F5]/95 transition-opacity hover:opacity-80"
           >
             <ArrowLeft className="size-3.5" aria-hidden="true" />
             Voltar para a loja Lacrê
           </a>
           <a
             href="/meu-pedido"
-            className="font-semibold text-[#FFFDF9]/85 underline underline-offset-2 transition-opacity hover:text-[#FFFDF9]"
+            className="font-semibold text-[#FBF9F5]/85 underline underline-offset-2 transition-opacity hover:text-[#FBF9F5]"
           >
             Meu Pedido
           </a>

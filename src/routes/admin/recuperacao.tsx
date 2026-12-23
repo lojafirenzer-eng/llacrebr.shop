@@ -265,23 +265,23 @@ function RecoveryAdminPage() {
   if (!authToken) {
     const isSetup = authMode === "setup_required";
     return (
-      <div className="min-h-screen bg-[#FFFDF9] px-4 py-12 text-[#1e120d]">
+      <div className="min-h-screen bg-[#FBF9F5] px-4 py-12 text-[#1B3B2B]">
         <div className="mx-auto max-w-md">
           <a
             href="/"
-            className="mb-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[#1E120D]/70 hover:text-[#1e120d]"
+            className="mb-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[#1B3B2B]/70 hover:text-[#1B3B2B]"
           >
             <ArrowLeft className="size-4" /> Voltar para a loja Lacrê
           </a>
 
-          <div className="rounded-2xl border border-[#1E120D]/12 bg-[#FFFDF9] p-7">
+          <div className="rounded-2xl border border-[#1B3B2B]/12 bg-[#FBF9F5] p-7">
             <div className="mb-4 flex items-center gap-3">
-              <span className="flex size-10 items-center justify-center rounded-xl bg-[#C21A35]/[0.08] text-[#C21A35]">
+              <span className="flex size-10 items-center justify-center rounded-xl bg-[#C9A86A]/16 text-[#C9A86A]">
                 <Lock className="size-5" />
               </span>
               <div>
                 <h1 className="text-lg font-bold tracking-tight">Lacrê · Recuperação de Vendas</h1>
-                <p className="text-xs text-[#1E120D]/70">
+                <p className="text-xs text-[#1B3B2B]/70">
                   {authMode === "loading"
                     ? "Verificando acesso..."
                     : isSetup
@@ -294,14 +294,14 @@ function RecoveryAdminPage() {
             {authMode !== "loading" && (
               <form onSubmit={handleAuthSubmit} className="space-y-4">
                 {isSetup && (
-                  <p className="rounded-lg border border-[#1E120D]/12 bg-[#fffdf9] p-3 text-xs leading-relaxed text-[#1E120D]/80">
+                  <p className="rounded-lg border border-[#1B3B2B]/12 bg-[#FBF9F5] p-3 text-xs leading-relaxed text-[#1B3B2B]/80">
                     Crie a senha de administrador abaixo (armazenada com hash seguro no servidor) ou configure{" "}
                     <code className="font-mono font-semibold">RECOVERY_ADMIN_PASSCODE</code> em Settings → Secrets.
                   </p>
                 )}
 
                 <div>
-                  <label htmlFor="adm-pass" className="mb-1.5 block text-xs font-semibold text-[#1E120D]/80">
+                  <label htmlFor="adm-pass" className="mb-1.5 block text-xs font-semibold text-[#1B3B2B]/80">
                     {isSetup ? "Nova senha de administrador (mín. 8 caracteres)" : "Senha de administrador"}
                   </label>
                   <input
@@ -312,14 +312,14 @@ function RecoveryAdminPage() {
                     autoComplete={isSetup ? "new-password" : "current-password"}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="h-11 w-full rounded-lg border border-[#1E120D]/12 bg-[#FFFDF9] px-3 text-sm focus:border-[#C21A35] focus:outline-none"
+                    className="h-11 w-full rounded-lg border border-[#1B3B2B]/12 bg-[#FBF9F5] px-3 text-sm focus:border-[#C9A86A] focus:outline-none"
                     placeholder="••••••••"
                   />
                 </div>
 
                 {isSetup && (
                   <div>
-                    <label htmlFor="adm-pass-2" className="mb-1.5 block text-xs font-semibold text-[#1E120D]/80">
+                    <label htmlFor="adm-pass-2" className="mb-1.5 block text-xs font-semibold text-[#1B3B2B]/80">
                       Confirmar senha
                     </label>
                     <input
@@ -330,14 +330,14 @@ function RecoveryAdminPage() {
                       autoComplete="new-password"
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
-                      className="h-11 w-full rounded-lg border border-[#1E120D]/12 bg-[#FFFDF9] px-3 text-sm focus:border-[#C21A35] focus:outline-none"
+                      className="h-11 w-full rounded-lg border border-[#1B3B2B]/12 bg-[#FBF9F5] px-3 text-sm focus:border-[#C9A86A] focus:outline-none"
                       placeholder="Repita a senha"
                     />
                   </div>
                 )}
 
                 {authError && (
-                  <p role="alert" className="rounded-lg bg-[#C21A35]/[0.08] px-3 py-2 text-xs font-semibold text-[#C21A35]">
+                  <p role="alert" className="rounded-lg bg-[#C9A86A]/16 px-3 py-2 text-xs font-semibold text-[#C9A86A]">
                     {authError}
                   </p>
                 )}
@@ -345,7 +345,7 @@ function RecoveryAdminPage() {
                 <button
                   type="submit"
                   disabled={authSubmitting}
-                  className="h-11 w-full rounded-lg bg-[#C21A35] text-sm font-bold text-[#FFFDF9] transition-colors hover:bg-[#C21A35]/90 disabled:opacity-60"
+                  className="h-11 w-full rounded-lg bg-[#1B3B2B] text-sm font-bold text-[#FBF9F5] transition-colors hover:bg-[#1B3B2B]/90 hover:ring-2 hover:ring-[#C9A86A]/70 disabled:opacity-60"
                 >
                   {authSubmitting
                     ? "Validando..."
@@ -371,27 +371,27 @@ function RecoveryAdminPage() {
   }));
 
   return (
-    <div className="min-h-screen bg-[#FFFDF9] text-[#1e120d]">
-      <header className="sticky top-0 z-20 border-b border-[#1E120D]/12 bg-[#FFFDF9]">
+    <div className="min-h-screen bg-[#FBF9F5] text-[#1B3B2B]">
+      <header className="sticky top-0 z-20 border-b border-[#1B3B2B]/12 bg-[#FBF9F5]">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
           <div className="flex items-center gap-3">
             <img src="/logo-lacre.png" alt="Lacrê" className="h-7 w-auto" />
-            <div className="border-l border-[#1E120D]/12 pl-3">
+            <div className="border-l border-[#1B3B2B]/12 pl-3">
               <h1 className="text-sm font-bold leading-tight sm:text-base">Smart Exit &amp; Recovery</h1>
-              <p className="text-xs text-[#1E120D]/70">8 Ciclos · Desconto Servidor · Grupo de Controle</p>
+              <p className="text-xs text-[#1B3B2B]/70">8 Ciclos · Desconto Servidor · Grupo de Controle</p>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
             <a
               href="/admin"
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#c21a35] px-3 text-xs font-bold text-[#FFFDF9] hover:bg-[#C21A35]/90"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#1B3B2B] px-3 text-xs font-bold text-[#FBF9F5] hover:bg-[#1B3B2B]/90 hover:ring-2 hover:ring-[#C9A86A]/70"
             >
               Pedidos &amp; Rastreio
             </a>
             <a
               href="/"
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#1E120D]/12 bg-[#FFFDF9] px-3 text-xs font-semibold text-[#1E120D]/80 hover:bg-[#1E120D]/5"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#1B3B2B]/12 bg-[#FBF9F5] px-3 text-xs font-semibold text-[#1B3B2B]/80 hover:bg-[#1B3B2B]/5"
             >
               <ArrowLeft className="size-3.5" /> Loja
             </a>
@@ -399,14 +399,14 @@ function RecoveryAdminPage() {
               type="button"
               onClick={() => void fetchDashboard(authToken)}
               disabled={loadingData}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#1E120D]/12 bg-[#FFFDF9] px-3 text-xs font-semibold text-[#1E120D]/80 hover:bg-[#1E120D]/5 disabled:opacity-50"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#1B3B2B]/12 bg-[#FBF9F5] px-3 text-xs font-semibold text-[#1B3B2B]/80 hover:bg-[#1B3B2B]/5 disabled:opacity-50"
             >
               <RefreshCw className={`size-3.5 ${loadingData ? "animate-spin" : ""}`} /> Atualizar
             </button>
             <button
               type="button"
               onClick={() => void handleLogout()}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#1E120D]/12 bg-[#FFFDF9] px-3 text-xs font-semibold text-[#C21A35] hover:bg-[#C21A35]/[0.08]"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#1B3B2B]/12 bg-[#FBF9F5] px-3 text-xs font-semibold text-[#C9A86A] hover:bg-[#C9A86A]/16"
             >
               <LogOut className="size-3.5" /> Sair
             </button>
@@ -428,8 +428,8 @@ function RecoveryAdminPage() {
                 onClick={() => setTab(key)}
                 className={`inline-flex items-center gap-2 border-b-2 px-3 py-2.5 text-xs font-semibold transition-colors sm:text-sm ${
                   active
-                    ? "border-[#C21A35] text-[#C21A35]"
-                    : "border-transparent text-[#1E120D]/70 hover:text-[#1e120d]"
+                    ? "border-[#C9A86A] text-[#C9A86A]"
+                    : "border-transparent text-[#1B3B2B]/70 hover:text-[#1B3B2B]"
                 }`}
               >
                 <Icon className="size-4" />
@@ -442,17 +442,17 @@ function RecoveryAdminPage() {
 
       <main className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6">
         {saveMessage && (
-          <div className="flex items-center gap-2 rounded-xl border border-[#C21A35]/25 bg-[#1E120D]/[0.05] px-4 py-2.5 text-sm font-semibold text-[#C21A35]">
+          <div className="flex items-center gap-2 rounded-xl border border-[#C9A86A]/25 bg-[#1B3B2B]/[0.05] px-4 py-2.5 text-sm font-semibold text-[#C9A86A]">
             <CheckCircle2 className="size-4" /> {saveMessage}
           </div>
         )}
         {saveError && (
-          <div className="rounded-xl border border-[#C21A35]/25 bg-[#C21A35]/[0.08] px-4 py-2.5 text-sm font-semibold text-[#C21A35]">
+          <div className="rounded-xl border border-[#C9A86A]/25 bg-[#C9A86A]/16 px-4 py-2.5 text-sm font-semibold text-[#C9A86A]">
             {saveError}
           </div>
         )}
         {data?.paymentGateways && !data.paymentGateways.providers.liberpay.configured && tab !== "gateways" && (
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#C21A35]/25 bg-[#C21A35]/[0.08] px-4 py-3 text-xs text-[#C21A35]">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#C9A86A]/25 bg-[#C9A86A]/16 px-4 py-3 text-xs text-[#C9A86A]">
             <div>
               <p className="font-bold">Credenciais da LiberPay pendentes</p>
               <p className="mt-0.5 leading-relaxed">
@@ -462,7 +462,7 @@ function RecoveryAdminPage() {
             <button
               type="button"
               onClick={() => setTab("gateways")}
-              className="shrink-0 rounded-lg border border-[#C21A35] bg-[#FFFDF9] px-3 py-1.5 text-xs font-bold text-[#C21A35] hover:bg-[#C21A35]/[0.08]"
+              className="shrink-0 rounded-lg border border-[#C9A86A] bg-[#FBF9F5] px-3 py-1.5 text-xs font-bold text-[#C9A86A] hover:bg-[#C9A86A]/16"
             >
               Ver configuração LiberPay
             </button>
@@ -472,7 +472,7 @@ function RecoveryAdminPage() {
         {!data && loadingData && (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[1, 2, 3, 4].map((n) => (
-              <div key={n} className="h-28 animate-pulse rounded-xl border border-[#1E120D]/12 bg-[#FFFDF9] p-5" />
+              <div key={n} className="h-28 animate-pulse rounded-xl border border-[#1B3B2B]/12 bg-[#FBF9F5] p-5" />
             ))}
           </div>
         )}
@@ -511,66 +511,66 @@ function RecoveryAdminPage() {
             </section>
 
             <section className="grid gap-6 lg:grid-cols-3">
-              <div className="rounded-xl border border-[#1E120D]/12 bg-[#FFFDF9] p-5 lg:col-span-2">
+              <div className="rounded-xl border border-[#1B3B2B]/12 bg-[#FBF9F5] p-5 lg:col-span-2">
                 <div className="mb-4 flex items-center justify-between">
                   <div>
                     <h2 className="text-sm font-bold">Desempenho por Ciclo (C01 – C08)</h2>
-                    <p className="text-xs text-[#1E120D]/70">Receita recuperada (R$) e ofertas aceitas por campanha</p>
+                    <p className="text-xs text-[#1B3B2B]/70">Receita recuperada (R$) e ofertas aceitas por campanha</p>
                   </div>
                 </div>
                 <div className="h-64 w-full">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={chartData} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="rgba(30, 18, 13, 0.12)" />
-                      <XAxis dataKey="ciclo" tick={{ fontSize: 12, fill: "rgba(30, 18, 13, 0.65)" }} />
-                      <YAxis tick={{ fontSize: 12, fill: "rgba(30, 18, 13, 0.65)" }} />
+                      <CartesianGrid strokeDasharray="3 3" stroke="rgba(27, 59, 43, 0.12)" />
+                      <XAxis dataKey="ciclo" tick={{ fontSize: 12, fill: "rgba(27, 59, 43, 0.65)" }} />
+                      <YAxis tick={{ fontSize: 12, fill: "rgba(27, 59, 43, 0.65)" }} />
                       <Tooltip
                         contentStyle={{
                           borderRadius: 10,
-                          borderColor: "rgba(30, 18, 13, 0.14)",
+                          borderColor: "rgba(27, 59, 43, 0.14)",
                           fontSize: 12,
                         }}
                       />
-                      <Bar dataKey="receita" name="Receita (R$)" fill="#C21A35" radius={[6, 6, 0, 0]} />
-                      <Bar dataKey="aceites" name="Ofertas aceitas" fill="#1e120d" radius={[6, 6, 0, 0]} />
+                      <Bar dataKey="receita" name="Receita (R$)" fill="#C9A86A" radius={[6, 6, 0, 0]} />
+                      <Bar dataKey="aceites" name="Ofertas aceitas" fill="#1B3B2B" radius={[6, 6, 0, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
               </div>
 
-              <div className="rounded-xl border border-[#1E120D]/12 bg-[#FFFDF9] p-5">
+              <div className="rounded-xl border border-[#1B3B2B]/12 bg-[#FBF9F5] p-5">
                 <div className="mb-3 flex items-center gap-2">
-                  <TrendingUp className="size-4 text-[#C21A35]" />
+                  <TrendingUp className="size-4 text-[#C9A86A]" />
                   <h2 className="text-sm font-bold">Grupo de Controle ({data.settings.controlGroupPct}%)</h2>
                 </div>
-                <p className="mb-4 text-xs leading-relaxed text-[#1E120D]/70">
+                <p className="mb-4 text-xs leading-relaxed text-[#1B3B2B]/70">
                   Compara visitantes expostos às campanhas contra o grupo de controle (sem pop-up) para medir compras
                   que aconteceriam mesmo sem desconto.
                 </p>
                 <dl className="space-y-2.5 text-xs">
-                  <div className="flex justify-between border-b border-[#1E120D]/12 pb-2">
-                    <dt className="text-[#1E120D]/70">Conversão (Expostos)</dt>
+                  <div className="flex justify-between border-b border-[#1B3B2B]/12 pb-2">
+                    <dt className="text-[#1B3B2B]/70">Conversão (Expostos)</dt>
                     <dd className="font-bold tabular-nums">
                       {pctText(summary.controlComparison.treatmentConversionPct)} ({summary.controlComparison.treatmentPaidOrders}/
                       {summary.controlComparison.treatmentVisitors})
                     </dd>
                   </div>
-                  <div className="flex justify-between border-b border-[#1E120D]/12 pb-2">
-                    <dt className="text-[#1E120D]/70">Conversão (Controle)</dt>
+                  <div className="flex justify-between border-b border-[#1B3B2B]/12 pb-2">
+                    <dt className="text-[#1B3B2B]/70">Conversão (Controle)</dt>
                     <dd className="font-bold tabular-nums">
                       {pctText(summary.controlComparison.controlConversionPct)} ({summary.controlComparison.controlPaidOrders}/
                       {summary.controlComparison.controlVisitors})
                     </dd>
                   </div>
-                  <div className="flex justify-between border-b border-[#1E120D]/12 pb-2">
-                    <dt className="text-[#1E120D]/70">Ganho incremental (Lift)</dt>
-                    <dd className="font-bold tabular-nums text-[#C21A35]">
+                  <div className="flex justify-between border-b border-[#1B3B2B]/12 pb-2">
+                    <dt className="text-[#1B3B2B]/70">Ganho incremental (Lift)</dt>
+                    <dd className="font-bold tabular-nums text-[#C9A86A]">
                       {summary.controlComparison.incrementalLiftPct >= 0 ? "+" : ""}
                       {pctText(summary.controlComparison.incrementalLiftPct)}
                     </dd>
                   </div>
                   <div className="flex justify-between">
-                    <dt className="text-[#1E120D]/70">Comprariam sem desconto (est.)</dt>
+                    <dt className="text-[#1B3B2B]/70">Comprariam sem desconto (est.)</dt>
                     <dd className="font-bold tabular-nums">
                       {pctText(summary.controlComparison.estimatedBaselineOrdersPct)}
                     </dd>
@@ -579,13 +579,13 @@ function RecoveryAdminPage() {
               </div>
             </section>
 
-            <section className="overflow-hidden rounded-xl border border-[#1E120D]/12 bg-[#FFFDF9]">
-              <div className="border-b border-[#1E120D]/12 px-5 py-3.5">
+            <section className="overflow-hidden rounded-xl border border-[#1B3B2B]/12 bg-[#FBF9F5]">
+              <div className="border-b border-[#1B3B2B]/12 px-5 py-3.5">
                 <h2 className="text-sm font-bold">Comparativo Detalhado dos 8 Ciclos</h2>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="border-b border-[#1E120D]/12 bg-[#FFFDF9] text-[11px] font-semibold uppercase tracking-wide text-[#1E120D]/70">
+                  <thead className="border-b border-[#1B3B2B]/12 bg-[#FBF9F5] text-[11px] font-semibold uppercase tracking-wide text-[#1B3B2B]/70">
                     <tr>
                       <th className="px-4 py-3">Ciclo</th>
                       <th className="px-3 py-3">Status</th>
@@ -599,19 +599,19 @@ function RecoveryAdminPage() {
                       <th className="px-4 py-3 text-right">Lucro Incr.</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#1E120D]/12 tabular-nums">
+                  <tbody className="divide-y divide-[#1B3B2B]/12 tabular-nums">
                     {summary.byCycle.map((row) => (
-                      <tr key={row.campaignId} className="hover:bg-[#1E120D]/5">
+                      <tr key={row.campaignId} className="hover:bg-[#1B3B2B]/5">
                         <td className="px-4 py-3 font-semibold">
-                          <span className="mr-1.5 text-[#C21A35]">0{row.cycleNumber}</span>
+                          <span className="mr-1.5 text-[#C9A86A]">0{row.cycleNumber}</span>
                           {row.name}
                         </td>
                         <td className="px-3 py-3">
                           <span
                             className={`inline-block rounded px-2 py-0.5 text-[11px] font-semibold ${
                               row.enabled
-                                ? "bg-[#1E120D]/[0.05] text-[#C21A35]"
-                                : "bg-[#1E120D]/[0.04] text-[#1E120D]/60"
+                                ? "bg-[#1B3B2B]/[0.05] text-[#C9A86A]"
+                                : "bg-[#1B3B2B]/[0.04] text-[#1B3B2B]/60"
                             }`}
                           >
                             {row.enabled ? "Ativo" : "Pausado"}
@@ -624,7 +624,7 @@ function RecoveryAdminPage() {
                         <td className="px-3 py-3 text-right">{row.checkoutsStarted}</td>
                         <td className="px-3 py-3 text-right font-bold">{row.paidOrders}</td>
                         <td className="px-3 py-3 text-right font-semibold">{brl(row.recoveredRevenueBrl)}</td>
-                        <td className="px-4 py-3 text-right font-semibold text-[#C21A35]">
+                        <td className="px-4 py-3 text-right font-semibold text-[#C9A86A]">
                           {brl(row.incrementalProfitBrl)}
                         </td>
                       </tr>
@@ -645,26 +645,26 @@ function RecoveryAdminPage() {
                 return (
                   <div
                     key={c.id}
-                    className={`rounded-xl border bg-[#FFFDF9] p-4 transition-colors ${
-                      isEditing ? "border-[#C21A35]" : "border-[#1E120D]/12"
+                    className={`rounded-xl border bg-[#FBF9F5] p-4 transition-colors ${
+                      isEditing ? "border-[#C9A86A]" : "border-[#1B3B2B]/12"
                     }`}
                   >
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="rounded bg-[#C21A35]/[0.08] px-2 py-0.5 text-[11px] font-bold text-[#C21A35]">
+                          <span className="rounded bg-[#C9A86A]/16 px-2 py-0.5 text-[11px] font-bold text-[#C9A86A]">
                             CICLO 0{c.cycleNumber}
                           </span>
                           <h3 className="text-sm font-bold">{c.name}</h3>
-                          <span className="text-xs font-bold tabular-nums text-[#C21A35]">
+                          <span className="text-xs font-bold tabular-nums text-[#C9A86A]">
                             {c.discountPct}% OFF
                           </span>
                         </div>
-                        <p className="mt-1 text-xs text-[#1E120D]/70">
+                        <p className="mt-1 text-xs text-[#1B3B2B]/70">
                           Gatilho: {TRIGGER_LABELS[c.trigger] || c.trigger} · Validade: {c.ttlMinutes} min · Limite:{" "}
                           {c.maxPerVisitorPerDay}x/dia
                         </p>
-                        <p className="mt-1.5 text-xs italic text-[#1E120D]/80">“{c.headline}”</p>
+                        <p className="mt-1.5 text-xs italic text-[#1B3B2B]/80">“{c.headline}”</p>
                       </div>
 
                       <div className="flex items-center gap-2">
@@ -673,8 +673,8 @@ function RecoveryAdminPage() {
                           onClick={() => void toggleCampaign(c)}
                           className={`h-8 rounded-lg px-3 text-xs font-semibold transition-colors ${
                             c.enabled
-                              ? "bg-[#1E120D]/[0.05] text-[#C21A35] hover:bg-[#1E120D]/[0.05]"
-                              : "bg-[#1E120D]/[0.04] text-[#1E120D]/70 hover:bg-[#1E120D]/10"
+                              ? "bg-[#1B3B2B]/[0.05] text-[#C9A86A] hover:bg-[#1B3B2B]/[0.05]"
+                              : "bg-[#1B3B2B]/[0.04] text-[#1B3B2B]/70 hover:bg-[#1B3B2B]/10"
                           }`}
                         >
                           {c.enabled ? "Ativo" : "Pausado"}
@@ -685,7 +685,7 @@ function RecoveryAdminPage() {
                             setEditingId(c.id);
                             setDraftCampaign({ ...c });
                           }}
-                          className="inline-flex h-8 items-center gap-1 rounded-lg border border-[#1E120D]/12 px-3 text-xs font-semibold hover:bg-[#1E120D]/5"
+                          className="inline-flex h-8 items-center gap-1 rounded-lg border border-[#1B3B2B]/12 px-3 text-xs font-semibold hover:bg-[#1B3B2B]/5"
                         >
                           <SlidersHorizontal className="size-3.5" /> Editar
                         </button>
@@ -693,7 +693,7 @@ function RecoveryAdminPage() {
                     </div>
 
                     {metrics && (
-                      <div className="mt-3 flex flex-wrap gap-4 border-t border-[#1E120D]/12 pt-2.5 text-[11px] tabular-nums text-[#1E120D]/70">
+                      <div className="mt-3 flex flex-wrap gap-4 border-t border-[#1B3B2B]/12 pt-2.5 text-[11px] tabular-nums text-[#1B3B2B]/70">
                         <span>Exibidas: <strong>{metrics.impressions}</strong></span>
                         <span>Aceitas: <strong>{metrics.acceptances}</strong> ({pctText(metrics.acceptanceRatePct)})</span>
                         <span>Pagos: <strong>{metrics.paidOrders}</strong></span>
@@ -706,10 +706,10 @@ function RecoveryAdminPage() {
             </div>
 
             <div className="lg:sticky lg:top-28 lg:self-start">
-              <div className="rounded-xl border border-[#1E120D]/12 bg-[#FFFDF9] p-5">
+              <div className="rounded-xl border border-[#1B3B2B]/12 bg-[#FBF9F5] p-5">
                 {draftCampaign ? (
                   <form onSubmit={saveCampaignDraft} className="space-y-3.5">
-                    <div className="flex items-center justify-between border-b border-[#1E120D]/12 pb-2.5">
+                    <div className="flex items-center justify-between border-b border-[#1B3B2B]/12 pb-2.5">
                       <h2 className="text-sm font-bold">Editar Ciclo 0{draftCampaign.cycleNumber}</h2>
                       <button
                         type="button"
@@ -717,7 +717,7 @@ function RecoveryAdminPage() {
                           setEditingId(null);
                           setDraftCampaign(null);
                         }}
-                        className="text-xs font-semibold text-[#1E120D]/70 hover:text-[#1e120d]"
+                        className="text-xs font-semibold text-[#1B3B2B]/70 hover:text-[#1B3B2B]"
                       >
                         Fechar
                       </button>
@@ -735,7 +735,7 @@ function RecoveryAdminPage() {
                           onChange={(e) =>
                             setDraftCampaign({ ...draftCampaign, discountPct: Number(e.target.value) })
                           }
-                          className="mt-1 h-9 w-full rounded-lg border border-[#1E120D]/12 px-2.5 text-sm tabular-nums"
+                          className="mt-1 h-9 w-full rounded-lg border border-[#1B3B2B]/12 px-2.5 text-sm tabular-nums"
                         />
                       </label>
                       <label className="block text-xs font-semibold">
@@ -748,7 +748,7 @@ function RecoveryAdminPage() {
                           onChange={(e) =>
                             setDraftCampaign({ ...draftCampaign, ttlMinutes: Number(e.target.value) })
                           }
-                          className="mt-1 h-9 w-full rounded-lg border border-[#1E120D]/12 px-2.5 text-sm tabular-nums"
+                          className="mt-1 h-9 w-full rounded-lg border border-[#1B3B2B]/12 px-2.5 text-sm tabular-nums"
                         />
                       </label>
                     </div>
@@ -764,7 +764,7 @@ function RecoveryAdminPage() {
                           onChange={(e) =>
                             setDraftCampaign({ ...draftCampaign, maxPerVisitorPerDay: Number(e.target.value) })
                           }
-                          className="mt-1 h-9 w-full rounded-lg border border-[#1E120D]/12 px-2.5 text-sm tabular-nums"
+                          className="mt-1 h-9 w-full rounded-lg border border-[#1B3B2B]/12 px-2.5 text-sm tabular-nums"
                         />
                       </label>
                       <label className="block text-xs font-semibold">
@@ -777,7 +777,7 @@ function RecoveryAdminPage() {
                           onChange={(e) =>
                             setDraftCampaign({ ...draftCampaign, delaySeconds: Number(e.target.value) })
                           }
-                          className="mt-1 h-9 w-full rounded-lg border border-[#1E120D]/12 px-2.5 text-sm tabular-nums"
+                          className="mt-1 h-9 w-full rounded-lg border border-[#1B3B2B]/12 px-2.5 text-sm tabular-nums"
                         />
                       </label>
                     </div>
@@ -790,7 +790,7 @@ function RecoveryAdminPage() {
                         maxLength={200}
                         value={draftCampaign.headline}
                         onChange={(e) => setDraftCampaign({ ...draftCampaign, headline: e.target.value })}
-                        className="mt-1 h-9 w-full rounded-lg border border-[#1E120D]/12 px-2.5 text-sm"
+                        className="mt-1 h-9 w-full rounded-lg border border-[#1B3B2B]/12 px-2.5 text-sm"
                       />
                     </label>
 
@@ -802,7 +802,7 @@ function RecoveryAdminPage() {
                         maxLength={200}
                         value={draftCampaign.subheadline}
                         onChange={(e) => setDraftCampaign({ ...draftCampaign, subheadline: e.target.value })}
-                        className="mt-1 h-9 w-full rounded-lg border border-[#1E120D]/12 px-2.5 text-sm"
+                        className="mt-1 h-9 w-full rounded-lg border border-[#1B3B2B]/12 px-2.5 text-sm"
                       />
                     </label>
 
@@ -814,7 +814,7 @@ function RecoveryAdminPage() {
                         maxLength={320}
                         value={draftCampaign.body}
                         onChange={(e) => setDraftCampaign({ ...draftCampaign, body: e.target.value })}
-                        className="mt-1 w-full rounded-lg border border-[#1E120D]/12 p-2.5 text-sm"
+                        className="mt-1 w-full rounded-lg border border-[#1B3B2B]/12 p-2.5 text-sm"
                       />
                     </label>
 
@@ -826,23 +826,23 @@ function RecoveryAdminPage() {
                         maxLength={60}
                         value={draftCampaign.ctaLabel}
                         onChange={(e) => setDraftCampaign({ ...draftCampaign, ctaLabel: e.target.value })}
-                        className="mt-1 h-9 w-full rounded-lg border border-[#1E120D]/12 px-2.5 text-sm"
+                        className="mt-1 h-9 w-full rounded-lg border border-[#1B3B2B]/12 px-2.5 text-sm"
                       />
                     </label>
 
-                    <p className="text-[11px] text-[#1E120D]/70">
+                    <p className="text-[11px] text-[#1B3B2B]/70">
                       Teto seguro calculado pela margem atual: <strong>{data.maxSafeDiscountPct}% OFF</strong>.
                     </p>
 
                     <button
                       type="submit"
-                      className="h-10 w-full rounded-lg bg-[#C21A35] text-sm font-bold text-[#FFFDF9] hover:bg-[#C21A35]/90"
+                      className="h-10 w-full rounded-lg bg-[#1B3B2B] text-sm font-bold text-[#FBF9F5] hover:bg-[#1B3B2B]/90 hover:ring-2 hover:ring-[#C9A86A]/70"
                     >
                       Salvar campanha
                     </button>
                   </form>
                 ) : (
-                  <div className="py-6 text-center text-xs text-[#1E120D]/70">
+                  <div className="py-6 text-center text-xs text-[#1B3B2B]/70">
                     Selecione <strong>Editar</strong> em qualquer um dos 8 ciclos para alterar mensagem, CTA, percentual
                     de desconto, validade ou frequência.
                   </div>
@@ -853,15 +853,15 @@ function RecoveryAdminPage() {
         )}
 
         {data && draftSettings && tab === "settings" && (
-          <section className="max-w-2xl rounded-xl border border-[#1E120D]/12 bg-[#FFFDF9] p-6">
+          <section className="max-w-2xl rounded-xl border border-[#1B3B2B]/12 bg-[#FBF9F5] p-6">
             <h2 className="text-base font-bold">Limites de Margem, Frequência e Grupo de Controle</h2>
-            <p className="mt-1 text-xs text-[#1E120D]/70">
+            <p className="mt-1 text-xs text-[#1B3B2B]/70">
               Toda oferta emitida pelo servidor passa por estas proteções antes de gerar o token promocional.
             </p>
 
-            <div className="mt-4 rounded-lg border border-[#1E120D]/12 bg-[#fffdf9] p-3.5 text-xs">
+            <div className="mt-4 rounded-lg border border-[#1B3B2B]/12 bg-[#FBF9F5] p-3.5 text-xs">
               Desconto máximo permitido agora sem romper a margem mínima:{" "}
-              <strong className="tabular-nums text-[#C21A35]">{data.maxSafeDiscountPct}% OFF</strong> por pacote de
+              <strong className="tabular-nums text-[#C9A86A]">{data.maxSafeDiscountPct}% OFF</strong> por pacote de
               250 g (R$ 35,89).
             </div>
 
@@ -875,7 +875,7 @@ function RecoveryAdminPage() {
                   max={200}
                   value={draftSettings.unitCostBrl}
                   onChange={(e) => setDraftSettings({ ...draftSettings, unitCostBrl: Number(e.target.value) })}
-                  className="mt-1 h-10 w-full rounded-lg border border-[#1E120D]/12 px-3 text-sm tabular-nums"
+                  className="mt-1 h-10 w-full rounded-lg border border-[#1B3B2B]/12 px-3 text-sm tabular-nums"
                 />
               </label>
 
@@ -888,7 +888,7 @@ function RecoveryAdminPage() {
                   max={85}
                   value={draftSettings.minMarginPct}
                   onChange={(e) => setDraftSettings({ ...draftSettings, minMarginPct: Number(e.target.value) })}
-                  className="mt-1 h-10 w-full rounded-lg border border-[#1E120D]/12 px-3 text-sm tabular-nums"
+                  className="mt-1 h-10 w-full rounded-lg border border-[#1B3B2B]/12 px-3 text-sm tabular-nums"
                 />
               </label>
 
@@ -901,7 +901,7 @@ function RecoveryAdminPage() {
                   max={50}
                   value={draftSettings.maxDiscountPct}
                   onChange={(e) => setDraftSettings({ ...draftSettings, maxDiscountPct: Number(e.target.value) })}
-                  className="mt-1 h-10 w-full rounded-lg border border-[#1E120D]/12 px-3 text-sm tabular-nums"
+                  className="mt-1 h-10 w-full rounded-lg border border-[#1B3B2B]/12 px-3 text-sm tabular-nums"
                 />
               </label>
 
@@ -914,7 +914,7 @@ function RecoveryAdminPage() {
                   max={50}
                   value={draftSettings.controlGroupPct}
                   onChange={(e) => setDraftSettings({ ...draftSettings, controlGroupPct: Number(e.target.value) })}
-                  className="mt-1 h-10 w-full rounded-lg border border-[#1E120D]/12 px-3 text-sm tabular-nums"
+                  className="mt-1 h-10 w-full rounded-lg border border-[#1B3B2B]/12 px-3 text-sm tabular-nums"
                 />
               </label>
 
@@ -926,7 +926,7 @@ function RecoveryAdminPage() {
                   max={5}
                   value={draftSettings.sessionMaxOffers}
                   onChange={(e) => setDraftSettings({ ...draftSettings, sessionMaxOffers: Number(e.target.value) })}
-                  className="mt-1 h-10 w-full rounded-lg border border-[#1E120D]/12 px-3 text-sm tabular-nums"
+                  className="mt-1 h-10 w-full rounded-lg border border-[#1B3B2B]/12 px-3 text-sm tabular-nums"
                 />
               </label>
 
@@ -938,7 +938,7 @@ function RecoveryAdminPage() {
                   max={600}
                   value={draftSettings.minCooldownSeconds}
                   onChange={(e) => setDraftSettings({ ...draftSettings, minCooldownSeconds: Number(e.target.value) })}
-                  className="mt-1 h-10 w-full rounded-lg border border-[#1E120D]/12 px-3 text-sm tabular-nums"
+                  className="mt-1 h-10 w-full rounded-lg border border-[#1B3B2B]/12 px-3 text-sm tabular-nums"
                 />
               </label>
 
@@ -949,7 +949,7 @@ function RecoveryAdminPage() {
                   onChange={(e) =>
                     setDraftSettings({ ...draftSettings, enableMobileTriggers: e.target.checked })
                   }
-                  className="size-4 accent-[#C21A35]"
+                  className="size-4 accent-[#C9A86A]"
                 />
                 Ativar gatilhos seguros no mobile (sem bloquear gestos ou botão voltar)
               </label>
@@ -957,7 +957,7 @@ function RecoveryAdminPage() {
               <div className="sm:col-span-2">
                 <button
                   type="submit"
-                  className="h-10 rounded-lg bg-[#C21A35] px-6 text-sm font-bold text-[#FFFDF9] hover:bg-[#C21A35]/90"
+                  className="h-10 rounded-lg bg-[#1B3B2B] px-6 text-sm font-bold text-[#FBF9F5] hover:bg-[#1B3B2B]/90 hover:ring-2 hover:ring-[#C9A86A]/70"
                 >
                   Salvar configurações
                 </button>
@@ -968,19 +968,19 @@ function RecoveryAdminPage() {
 
         {data && tab === "gateways" && data.paymentGateways && (
           <section className="space-y-6">
-            <div className="rounded-xl border border-[#1E120D]/12 bg-[#FFFDF9] p-6">
+            <div className="rounded-xl border border-[#1B3B2B]/12 bg-[#FBF9F5] p-6">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
                   <h2 className="text-base font-bold">Gateway de Pagamento (somente LiberPay)</h2>
-                  <p className="mt-1 text-xs leading-relaxed text-[#1E120D]/70">
+                  <p className="mt-1 text-xs leading-relaxed text-[#1B3B2B]/70">
                     As demais gateways (vtxpag, VizzionPay, SyncPay e HideFy) foram desativadas para evitar
                     conflitos de variáveis antigas. Todo o checkout Pix usa exclusivamente a LiberPay.
                   </p>
                 </div>
 
-                <div className="rounded-lg border border-[#1E120D]/12 bg-[#fffdf9] px-3.5 py-2 text-xs">
-                  <span className="text-[#1E120D]/70">Ativo no checkout (Pix): </span>
-                  <strong className="text-[#1e120d]">
+                <div className="rounded-lg border border-[#1B3B2B]/12 bg-[#FBF9F5] px-3.5 py-2 text-xs">
+                  <span className="text-[#1B3B2B]/70">Ativo no checkout (Pix): </span>
+                  <strong className="text-[#1B3B2B]">
                     {data.paymentGateways.activeProvider === "liberpay"
                       ? "LiberPay"
                       : "LiberPay pendente (configure LIBERPAY_CLIENT_ID e LIBERPAY_CLIENT_SECRET)"}
@@ -993,22 +993,22 @@ function RecoveryAdminPage() {
                 <div
                   className={`rounded-xl border p-5 ${
                     data.paymentGateways.activeProvider === "liberpay"
-                      ? "border-[#C21A35] bg-[#FFFDF9]"
-                      : "border-[#1E120D]/12 bg-[#FFFDF9]"
+                      ? "border-[#C9A86A] bg-[#FBF9F5]"
+                      : "border-[#1B3B2B]/12 bg-[#FBF9F5]"
                   }`}
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <h3 className="text-sm font-bold">LiberPay</h3>
-                      <p className="mt-0.5 text-xs text-[#1E120D]/70">
+                      <p className="mt-0.5 text-xs text-[#1B3B2B]/70">
                         API v1 (api.liberpay.pro) · Pix via OAuth2 Bearer e webhook verificado
                       </p>
                     </div>
                     <span
                       className={`rounded px-2 py-0.5 text-[11px] font-semibold ${
                         data.paymentGateways.providers.liberpay.configured
-                          ? "bg-[#1E120D]/[0.05] text-[#C21A35]"
-                          : "bg-[#1E120D]/[0.04] text-[#1E120D]/60"
+                          ? "bg-[#1B3B2B]/[0.05] text-[#C9A86A]"
+                          : "bg-[#1B3B2B]/[0.04] text-[#1B3B2B]/60"
                       }`}
                     >
                       {data.paymentGateways.providers.liberpay.configured
@@ -1017,19 +1017,19 @@ function RecoveryAdminPage() {
                     </span>
                   </div>
 
-                  <dl className="mt-4 space-y-1.5 text-xs text-[#1E120D]/80">
+                  <dl className="mt-4 space-y-1.5 text-xs text-[#1B3B2B]/80">
                     <div className="flex justify-between gap-2">
-                      <dt className="text-[#1E120D]/60">Métodos</dt>
+                      <dt className="text-[#1B3B2B]/60">Métodos</dt>
                       <dd className="font-semibold">Pix</dd>
                     </div>
                     <div className="flex justify-between gap-2">
-                      <dt className="text-[#1E120D]/60">Endpoint API</dt>
+                      <dt className="text-[#1B3B2B]/60">Endpoint API</dt>
                       <dd className="font-mono text-[11px] font-semibold">
                         {data.paymentGateways.providers.liberpay.apiBaseUrl ?? "https://api.liberpay.pro"}
                       </dd>
                     </div>
                     <div className="flex justify-between gap-2">
-                      <dt className="text-[#1E120D]/60">Segredo do Webhook</dt>
+                      <dt className="text-[#1B3B2B]/60">Segredo do Webhook</dt>
                       <dd className="font-semibold">
                         {data.paymentGateways.providers.liberpay.webhookSecretConfigured
                           ? "Configurado (HMAC + consulta API)"
@@ -1038,7 +1038,7 @@ function RecoveryAdminPage() {
                     </div>
                     {data.paymentGateways.providers.liberpay.proxyConfigured && (
                       <div className="flex justify-between gap-2">
-                        <dt className="text-[#1E120D]/60">Relay IP fixo</dt>
+                        <dt className="text-[#1B3B2B]/60">Relay IP fixo</dt>
                         <dd className="font-semibold">Ativo (LIBERPAY_PROXY_URL)</dd>
                       </div>
                     )}
@@ -1046,19 +1046,19 @@ function RecoveryAdminPage() {
                 </div>
 
                 {/* Legacy disabled notice */}
-                <div className="rounded-xl border border-[#1E120D]/12 bg-[#FFFDF9] p-5">
+                <div className="rounded-xl border border-[#1B3B2B]/12 bg-[#FBF9F5] p-5">
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <h3 className="text-sm font-bold text-[#1E120D]/70">Demais gateways desativadas</h3>
-                      <p className="mt-0.5 text-xs text-[#1E120D]/60">
+                      <h3 className="text-sm font-bold text-[#1B3B2B]/70">Demais gateways desativadas</h3>
+                      <p className="mt-0.5 text-xs text-[#1B3B2B]/60">
                         vtxpag, VizzionPay, SyncPay e HideFy estão desativadas para novas cobranças e seus webhooks retornam 410.
                       </p>
                     </div>
-                    <span className="rounded bg-[#1E120D]/[0.04] px-2 py-0.5 text-[11px] font-semibold text-[#1E120D]/60">
+                    <span className="rounded bg-[#1B3B2B]/[0.04] px-2 py-0.5 text-[11px] font-semibold text-[#1B3B2B]/60">
                       Desativadas
                     </span>
                   </div>
-                  <p className="mt-4 text-xs leading-relaxed text-[#1E120D]/70">
+                  <p className="mt-4 text-xs leading-relaxed text-[#1B3B2B]/70">
                     Mesmo que variáveis antigas como <code className="font-mono">PAYMENT_PROVIDER=vtxpag</code> ou{" "}
                     <code className="font-mono">FLUXA_API_KEY</code> continuem salvas na hospedagem, elas são ignoradas
                     automaticamente. O histórico de pedidos anteriores é preservado.
@@ -1066,44 +1066,44 @@ function RecoveryAdminPage() {
                 </div>
               </div>
 
-              <div className="mt-4 rounded-lg border border-[#1E120D]/12 bg-[#FFFDF9] px-4 py-3 text-xs text-[#1E120D]/80">
+              <div className="mt-4 rounded-lg border border-[#1B3B2B]/12 bg-[#FBF9F5] px-4 py-3 text-xs text-[#1B3B2B]/80">
                 <strong>Webhook LiberPay (cadastre no painel da LiberPay):</strong>{" "}
                 <code className="font-mono text-[11px]">
                   {typeof window !== "undefined"
                     ? `${window.location.origin}/api/public/liberpay-webhook`
                     : "/api/public/liberpay-webhook"}
                 </code>{" "}
-                <span className="text-[#1E120D]/60">(eventos: payment.created, payment.paid, payment.cancelled, payment.failed)</span>
+                <span className="text-[#1B3B2B]/60">(eventos: payment.created, payment.paid, payment.cancelled, payment.failed)</span>
               </div>
             </div>
 
-            <div className="rounded-xl border border-[#1E120D]/12 bg-[#FFFDF9] p-6">
+            <div className="rounded-xl border border-[#1B3B2B]/12 bg-[#FBF9F5] p-6">
               <h3 className="text-sm font-bold">Onde cadastrar as chaves da LiberPay (somente no servidor)</h3>
-              <p className="mt-1 text-xs leading-relaxed text-[#1E120D]/70">
+              <p className="mt-1 text-xs leading-relaxed text-[#1B3B2B]/70">
                 Por segurança, chaves de API nunca são digitadas nem exibidas no navegador. Cadastre ou atualize as
                 variáveis abaixo em <strong>Settings → Secrets</strong> (ou nas variáveis de ambiente da hospedagem):
               </p>
-              <div className="mt-4 rounded-lg border border-[#1E120D]/12 bg-[#FFFDF9] p-4 text-xs">
-                <p className="font-bold text-[#1e120d]">LiberPay</p>
-                <ul className="mt-2 space-y-1 font-mono text-[11px] text-[#1E120D]/80">
+              <div className="mt-4 rounded-lg border border-[#1B3B2B]/12 bg-[#FBF9F5] p-4 text-xs">
+                <p className="font-bold text-[#1B3B2B]">LiberPay</p>
+                <ul className="mt-2 space-y-1 font-mono text-[11px] text-[#1B3B2B]/80">
                   <li>LIBERPAY_CLIENT_ID</li>
                   <li>LIBERPAY_CLIENT_SECRET</li>
-                  <li className="text-[#1E120D]/60">LIBERPAY_WEBHOOK_SECRET (recomendado — validação HMAC-SHA256)</li>
-                  <li className="text-[#1E120D]/60">LIBERPAY_PROXY_URL / LIBERPAY_PROXY_SECRET (opcional — relay de IP fixo)</li>
+                  <li className="text-[#1B3B2B]/60">LIBERPAY_WEBHOOK_SECRET (recomendado — validação HMAC-SHA256)</li>
+                  <li className="text-[#1B3B2B]/60">LIBERPAY_PROXY_URL / LIBERPAY_PROXY_SECRET (opcional — relay de IP fixo)</li>
                 </ul>
               </div>
             </div>
 
             {data.liberpayDiagnostics && data.liberpayDiagnostics.length > 0 && (
-              <div className="rounded-xl border border-[#1E120D]/12 bg-[#FFFDF9] p-6">
+              <div className="rounded-xl border border-[#1B3B2B]/12 bg-[#FBF9F5] p-6">
                 <h3 className="text-sm font-bold">Histórico técnico recente da API LiberPay (sem dados sensíveis)</h3>
-                <p className="mt-1 text-xs text-[#1E120D]/70">
+                <p className="mt-1 text-xs text-[#1B3B2B]/70">
                   Mostra HTTP status, etapa e retorno sanitizado da LiberPay/adquirente para diagnosticar cobranças Failed sem expor credenciais ou dados pessoais.
                 </p>
                 <div className="mt-4 overflow-x-auto">
                   <table className="w-full border-collapse text-left text-xs">
                     <thead>
-                      <tr className="border-b border-[#1E120D]/12 text-[11px] uppercase text-[#1E120D]/60">
+                      <tr className="border-b border-[#1B3B2B]/12 text-[11px] uppercase text-[#1B3B2B]/60">
                         <th className="py-2 pr-3">Pedido</th>
                         <th className="py-2 pr-3">Etapa</th>
                         <th className="py-2 pr-3">HTTP</th>
@@ -1112,7 +1112,7 @@ function RecoveryAdminPage() {
                         <th className="py-2">Detalhe técnico</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#1E120D]/12">
+                    <tbody className="divide-y divide-[#1B3B2B]/12">
                       {data.liberpayDiagnostics.slice(0, 10).map((entry, idx) => (
                         <tr key={`${entry.orderCode}-${entry.timestamp}-${idx}`}>
                           <td className="py-2 pr-3 font-mono text-[11px] font-semibold">{entry.orderCode}</td>
@@ -1120,7 +1120,7 @@ function RecoveryAdminPage() {
                           <td className="py-2 pr-3 font-mono text-[11px]">{entry.httpStatus || "—"}</td>
                           <td className="py-2 pr-3 font-mono text-[11px]">{entry.rawStatus || "—"}</td>
                           <td className="py-2 pr-3">{brl(entry.amount)}</td>
-                          <td className="py-2 text-[#1E120D]/80">
+                          <td className="py-2 text-[#1B3B2B]/80">
                             {entry.acquirerMessage || entry.errorMessage || (entry.stage === "created" ? "Pix EMV gerado" : "Sem mensagem detalhada")}
                           </td>
                         </tr>
@@ -1140,23 +1140,23 @@ function RecoveryAdminPage() {
 function KpiCard(props: { label: string; value: string; sub: string; accent?: "positive" | "negative" }) {
   const valueTone =
     props.accent === "positive"
-      ? "text-[#C21A35]"
+      ? "text-[#C9A86A]"
       : props.accent === "negative"
-        ? "text-[#C21A35]"
-        : "text-[#1e120d]";
+        ? "text-[#C9A86A]"
+        : "text-[#1B3B2B]";
   return (
-    <div className="rounded-xl border border-[#1E120D]/12 bg-[#FFFDF9] p-5">
-      <p className="text-xs font-semibold text-[#1E120D]/70">{props.label}</p>
+    <div className="rounded-xl border border-[#1B3B2B]/12 bg-[#FBF9F5] p-5">
+      <p className="text-xs font-semibold text-[#1B3B2B]/70">{props.label}</p>
       <p className={`mt-1.5 text-2xl font-extrabold tabular-nums tracking-tight ${valueTone}`}>{props.value}</p>
-      <p className="mt-1 text-xs text-[#1E120D]/60">{props.sub}</p>
+      <p className="mt-1 text-xs text-[#1B3B2B]/60">{props.sub}</p>
     </div>
   );
 }
 
 function MiniStat(props: { label: string; value: string }) {
   return (
-    <div className="flex items-center justify-between rounded-xl border border-[#1E120D]/12 bg-[#FFFDF9] px-4 py-3">
-      <span className="text-xs font-medium text-[#1E120D]/70">{props.label}</span>
+    <div className="flex items-center justify-between rounded-xl border border-[#1B3B2B]/12 bg-[#FBF9F5] px-4 py-3">
+      <span className="text-xs font-medium text-[#1B3B2B]/70">{props.label}</span>
       <span className="text-sm font-bold tabular-nums">{props.value}</span>
     </div>
   );

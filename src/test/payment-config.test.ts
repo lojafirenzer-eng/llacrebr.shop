@@ -407,15 +407,15 @@ describe("liberpay adapter", () => {
     const cfg = getProviderConfig("liberpay", {
       LIBERPAY_CLIENT_ID: "cid",
       LIBERPAY_CLIENT_SECRET: "sec",
-      LIBERPAY_PROXY_URL: "https://pix.lacre.shop/",
+      LIBERPAY_PROXY_URL: "https://pix.lacrebr.shop/",
       LIBERPAY_PROXY_SECRET: "relay-secret",
     });
     if (!cfg || cfg.provider !== "liberpay") throw new Error("expected liberpay");
-    expect(cfg.apiBaseUrl).toBe("https://pix.lacre.shop");
+    expect(cfg.apiBaseUrl).toBe("https://pix.lacrebr.shop");
     const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify({ token: "tok" }), { status: 200 }));
     const headers = await liberPayAuthHeaders(cfg, fetchMock as unknown as typeof fetch);
     expect(headers).toEqual({ Authorization: "Bearer tok", "x-proxy-secret": "relay-secret" });
-    expect(fetchMock.mock.calls[0]![0]).toBe("https://pix.lacre.shop/auth/token");
+    expect(fetchMock.mock.calls[0]![0]).toBe("https://pix.lacrebr.shop/auth/token");
     expect(() =>
       getProviderConfig("liberpay", {
         LIBERPAY_CLIENT_ID: "c",
@@ -506,7 +506,7 @@ describe("liberpay router end-to-end", () => {
     globalThis.fetch = fetchMock as unknown as typeof fetch;
 
     const createRes = await handlePaymentRouter(
-      new Request("https://www.lacre.shop/api/public/payment", {
+      new Request("https://lacrebr.shop/api/public/payment", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify(VALID_CHECKOUT_PAYLOAD),
@@ -523,7 +523,7 @@ describe("liberpay router end-to-end", () => {
     expect(String(created["qrImage"])).toMatch(/^data:image\/svg\+xml;utf8,/);
 
     const pollRes = await handlePaymentRouter(
-      new Request(`https://www.lacre.shop/api/public/payment-status?id=${txId}`),
+      new Request(`https://lacrebr.shop/api/public/payment-status?id=${txId}`),
     );
     expect(pollRes?.status).toBe(200);
     expect(await pollRes!.json()).toEqual({ status: "PAID" });
@@ -549,7 +549,7 @@ describe("liberpay router end-to-end", () => {
     }) as unknown as typeof fetch;
 
     const res = await handlePaymentRouter(
-      new Request("https://www.lacre.shop/api/public/payment", {
+      new Request("https://lacrebr.shop/api/public/payment", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify(VALID_CHECKOUT_PAYLOAD),
@@ -567,7 +567,7 @@ describe("liberpay router end-to-end", () => {
       new Response(JSON.stringify({ error: "Credenciais invalidas" }), { status: 401 }),
     ) as unknown as typeof fetch;
     const res401 = await handlePaymentRouter(
-      new Request("https://www.lacre.shop/api/public/payment", {
+      new Request("https://lacrebr.shop/api/public/payment", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify(VALID_CHECKOUT_PAYLOAD),
@@ -582,7 +582,7 @@ describe("liberpay router end-to-end", () => {
       new Response(JSON.stringify({ error: "IP nao autorizado" }), { status: 403 }),
     ) as unknown as typeof fetch;
     const res403 = await handlePaymentRouter(
-      new Request("https://www.lacre.shop/api/public/payment", {
+      new Request("https://lacrebr.shop/api/public/payment", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify(VALID_CHECKOUT_PAYLOAD),
@@ -602,7 +602,7 @@ describe("liberpay router end-to-end", () => {
       return new Response(JSON.stringify({ error: "Too many requests" }), { status: 429 });
     }) as unknown as typeof fetch;
     const res429 = await handlePaymentRouter(
-      new Request("https://www.lacre.shop/api/public/payment", {
+      new Request("https://lacrebr.shop/api/public/payment", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify(VALID_CHECKOUT_PAYLOAD),
@@ -643,7 +643,7 @@ describe("liberpay router end-to-end", () => {
 
     // Unsigned webhook rejected with 401
     const badRes = await handlePaymentRouter(
-      new Request("https://www.lacre.shop/api/public/liberpay-webhook", {
+      new Request("https://lacrebr.shop/api/public/liberpay-webhook", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ event: "payment.paid", id: txId, status: "paid" }),
@@ -662,7 +662,7 @@ describe("liberpay router end-to-end", () => {
     });
     const sig = signLiberPayBody(paidBody, "whsec_lp_router");
     const paidRes = await handlePaymentRouter(
-      new Request("https://www.lacre.shop/api/public/liberpay-webhook", {
+      new Request("https://lacrebr.shop/api/public/liberpay-webhook", {
         method: "POST",
         headers: {
           "content-type": "application/json",
@@ -678,7 +678,7 @@ describe("liberpay router end-to-end", () => {
 
     // Duplicate delivery ID ignored idempotently
     const dupRes = await handlePaymentRouter(
-      new Request("https://www.lacre.shop/api/public/liberpay-webhook", {
+      new Request("https://lacrebr.shop/api/public/liberpay-webhook", {
         method: "POST",
         headers: {
           "content-type": "application/json",
@@ -695,7 +695,7 @@ describe("liberpay router end-to-end", () => {
     const lateCreatedBody = JSON.stringify({ event: "payment.created", id: txId, status: "pending" });
     const lateSig = signLiberPayBody(lateCreatedBody, "whsec_lp_router");
     const lateRes = await handlePaymentRouter(
-      new Request("https://www.lacre.shop/api/public/liberpay-webhook", {
+      new Request("https://lacrebr.shop/api/public/liberpay-webhook", {
         method: "POST",
         headers: {
           "content-type": "application/json",
@@ -711,7 +711,7 @@ describe("liberpay router end-to-end", () => {
 
     // Subsequent status poll returns PAID without re-firing email
     const pollRes = await handlePaymentRouter(
-      new Request(`https://www.lacre.shop/api/public/payment-status?id=${txId}`),
+      new Request(`https://lacrebr.shop/api/public/payment-status?id=${txId}`),
     );
     expect(pollRes?.status).toBe(200);
     expect(await pollRes!.json()).toEqual({ status: "PAID" });
@@ -738,7 +738,7 @@ describe("liberpay router end-to-end", () => {
     }) as unknown as typeof fetch;
 
     const forgedRes = await handlePaymentRouter(
-      new Request("https://www.lacre.shop/api/public/liberpay-webhook", {
+      new Request("https://lacrebr.shop/api/public/liberpay-webhook", {
         method: "POST",
         headers: {
           "content-type": "application/json",
@@ -774,7 +774,7 @@ describe("liberpay router end-to-end", () => {
     }) as unknown as typeof fetch;
 
     const res = await handlePaymentRouter(
-      new Request("https://www.lacre.shop/api/public/payment", {
+      new Request("https://lacrebr.shop/api/public/payment", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify(VALID_CHECKOUT_PAYLOAD),
@@ -807,7 +807,7 @@ describe("liberpay router end-to-end", () => {
       "/api/public/vizzionpay-webhook",
     ]) {
       const res = await handlePaymentRouter(
-        new Request(`https://www.lacre.shop${path}`, {
+        new Request(`https://lacrebr.shop${path}`, {
           method: "POST",
           headers: { "content-type": "application/json" },
           body: JSON.stringify({ event: "sale.paid" }),

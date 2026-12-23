@@ -338,7 +338,7 @@ Maria Tabulada\tmaria.tab@example.com\t21977776666\tR$ 134,80\t19/04/2026 16:40\
       resendListEmails: [
         {
           id: "re_hist_001",
-          from: "Lacrê <vendas@lacre.shop>",
+          from: "Lacrê <vendas@lacrebr.shop>",
           to: ["carla@example.com"],
           subject: "Seu pedido CRCCRON01 está em trânsito · Lacrê",
           created_at: "2026-12-03T18:00:00.000Z",
@@ -379,7 +379,7 @@ Maria Tabulada\tmaria.tab@example.com\t21977776666\tR$ 134,80\t19/04/2026 16:40\
     expect(run3.sentCount).toBe(1);
     expect(run3.results[0]?.etapa).toBe("postado_1h");
 
-    // Sync from Resend pulls the historical "em_transito" email from vendas@lacre.shop without duplicating
+    // Sync from Resend pulls the historical "em_transito" email from vendas@lacrebr.shop without duplicating
     const sync1 = await syncEmailsFromResend();
     expect(sync1.ok).toBe(true);
     expect(sync1.matchedFromLacre).toBe(1);
@@ -411,12 +411,12 @@ Maria Tabulada\tmaria.tab@example.com\t21977776666\tR$ 134,80\t19/04/2026 16:40\
     vi.stubGlobal("fetch", mock.fetchMock);
 
     // Unauthenticated requests rejected
-    expect((await handleOrdersApiRouter(new Request("https://www.lacre.shop/api/admin/pedidos")))?.status).toBe(401);
-    expect((await handleOrdersApiRouter(new Request("https://www.lacre.shop/api/rastreio/atualizar")))?.status).toBe(401);
+    expect((await handleOrdersApiRouter(new Request("https://lacrebr.shop/api/admin/pedidos")))?.status).toBe(401);
+    expect((await handleOrdersApiRouter(new Request("https://lacrebr.shop/api/rastreio/atualizar")))?.status).toBe(401);
 
     // Admin login
     const loginRes = await handleOrdersApiRouter(
-      new Request("https://www.lacre.shop/api/admin/auth", {
+      new Request("https://lacrebr.shop/api/admin/auth", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ action: "login", password: "senha-super-segura-2026" }),
@@ -426,7 +426,7 @@ Maria Tabulada\tmaria.tab@example.com\t21977776666\tR$ 134,80\t19/04/2026 16:40\
 
     // Import 8 seed orders via /api/admin/importar
     const seedRes = await handleOrdersApiRouter(
-      new Request("https://www.lacre.shop/api/admin/importar", {
+      new Request("https://lacrebr.shop/api/admin/importar", {
         method: "POST",
         headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
         body: JSON.stringify({ action: "seed" }),
@@ -444,7 +444,7 @@ Maria Tabulada\tmaria.tab@example.com\t21977776666\tR$ 134,80\t19/04/2026 16:40\
 
     // Filter "Sem e-mail enviado" returns all 8 paid orders initially
     const semEmailRes = await handleOrdersApiRouter(
-      new Request("https://www.lacre.shop/api/admin/pedidos?status=sem_email", {
+      new Request("https://lacrebr.shop/api/admin/pedidos?status=sem_email", {
         headers: { authorization: `Bearer ${token}` },
       }),
     );
@@ -453,7 +453,7 @@ Maria Tabulada\tmaria.tab@example.com\t21977776666\tR$ 134,80\t19/04/2026 16:40\
 
     // Public tracking masks customer email
     const pubRes = await handleOrdersApiRouter(
-      new Request(`https://www.lacre.shop/api/rastreio?codigo=${firstOrder.external_order_id}`),
+      new Request(`https://lacrebr.shop/api/rastreio?codigo=${firstOrder.external_order_id}`),
     );
     const pubData = (await pubRes!.json()) as {
       found: boolean;
@@ -464,7 +464,7 @@ Maria Tabulada\tmaria.tab@example.com\t21977776666\tR$ 134,80\t19/04/2026 16:40\
 
     // POST /api/admin/postar saves real Correios code and sends email
     const postarRes = await handleOrdersApiRouter(
-      new Request("https://www.lacre.shop/api/admin/postar", {
+      new Request("https://lacrebr.shop/api/admin/postar", {
         method: "POST",
         headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
         body: JSON.stringify({ orderId: firstOrder.id, codigoRastreioReal: "AA556677889BR" }),
@@ -481,7 +481,7 @@ Maria Tabulada\tmaria.tab@example.com\t21977776666\tR$ 134,80\t19/04/2026 16:40\
 
     // Manual email failure logs error and marks hasEmailError
     const errRes = await handleOrdersApiRouter(
-      new Request("https://www.lacre.shop/api/admin/enviar-email", {
+      new Request("https://lacrebr.shop/api/admin/enviar-email", {
         method: "POST",
         headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
         body: JSON.stringify({ orderId: firstOrder.id, etapa: "em_transito" }),
@@ -498,7 +498,7 @@ Maria Tabulada\tmaria.tab@example.com\t21977776666\tR$ 134,80\t19/04/2026 16:40\
 
     // Cron authorized with CRON_SECRET succeeds
     const cronRes = await handleOrdersApiRouter(
-      new Request("https://www.lacre.shop/api/rastreio/atualizar", {
+      new Request("https://lacrebr.shop/api/rastreio/atualizar", {
         headers: { authorization: "Bearer cron-token-xyz" },
       }),
     );
@@ -509,7 +509,7 @@ Maria Tabulada\tmaria.tab@example.com\t21977776666\tR$ 134,80\t19/04/2026 16:40\
     vi.stubEnv("ADMIN_PASSWORD", "senha-vercel-2026");
 
     const loginRes = await handleOrdersApiRouter(
-      new Request("https://www.lacre.shop/api/admin/auth", {
+      new Request("https://lacrebr.shop/api/admin/auth", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ action: "login", password: "senha-vercel-2026" }),
@@ -521,7 +521,7 @@ Maria Tabulada\tmaria.tab@example.com\t21977776666\tR$ 134,80\t19/04/2026 16:40\
 
     // Simulate a fresh Vercel Serverless instance (in-memory session maps wiped)
     clearAdminSessionsForTests();
-    const authReq = new Request("https://www.lacre.shop/api/admin/pedidos", {
+    const authReq = new Request("https://lacrebr.shop/api/admin/pedidos", {
       headers: { authorization: `Bearer ${token}` },
     });
     expect(verifyAdminRequest(authReq)).toBe(true);
@@ -570,7 +570,7 @@ Maria Tabulada\tmaria.tab@example.com\t21977776666\tR$ 134,80\t19/04/2026 16:40\
     await updatePedidoStatusEnvio(orderManual.id, "Saiu para entrega");
 
     const loginRes = await handleOrdersApiRouter(
-      new Request("https://www.lacre.shop/api/admin/auth", {
+      new Request("https://lacrebr.shop/api/admin/auth", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ action: "login", password: "senha-revisao-2026" }),
@@ -579,7 +579,7 @@ Maria Tabulada\tmaria.tab@example.com\t21977776666\tR$ 134,80\t19/04/2026 16:40\
     const { token } = (await loginRes!.json()) as { token: string };
 
     const reviewRes = await handleOrdersApiRouter(
-      new Request("https://www.lacre.shop/api/admin/revisar-postagens", {
+      new Request("https://lacrebr.shop/api/admin/revisar-postagens", {
         method: "POST",
         headers: { authorization: `Bearer ${token}` },
       }),
@@ -617,7 +617,7 @@ Maria Tabulada\tmaria.tab@example.com\t21977776666\tR$ 134,80\t19/04/2026 16:40\
 
     // Fix missing email via PATCH action "cliente_email"
     const patchEmailRes = await handleOrdersApiRouter(
-      new Request("https://www.lacre.shop/api/admin/pedidos", {
+      new Request("https://lacrebr.shop/api/admin/pedidos", {
         method: "PATCH",
         headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
         body: JSON.stringify({
@@ -692,7 +692,7 @@ Maria Tabulada\tmaria.tab@example.com\t21977776666\tR$ 134,80\t19/04/2026 16:40\
     expect(previewGroups[0]?.duplicates.length).toBe(2);
 
     const loginRes = await handleOrdersApiRouter(
-      new Request("https://www.lacre.shop/api/admin/auth", {
+      new Request("https://lacrebr.shop/api/admin/auth", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ action: "login", password: "senha-merge-2026" }),
@@ -701,7 +701,7 @@ Maria Tabulada\tmaria.tab@example.com\t21977776666\tR$ 134,80\t19/04/2026 16:40\
     const { token } = (await loginRes!.json()) as { token: string };
 
     const mergeRes = await handleOrdersApiRouter(
-      new Request("https://www.lacre.shop/api/admin/mesclar-duplicados", {
+      new Request("https://lacrebr.shop/api/admin/mesclar-duplicados", {
         method: "POST",
         headers: { authorization: `Bearer ${token}` },
       }),

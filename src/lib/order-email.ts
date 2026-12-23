@@ -11,8 +11,8 @@ import {
   type EmailEtapa,
 } from "@/lib/orders/tracking";
 
-export const ORDER_EMAIL_FROM = "Lacrê <vendas@lacre.shop>";
-export const SITE_ORIGIN = "https://www.lacre.shop";
+export const ORDER_EMAIL_FROM = "Lacrê <vendas@lacrebr.shop>";
+export const SITE_ORIGIN = "https://lacrebr.shop";
 
 export type OrderEmailItem = { name: string; quantity: number; price: number };
 
@@ -89,39 +89,39 @@ function renderLacreEmailShell(opts: {
 }): string {
   return `<!doctype html>
 <html lang="pt-BR">
-<body style="margin:0;padding:24px 12px;background:#FFFDF9;font-family:'DM Sans',Arial,Helvetica,sans-serif;color:#1E120D">
-  <div style="max-width:560px;margin:0 auto;background:#FFFDF9;border-radius:16px;border:1px solid rgba(30,18,13,0.12);overflow:hidden;box-shadow:0 6px 24px rgba(30,18,13,0.06)">
-    <div style="padding:20px 28px 16px;text-align:center;border-bottom:3px solid #C21A35;background:#FFFDF9">
+<body style="margin:0;padding:24px 12px;background:#FBF9F5;font-family:'DM Sans',Arial,Helvetica,sans-serif;color:#1B3B2B">
+  <div style="max-width:560px;margin:0 auto;background:#FBF9F5;border-radius:16px;border:1px solid rgba(27,59,43,0.12);overflow:hidden;box-shadow:0 6px 24px rgba(27,59,43,0.06)">
+    <div style="padding:20px 28px 16px;text-align:center;border-bottom:3px solid #C9A86A;background:#FBF9F5">
       <a href="${esc(opts.siteUrl)}" style="text-decoration:none;display:inline-block">
         <img src="${esc(opts.siteUrl)}/logo-lacre.png" alt="Lacrê" width="112" height="32" style="display:inline-block;height:32px;width:auto;border:0" />
       </a>
     </div>
     <div style="padding:28px 28px 24px">
-      <h1 style="margin:0 0 12px;font-size:22px;line-height:1.25;font-weight:800;color:#C21A35">${opts.greeting}</h1>
-      <div style="margin:0 0 20px;font-size:15px;line-height:1.6;color:#1E120D">${opts.leadHtml}</div>
+      <h1 style="margin:0 0 12px;font-size:22px;line-height:1.25;font-weight:800;color:#1B3B2B">${opts.greeting}</h1>
+      <div style="margin:0 0 20px;font-size:15px;line-height:1.6;color:#1B3B2B">${opts.leadHtml}</div>
 
-      <div style="margin:0 0 22px;padding:18px 20px;border:2px dashed #C21A35;border-radius:12px;background:#FFFDF9;text-align:center">
-        <div style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:rgba(30,18,13,0.65);margin-bottom:6px">${esc(opts.boxLabel)}</div>
-        <div style="font-size:26px;font-weight:800;letter-spacing:0.06em;color:#C21A35;font-family:'Courier New',Courier,monospace">${esc(opts.boxCode)}</div>
-        ${opts.boxSubtext ? `<div style="margin-top:6px;font-size:12px;color:rgba(30,18,13,0.65)">${opts.boxSubtext}</div>` : ""}
+      <div style="margin:0 0 22px;padding:18px 20px;border:2px dashed #C9A86A;border-radius:12px;background:#FBF9F5;text-align:center">
+        <div style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:rgba(27,59,43,0.65);margin-bottom:6px">${esc(opts.boxLabel)}</div>
+        <div style="font-size:26px;font-weight:800;letter-spacing:0.06em;color:#1B3B2B;font-family:'Courier New',Courier,monospace">${esc(opts.boxCode)}</div>
+        ${opts.boxSubtext ? `<div style="margin-top:6px;font-size:12px;color:rgba(27,59,43,0.65)">${opts.boxSubtext}</div>` : ""}
       </div>
 
       <div style="text-align:center;margin:0 0 20px">
-        <a href="${esc(opts.ctaUrl)}" style="display:inline-block;background:#C21A35;color:#FFFDF9;text-decoration:none;font-weight:700;font-size:15px;padding:13px 28px;border-radius:9999px">${esc(opts.ctaLabel)}</a>
+        <a href="${esc(opts.ctaUrl)}" style="display:inline-block;background:#1B3B2B;color:#FBF9F5;text-decoration:none;font-weight:700;font-size:15px;padding:13px 28px;border-radius:9999px">${esc(opts.ctaLabel)}</a>
       </div>
 
       ${
         opts.secondaryLinkLabel && opts.secondaryLinkUrl
-          ? `<p style="text-align:center;margin:0 0 20px;font-size:13px"><a href="${esc(opts.secondaryLinkUrl)}" style="color:#C21A35;font-weight:700;text-decoration:underline">${esc(opts.secondaryLinkLabel)}</a></p>`
+          ? `<p style="text-align:center;margin:0 0 20px;font-size:13px"><a href="${esc(opts.secondaryLinkUrl)}" style="color:#C9A86A;font-weight:700;text-decoration:underline">${esc(opts.secondaryLinkLabel)}</a></p>`
           : ""
       }
 
       ${opts.extraBodyHtml || ""}
 
-      <p style="margin:18px 0 0;font-size:12px;line-height:1.55;color:rgba(30,18,13,0.6)">${esc(opts.footnoteText)}</p>
+      <p style="margin:18px 0 0;font-size:12px;line-height:1.55;color:rgba(27,59,43,0.6)">${esc(opts.footnoteText)}</p>
     </div>
-    <div style="padding:16px 28px;background:rgba(30,18,13,0.03);border-top:1px solid rgba(30,18,13,0.12);text-align:center;font-size:12px;line-height:1.55;color:rgba(30,18,13,0.65)">
-      <div>Qualquer dúvida, é só responder este e-mail ou escrever para <a href="mailto:${esc(COMPANY.supportEmail)}" style="color:#C21A35;font-weight:700;text-decoration:none">${esc(COMPANY.supportEmail)}</a>.</div>
+    <div style="padding:16px 28px;background:rgba(27,59,43,0.03);border-top:1px solid rgba(27,59,43,0.12);text-align:center;font-size:12px;line-height:1.55;color:rgba(27,59,43,0.65)">
+      <div>Qualquer dúvida, é só responder este e-mail ou escrever para <a href="mailto:${esc(COMPANY.supportEmail)}" style="color:#C9A86A;font-weight:700;text-decoration:none">${esc(COMPANY.supportEmail)}</a>.</div>
       <div style="margin-top:4px">${esc(COMPANY.legalName)} · ${esc(COMPANY.cnpjFormatted)}</div>
     </div>
   </div>
@@ -139,21 +139,21 @@ export function orderEmailHtml(o: OrderEmail): string {
   const rows = o.items
     .map(
       (i) =>
-        `<tr><td style="padding:8px 0;border-bottom:1px solid rgba(30,18,13,0.12);color:#1E120D">${esc(i.name)} × ${i.quantity}</td><td style="padding:8px 0;border-bottom:1px solid rgba(30,18,13,0.12);text-align:right;font-weight:600;color:#1E120D">${brl(i.price * i.quantity)}</td></tr>`,
+        `<tr><td style="padding:8px 0;border-bottom:1px solid rgba(27,59,43,0.12);color:#1B3B2B">${esc(i.name)} × ${i.quantity}</td><td style="padding:8px 0;border-bottom:1px solid rgba(27,59,43,0.12);text-align:right;font-weight:600;color:#1B3B2B">${brl(i.price * i.quantity)}</td></tr>`,
     )
     .join("");
 
   const summaryTable = `
-    <div style="margin:20px 0 0;padding:16px;background:rgba(30,18,13,0.03);border:1px solid rgba(30,18,13,0.12);border-radius:12px">
-      <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:rgba(30,18,13,0.65);margin-bottom:8px">Resumo do pedido</div>
+    <div style="margin:20px 0 0;padding:16px;background:rgba(27,59,43,0.03);border:1px solid rgba(27,59,43,0.12);border-radius:12px">
+      <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:rgba(27,59,43,0.65);margin-bottom:8px">Resumo do pedido</div>
       <table style="width:100%;border-collapse:collapse;font-size:14px">
         ${rows}
         <tr>
-          <td style="padding:10px 0 2px;font-weight:800;color:#1E120D">Total pago${o.method === "pix" ? " (Pix)" : " (cartão)"}</td>
-          <td style="padding:10px 0 2px;text-align:right;font-weight:800;color:#C21A35">${brl(o.amount)}</td>
+          <td style="padding:10px 0 2px;font-weight:800;color:#1B3B2B">Total pago${o.method === "pix" ? " (Pix)" : " (cartão)"}</td>
+          <td style="padding:10px 0 2px;text-align:right;font-weight:800;color:#1B3B2B">${brl(o.amount)}</td>
         </tr>
       </table>
-      ${paidDateText ? `<div style="margin-top:8px;font-size:12px;color:rgba(30,18,13,0.65)">Pagamento confirmado em ${esc(paidDateText)} (horário de Brasília)</div>` : ""}
+      ${paidDateText ? `<div style="margin-top:8px;font-size:12px;color:rgba(27,59,43,0.65)">Pagamento confirmado em ${esc(paidDateText)} (horário de Brasília)</div>` : ""}
     </div>
   `;
 

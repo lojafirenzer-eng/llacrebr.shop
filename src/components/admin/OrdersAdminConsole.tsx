@@ -100,14 +100,14 @@ function formatPhoneBR(raw: string | null | undefined): string {
 function statusBadgeClass(status: StatusEnvio): string {
   switch (status) {
     case "Entregue":
-      return "border-[#C21A35]/25 bg-[#C21A35]/[0.08] text-[#C21A35]";
+      return "border-[#C9A86A]/25 bg-[#C9A86A]/16 text-[#C9A86A]";
     case "Saiu para entrega":
-      return "border-[#1E120D]/15 bg-[#1E120D]/[0.05] text-[#1E120D]";
+      return "border-[#1B3B2B]/15 bg-[#1B3B2B]/[0.05] text-[#1B3B2B]";
     case "Em trânsito":
     case "Objeto postado no centro logístico":
-      return "border-[#1E120D]/15 bg-[#1E120D]/[0.05] text-[#1E120D]";
+      return "border-[#1B3B2B]/15 bg-[#1B3B2B]/[0.05] text-[#1B3B2B]";
     default:
-      return "border-[#C21A35]/25 bg-[#1E120D]/[0.04] text-[#C21A35]";
+      return "border-[#C9A86A]/25 bg-[#1B3B2B]/[0.04] text-[#C9A86A]";
   }
 }
 
@@ -488,7 +488,7 @@ export function OrdersAdminConsole() {
       }
       setFeedback({
         type: "success",
-        message: `Resend sincronizado: ${body.totalResendChecked ?? 0} e-mails lidos · ${body.matchedFromLacre ?? 0} de vendas@lacre.shop · ${body.insertedLogs ?? 0} novos logs salvos no Supabase · ${body.alreadySynced ?? 0} já estavam registrados.`,
+        message: `Resend sincronizado: ${body.totalResendChecked ?? 0} e-mails lidos · ${body.matchedFromLacre ?? 0} de vendas@lacrebr.shop · ${body.insertedLogs ?? 0} novos logs salvos no Supabase · ${body.alreadySynced ?? 0} já estavam registrados.`,
       });
     } catch {
       setFeedback({ type: "error", message: "Erro de conexão ao sincronizar com o Resend." });
@@ -1014,20 +1014,20 @@ export function OrdersAdminConsole() {
   // Tela de login / autenticação
   if (!authToken) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#FFFDF9] px-4 py-10 text-[#1E120D]">
-        <div className="w-full max-w-md rounded-2xl border border-[#1E120D]/12 bg-[#FFFDF9] p-6 shadow-[0_12px_36px_rgba(30, 18, 13, 0.08)] sm:p-8">
+      <div className="flex min-h-screen items-center justify-center bg-[#FBF9F5] px-4 py-10 text-[#1B3B2B]">
+        <div className="w-full max-w-md rounded-2xl border border-[#1B3B2B]/12 bg-[#FBF9F5] p-6 shadow-[0_12px_36px_rgba(27, 59, 43, 0.08)] sm:p-8">
           <div className="flex items-center justify-between">
             <img src="/logo-lacre.png" alt="Lacrê" width={108} height={30} className="h-7 w-auto" />
-            <span className="inline-flex items-center gap-1 rounded-full bg-[#1E120D]/[0.04] px-2.5 py-1 text-[11px] font-bold text-[#C21A35]">
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#1B3B2B]/[0.04] px-2.5 py-1 text-[11px] font-bold text-[#C9A86A]">
               <Lock className="size-3" aria-hidden="true" />
               Área Restrita
             </span>
           </div>
 
-          <h1 className="mt-5 text-2xl font-extrabold tracking-tight text-[#1E120D]">
+          <h1 className="mt-5 text-2xl font-extrabold tracking-tight text-[#1B3B2B]">
             Painel Admin Lacrê
           </h1>
-          <p className="mt-1.5 text-sm text-[#1E120D]/70">
+          <p className="mt-1.5 text-sm text-[#1B3B2B]/70">
             {authMode === "setup_required"
               ? "Configure a senha inicial do painel ou defina a variável de ambiente ADMIN_PASSWORD."
               : "Entre com a senha configurada em ADMIN_PASSWORD para gerenciar pedidos no Supabase, rastreio e e-mails."}
@@ -1035,7 +1035,7 @@ export function OrdersAdminConsole() {
 
           <form onSubmit={handleAuthSubmit} className="mt-6 space-y-4">
             <div>
-              <label htmlFor="admin-pass" className="block text-xs font-bold uppercase tracking-wide text-[#1E120D]/60">
+              <label htmlFor="admin-pass" className="block text-xs font-bold uppercase tracking-wide text-[#1B3B2B]/60">
                 {authMode === "setup_required" ? "Nova senha (mín. 8 caracteres)" : "Senha de administrador"}
               </label>
               <input
@@ -1046,7 +1046,7 @@ export function OrdersAdminConsole() {
                 onChange={(e) => setPassword(e.target.value)}
                 autoComplete="current-password"
                 placeholder="Digite a senha do painel"
-                className="mt-1.5 h-12 w-full rounded-xl border border-[#1E120D]/12 bg-[#FFFDF9] px-3.5 text-sm text-[#1E120D] focus:border-[#C21A35] focus:outline-none focus:ring-3 focus:ring-[#C21A35]/15"
+                className="mt-1.5 h-12 w-full rounded-xl border border-[#1B3B2B]/12 bg-[#FBF9F5] px-3.5 text-sm text-[#1B3B2B] focus:border-[#C9A86A] focus:outline-none focus:ring-3 focus:ring-[#C9A86A]/15"
               />
             </div>
 
@@ -1054,7 +1054,7 @@ export function OrdersAdminConsole() {
               <div>
                 <label
                   htmlFor="admin-pass-confirm"
-                  className="block text-xs font-bold uppercase tracking-wide text-[#1E120D]/60"
+                  className="block text-xs font-bold uppercase tracking-wide text-[#1B3B2B]/60"
                 >
                   Confirmar senha
                 </label>
@@ -1065,13 +1065,13 @@ export function OrdersAdminConsole() {
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="Repita a senha"
-                  className="mt-1.5 h-12 w-full rounded-xl border border-[#1E120D]/12 bg-[#FFFDF9] px-3.5 text-sm text-[#1E120D] focus:border-[#C21A35] focus:outline-none focus:ring-3 focus:ring-[#C21A35]/15"
+                  className="mt-1.5 h-12 w-full rounded-xl border border-[#1B3B2B]/12 bg-[#FBF9F5] px-3.5 text-sm text-[#1B3B2B] focus:border-[#C9A86A] focus:outline-none focus:ring-3 focus:ring-[#C9A86A]/15"
                 />
               </div>
             ) : null}
 
             {authError ? (
-              <p role="alert" className="rounded-xl border border-[#C21A35]/25 bg-[#1E120D]/[0.04] px-3.5 py-2.5 text-xs font-semibold text-[#C21A35]">
+              <p role="alert" className="rounded-xl border border-[#C9A86A]/25 bg-[#1B3B2B]/[0.04] px-3.5 py-2.5 text-xs font-semibold text-[#C9A86A]">
                 {authError}
               </p>
             ) : null}
@@ -1079,19 +1079,19 @@ export function OrdersAdminConsole() {
             <button
               type="submit"
               disabled={authSubmitting || authMode === "loading"}
-              className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[#C21A35] px-4 py-3 text-sm font-bold text-[#FFFDF9] transition-colors hover:bg-[#C21A35]/90 disabled:opacity-60"
+              className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[#1B3B2B] px-4 py-3 text-sm font-bold text-[#FBF9F5] transition-colors hover:bg-[#1B3B2B]/90 hover:ring-2 hover:ring-[#C9A86A]/70 disabled:opacity-60"
             >
               {authSubmitting ? <Loader2 className="size-4 animate-spin" /> : <ShieldCheck className="size-4" />}
               {authMode === "setup_required" ? "Criar senha e entrar" : "Entrar no painel"}
             </button>
           </form>
 
-          <div className="mt-5 flex items-center justify-between border-t border-[#1E120D]/12 pt-4 text-xs text-[#1E120D]/60">
-            <a href="/" className="inline-flex items-center gap-1 font-semibold hover:text-[#C21A35]">
+          <div className="mt-5 flex items-center justify-between border-t border-[#1B3B2B]/12 pt-4 text-xs text-[#1B3B2B]/60">
+            <a href="/" className="inline-flex items-center gap-1 font-semibold hover:text-[#C9A86A]">
               <ArrowLeft className="size-3.5" />
               Voltar para a loja
             </a>
-            <a href="/admin/recuperacao" className="font-semibold hover:text-[#C21A35]">
+            <a href="/admin/recuperacao" className="font-semibold hover:text-[#C9A86A]">
               Painel de Recuperação →
             </a>
           </div>
@@ -1101,27 +1101,27 @@ export function OrdersAdminConsole() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FFFDF9] text-[#1E120D]">
+    <div className="min-h-screen bg-[#FBF9F5] text-[#1B3B2B]">
       {/* Modal de confirmação antes de disparar e-mails em lote */}
       {confirmBatchOpen ? (
         <div
           role="dialog"
           aria-modal="true"
           aria-labelledby="batch-modal-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#1E120D]/50 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#1B3B2B]/50 p-4 backdrop-blur-xs"
         >
-          <div className="w-full max-w-md rounded-2xl border border-[#1E120D]/12 bg-[#FFFDF9] p-6 shadow-2xl">
-            <h2 id="batch-modal-title" className="text-lg font-extrabold text-[#1E120D]">
+          <div className="w-full max-w-md rounded-2xl border border-[#1B3B2B]/12 bg-[#FBF9F5] p-6 shadow-2xl">
+            <h2 id="batch-modal-title" className="text-lg font-extrabold text-[#1B3B2B]">
               Confirmar envio em lote via Resend
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-[#1E120D]/70">
+            <p className="mt-2 text-sm leading-relaxed text-[#1B3B2B]/70">
               Serão processados{" "}
-              <strong className="font-extrabold text-[#C21A35]">
+              <strong className="font-extrabold text-[#C9A86A]">
                 {summary.pendingDueEmails} pedido(s) pago(s)
               </strong>{" "}
               que possuem etapa de e-mail pendente no Supabase (ex.: confirmação ou atualização de envio).
             </p>
-            <p className="mt-2 rounded-xl border border-[#C21A35]/25 bg-[#C21A35]/[0.08] px-3.5 py-2.5 text-xs text-[#C21A35]">
+            <p className="mt-2 rounded-xl border border-[#C9A86A]/25 bg-[#C9A86A]/16 px-3.5 py-2.5 text-xs text-[#C9A86A]">
               Proteção anti-duplicidade ativa: clientes que já receberam a etapa em{" "}
               <code className="font-mono font-bold">email_logs</code> não serão enviados novamente.
             </p>
@@ -1129,7 +1129,7 @@ export function OrdersAdminConsole() {
               <button
                 type="button"
                 onClick={() => setConfirmBatchOpen(false)}
-                className="min-h-[42px] rounded-xl border border-[#1E120D]/12 bg-[#FFFDF9] px-4 py-2 text-xs font-bold text-[#1E120D] hover:bg-[#FFFDF9]"
+                className="min-h-[42px] rounded-xl border border-[#1B3B2B]/12 bg-[#FBF9F5] px-4 py-2 text-xs font-bold text-[#1B3B2B] hover:bg-[#FBF9F5]"
               >
                 Cancelar
               </button>
@@ -1137,7 +1137,7 @@ export function OrdersAdminConsole() {
                 type="button"
                 disabled={sendingBatch}
                 onClick={() => void handleSendBatchPending()}
-                className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-[#C21A35] px-4 py-2 text-xs font-bold text-[#FFFDF9] hover:bg-[#C21A35]/90 disabled:opacity-60"
+                className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-[#1B3B2B] px-4 py-2 text-xs font-bold text-[#FBF9F5] hover:bg-[#1B3B2B]/90 hover:ring-2 hover:ring-[#C9A86A]/70 disabled:opacity-60"
               >
                 {sendingBatch ? <Loader2 className="size-3.5 animate-spin" /> : <Send className="size-3.5" />}
                 Confirmar e enviar agora ({summary.pendingDueEmails})
@@ -1148,18 +1148,18 @@ export function OrdersAdminConsole() {
       ) : null}
 
       {/* Cabeçalho fixo do painel */}
-      <header className="sticky top-0 z-30 border-b border-[#1E120D]/12 bg-[#FFFDF9]/95 backdrop-blur">
+      <header className="sticky top-0 z-30 border-b border-[#1B3B2B]/12 bg-[#FBF9F5]/95 backdrop-blur">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3">
             <a href="/" aria-label="Lacrê">
               <img src="/logo-lacre.png" alt="Lacrê" width={96} height={28} className="h-7 w-auto" />
             </a>
-            <div className="h-5 w-px bg-[#1E120D]/[0.04]" />
+            <div className="h-5 w-px bg-[#1B3B2B]/[0.04]" />
             <div>
-              <h1 className="text-sm font-extrabold text-[#1E120D] sm:text-base">
+              <h1 className="text-sm font-extrabold text-[#1B3B2B] sm:text-base">
                 Admin · Pedidos, Rastreio & E-mails (Supabase)
               </h1>
-              <p className="hidden text-xs text-[#1E120D]/60 sm:block">
+              <p className="hidden text-xs text-[#1B3B2B]/60 sm:block">
                 Importação Sync Pay, códigos Correios, histórico Resend e fuso de Brasília
               </p>
             </div>
@@ -1168,20 +1168,20 @@ export function OrdersAdminConsole() {
           <div className="flex flex-wrap items-center gap-2">
             <a
               href="/admin/chat"
-              className="inline-flex min-h-[38px] items-center whitespace-nowrap rounded-lg border border-[#1E120D]/12 bg-[#FFFDF9] px-3 py-1.5 text-xs font-bold text-[#1E120D] transition-colors hover:bg-[#FFFDF9]"
+              className="inline-flex min-h-[38px] items-center whitespace-nowrap rounded-lg border border-[#1B3B2B]/12 bg-[#FBF9F5] px-3 py-1.5 text-xs font-bold text-[#1B3B2B] transition-colors hover:bg-[#FBF9F5]"
             >
               Conversas & IA
             </a>
             <a
               href="/admin/recuperacao"
-              className="inline-flex min-h-[38px] items-center whitespace-nowrap rounded-lg border border-[#1E120D]/12 bg-[#FFFDF9] px-3 py-1.5 text-xs font-bold text-[#1E120D] transition-colors hover:bg-[#FFFDF9]"
+              className="inline-flex min-h-[38px] items-center whitespace-nowrap rounded-lg border border-[#1B3B2B]/12 bg-[#FBF9F5] px-3 py-1.5 text-xs font-bold text-[#1B3B2B] transition-colors hover:bg-[#FBF9F5]"
             >
               Recuperação & Gateways
             </a>
             <button
               type="button"
               onClick={() => setShowTestForm((v) => !v)}
-              className="inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#1E120D]/12 bg-[#FFFDF9] px-3 py-1.5 text-xs font-bold text-[#1E120D] transition-colors hover:bg-[#FFFDF9]"
+              className="inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#1B3B2B]/12 bg-[#FBF9F5] px-3 py-1.5 text-xs font-bold text-[#1B3B2B] transition-colors hover:bg-[#FBF9F5]"
             >
               <Plus className="size-3.5" />
               Pedido teste
@@ -1190,7 +1190,7 @@ export function OrdersAdminConsole() {
               type="button"
               onClick={() => void handleRevisarPostagens()}
               disabled={reviewingPostagens || !supabaseConfigured}
-              className="inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#C21A35] px-3 py-1.5 text-xs font-bold text-[#FFFDF9] transition-colors hover:bg-[#C21A35] disabled:opacity-50"
+              className="inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#1B3B2B] px-3 py-1.5 text-xs font-bold text-[#1B3B2B] transition-colors hover:bg-[#C9A86A] hover:text-[#1B3B2B] disabled:opacity-50"
             >
               {reviewingPostagens ? <Loader2 className="size-3.5 animate-spin" /> : <CalendarCheck className="size-3.5" />}
               Revisar Postagens
@@ -1201,8 +1201,8 @@ export function OrdersAdminConsole() {
               disabled={mergingDuplicates || !supabaseConfigured}
               className={`inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-lg border px-3 py-1.5 text-xs font-bold transition-colors disabled:opacity-50 ${
                 duplicateCandidatesCount > 0
-                  ? "border-[#1E120D]/15 bg-[#1E120D]/[0.05] text-[#1E120D] hover:bg-[#1E120D]/[0.05]"
-                  : "border-[#1E120D]/12 bg-[#FFFDF9] text-[#1E120D] hover:bg-[#FFFDF9]"
+                  ? "border-[#1B3B2B]/15 bg-[#1B3B2B]/[0.05] text-[#1B3B2B] hover:bg-[#1B3B2B]/[0.05]"
+                  : "border-[#1B3B2B]/12 bg-[#FBF9F5] text-[#1B3B2B] hover:bg-[#FBF9F5]"
               }`}
             >
               {mergingDuplicates ? <Loader2 className="size-3.5 animate-spin" /> : <GitMerge className="size-3.5" />}
@@ -1212,7 +1212,7 @@ export function OrdersAdminConsole() {
               type="button"
               onClick={() => void handleSyncResend()}
               disabled={syncingResend || !supabaseConfigured}
-              className="inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#1E120D]/15 bg-[#1E120D]/[0.05] px-3 py-1.5 text-xs font-bold text-[#1E120D] transition-colors hover:bg-[#1E120D]/[0.05] disabled:opacity-50"
+              className="inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#1B3B2B]/15 bg-[#1B3B2B]/[0.05] px-3 py-1.5 text-xs font-bold text-[#1B3B2B] transition-colors hover:bg-[#1B3B2B]/[0.05] disabled:opacity-50"
             >
               {syncingResend ? <Loader2 className="size-3.5 animate-spin" /> : <Mail className="size-3.5" />}
               Sincronizar com Resend
@@ -1221,7 +1221,7 @@ export function OrdersAdminConsole() {
               type="button"
               onClick={() => setConfirmBatchOpen(true)}
               disabled={sendingBatch || summary.pendingDueEmails === 0 || !supabaseConfigured}
-              className="inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#C21A35] px-3 py-1.5 text-xs font-bold text-[#FFFDF9] transition-colors hover:bg-[#C21A35]/90 disabled:opacity-50"
+              className="inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#C9A86A] px-3 py-1.5 text-xs font-bold text-[#1B3B2B] transition-colors hover:bg-[#1B3B2B]/90 hover:ring-2 hover:ring-[#C9A86A]/70 disabled:opacity-50"
             >
               {sendingBatch ? <Loader2 className="size-3.5 animate-spin" /> : <Send className="size-3.5" />}
               Enviar p/ pagos pendentes ({summary.pendingDueEmails})
@@ -1230,7 +1230,7 @@ export function OrdersAdminConsole() {
               type="button"
               onClick={() => void handleRunCronNow()}
               disabled={runningCron || !supabaseConfigured}
-              className="inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#1E120D] px-3 py-1.5 text-xs font-bold text-[#FFFDF9] transition-colors hover:bg-[#1E120D] disabled:opacity-50"
+              className="inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#1B3B2B] px-3 py-1.5 text-xs font-bold text-[#1B3B2B] transition-colors hover:bg-[#1B3B2B] disabled:opacity-50"
             >
               {runningCron ? <Loader2 className="size-3.5 animate-spin" /> : <Play className="size-3.5" />}
               Processar Cron
@@ -1240,14 +1240,14 @@ export function OrdersAdminConsole() {
               onClick={() => authToken && void fetchOrders(authToken)}
               disabled={loading}
               aria-label="Atualizar pedidos"
-              className="inline-flex size-9 items-center justify-center rounded-lg border border-[#1E120D]/12 bg-[#FFFDF9] text-[#1E120D] hover:bg-[#FFFDF9]"
+              className="inline-flex size-9 items-center justify-center rounded-lg border border-[#1B3B2B]/12 bg-[#FBF9F5] text-[#1B3B2B] hover:bg-[#FBF9F5]"
             >
               <RefreshCw className={`size-4 ${loading ? "animate-spin" : ""}`} />
             </button>
             <button
               type="button"
               onClick={() => void handleLogout()}
-              className="inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#C21A35]/25 bg-[#1E120D]/[0.04] px-3 py-1.5 text-xs font-bold text-[#C21A35] hover:bg-[#C21A35]/[0.08]"
+              className="inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#C9A86A]/25 bg-[#1B3B2B]/[0.04] px-3 py-1.5 text-xs font-bold text-[#C9A86A] hover:bg-[#C9A86A]/16"
             >
               <LogOut className="size-3.5" />
               Sair
@@ -1258,8 +1258,8 @@ export function OrdersAdminConsole() {
 
       <main className="mx-auto max-w-[1440px] space-y-5 px-4 py-6 sm:px-6">
         {!supabaseConfigured ? (
-          <div className="flex items-start gap-2.5 rounded-xl border border-[#C21A35]/25 bg-[#C21A35]/[0.08] px-4 py-3.5 text-xs text-[#1E120D]">
-            <Database className="mt-0.5 size-4 shrink-0 text-[#C21A35]" />
+          <div className="flex items-start gap-2.5 rounded-xl border border-[#C9A86A]/25 bg-[#C9A86A]/16 px-4 py-3.5 text-xs text-[#1B3B2B]">
+            <Database className="mt-0.5 size-4 shrink-0 text-[#C9A86A]" />
             <div>
               <strong>SUPABASE_URL ou SUPABASE_SERVICE_ROLE_KEY não configuradas neste ambiente.</strong>{" "}
               Adicione ambas as variáveis na Vercel e execute o SQL em <code className="font-mono">supabase/schema.sql</code>{" "}
@@ -1269,8 +1269,8 @@ export function OrdersAdminConsole() {
         ) : null}
 
         {!resendConfigured ? (
-          <div className="flex items-start gap-2.5 rounded-xl border border-[#1E120D]/15 bg-[#1E120D]/[0.05] px-4 py-3 text-xs text-[#1E120D]">
-            <AlertTriangle className="mt-0.5 size-4 shrink-0 text-[#1E120D]" />
+          <div className="flex items-start gap-2.5 rounded-xl border border-[#1B3B2B]/15 bg-[#1B3B2B]/[0.05] px-4 py-3 text-xs text-[#1B3B2B]">
+            <AlertTriangle className="mt-0.5 size-4 shrink-0 text-[#1B3B2B]" />
             <div>
               <strong>RESEND_API_KEY não detectada neste ambiente.</strong> A importação e gestão de pedidos no
               Supabase continuam funcionando normalmente, mas disparos e sincronização no Resend exigem a chave.
@@ -1279,8 +1279,8 @@ export function OrdersAdminConsole() {
         ) : null}
 
         {supabaseConfigured && !cronSecretConfigured ? (
-          <div className="flex items-start gap-2.5 rounded-xl border border-[#1E120D]/15 bg-[#1E120D]/[0.05] px-4 py-3 text-xs text-[#1E120D]">
-            <Clock className="mt-0.5 size-4 shrink-0 text-[#1E120D]" />
+          <div className="flex items-start gap-2.5 rounded-xl border border-[#1B3B2B]/15 bg-[#1B3B2B]/[0.05] px-4 py-3 text-xs text-[#1B3B2B]">
+            <Clock className="mt-0.5 size-4 shrink-0 text-[#1B3B2B]" />
             <div>
               <strong>CRON_SECRET não configurado na Vercel:</strong> os botões <strong>Revisar Postagens</strong> e{" "}
               <strong>Processar Cron</strong> aqui no painel funcionam normalmente, mas para o agendamento automático de
@@ -1291,67 +1291,67 @@ export function OrdersAdminConsole() {
         ) : null}
 
         {lastReviewReport ? (
-          <div className="rounded-2xl border border-[#C21A35]/25 bg-[#C21A35]/[0.08] p-4 text-xs text-[#1E120D] shadow-xs">
+          <div className="rounded-2xl border border-[#C9A86A]/25 bg-[#C9A86A]/16 p-4 text-xs text-[#1B3B2B] shadow-xs">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2 font-extrabold text-[#C21A35]">
-                <CalendarCheck className="size-4 shrink-0 text-[#C21A35]" />
+              <div className="flex items-center gap-2 font-extrabold text-[#C9A86A]">
+                <CalendarCheck className="size-4 shrink-0 text-[#C9A86A]" />
                 <span>Relatório de Revisão de Postagens · {lastReviewReport.checkedAtBrasilia} (Brasília)</span>
               </div>
               <button
                 type="button"
                 onClick={() => setLastReviewReport(null)}
-                className="text-xs font-bold text-[#C21A35] underline"
+                className="text-xs font-bold text-[#C9A86A] underline"
               >
                 Ocultar
               </button>
             </div>
             <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
-              <div className="rounded-xl border border-[#C21A35]/25 bg-[#FFFDF9] px-3 py-2">
-                <p className="text-[10px] font-bold uppercase text-[#1E120D]/60">Pagos conferidos</p>
-                <p className="mt-0.5 text-lg font-extrabold tabular-nums text-[#1E120D]">
+              <div className="rounded-xl border border-[#C9A86A]/25 bg-[#FBF9F5] px-3 py-2">
+                <p className="text-[10px] font-bold uppercase text-[#1B3B2B]/60">Pagos conferidos</p>
+                <p className="mt-0.5 text-lg font-extrabold tabular-nums text-[#1B3B2B]">
                   {lastReviewReport.checkedOrders}
                 </p>
               </div>
-              <div className="rounded-xl border border-[#C21A35]/25 bg-[#FFFDF9] px-3 py-2">
-                <p className="text-[10px] font-bold uppercase text-[#1E120D]/60">Status atualizados DB</p>
-                <p className="mt-0.5 text-lg font-extrabold tabular-nums text-[#1E120D]">
+              <div className="rounded-xl border border-[#C9A86A]/25 bg-[#FBF9F5] px-3 py-2">
+                <p className="text-[10px] font-bold uppercase text-[#1B3B2B]/60">Status atualizados DB</p>
+                <p className="mt-0.5 text-lg font-extrabold tabular-nums text-[#1B3B2B]">
                   {lastReviewReport.statusUpdatedCount}
                 </p>
               </div>
-              <div className="rounded-xl border border-[#C21A35]/25 bg-[#FFFDF9] px-3 py-2">
-                <p className="text-[10px] font-bold uppercase text-[#1E120D]/60">E-mails disparados</p>
-                <p className="mt-0.5 text-lg font-extrabold tabular-nums text-[#C21A35]">
+              <div className="rounded-xl border border-[#C9A86A]/25 bg-[#FBF9F5] px-3 py-2">
+                <p className="text-[10px] font-bold uppercase text-[#1B3B2B]/60">E-mails disparados</p>
+                <p className="mt-0.5 text-lg font-extrabold tabular-nums text-[#C9A86A]">
                   {lastReviewReport.sentCount}
                 </p>
               </div>
-              <div className="rounded-xl border border-[#C21A35]/25 bg-[#FFFDF9] px-3 py-2">
-                <p className="text-[10px] font-bold uppercase text-[#1E120D]/60">Já estavam em dia</p>
-                <p className="mt-0.5 text-lg font-extrabold tabular-nums text-[#1E120D]">
+              <div className="rounded-xl border border-[#C9A86A]/25 bg-[#FBF9F5] px-3 py-2">
+                <p className="text-[10px] font-bold uppercase text-[#1B3B2B]/60">Já estavam em dia</p>
+                <p className="mt-0.5 text-lg font-extrabold tabular-nums text-[#1B3B2B]">
                   {lastReviewReport.upToDateCount}
                 </p>
               </div>
-              <div className="rounded-xl border border-[#C21A35]/25 bg-[#FFFDF9] px-3 py-2">
-                <p className="text-[10px] font-bold uppercase text-[#1E120D]/60">Próx. etapa na fila</p>
-                <p className="mt-0.5 text-lg font-extrabold tabular-nums text-[#1E120D]">
+              <div className="rounded-xl border border-[#C9A86A]/25 bg-[#FBF9F5] px-3 py-2">
+                <p className="text-[10px] font-bold uppercase text-[#1B3B2B]/60">Próx. etapa na fila</p>
+                <p className="mt-0.5 text-lg font-extrabold tabular-nums text-[#1B3B2B]">
                   {lastReviewReport.remainingStagesOrders}
                 </p>
               </div>
-              <div className="rounded-xl border border-[#C21A35]/25 bg-[#FFFDF9] px-3 py-2">
-                <p className="text-[10px] font-bold uppercase text-[#1E120D]/60">Sem e-mail / Erros</p>
-                <p className="mt-0.5 text-lg font-extrabold tabular-nums text-[#C21A35]">
+              <div className="rounded-xl border border-[#C9A86A]/25 bg-[#FBF9F5] px-3 py-2">
+                <p className="text-[10px] font-bold uppercase text-[#1B3B2B]/60">Sem e-mail / Erros</p>
+                <p className="mt-0.5 text-lg font-extrabold tabular-nums text-[#C9A86A]">
                   {lastReviewReport.missingEmailCount} / {lastReviewReport.errorCount}
                 </p>
               </div>
             </div>
             {lastReviewReport.remainingStagesOrders > 0 ? (
-              <p className="mt-2.5 text-[11px] text-[#C21A35]">
+              <p className="mt-2.5 text-[11px] text-[#C9A86A]">
                 <strong>{lastReviewReport.remainingStagesOrders} pedido(s)</strong> antigo(s) receberam a primeira etapa
                 agora e ainda têm etapas seguintes na programação — clique em <strong>Revisar Postagens</strong> novamente
                 ou aguarde o próximo Cron automático de 1h em 1h para avançar sem spam.
               </p>
             ) : null}
             {lastReviewReport.missingEmailCount > 0 ? (
-              <p className="mt-1 text-[11px] text-[#1E120D]">
+              <p className="mt-1 text-[11px] text-[#1B3B2B]">
                 <strong>{lastReviewReport.missingEmailCount} pedido(s) pago(s)</strong> estão sem e-mail válido. Clique em{" "}
                 <strong>Mesclar duplicados</strong> ou use <strong>Editar e-mail</strong> no card do pedido para regularizar.
               </p>
@@ -1364,15 +1364,15 @@ export function OrdersAdminConsole() {
             role="status"
             className={`flex items-start justify-between gap-3 rounded-xl border px-4 py-3 text-sm font-medium ${
               feedback.type === "success"
-                ? "border-[#C21A35]/25 bg-[#C21A35]/[0.08] text-[#C21A35]"
-                : "border-[#C21A35]/25 bg-[#C21A35]/[0.08] text-[#C21A35]"
+                ? "border-[#C9A86A]/25 bg-[#C9A86A]/16 text-[#C9A86A]"
+                : "border-[#C9A86A]/25 bg-[#C9A86A]/16 text-[#C9A86A]"
             }`}
           >
             <div className="flex items-start gap-2">
               {feedback.type === "success" ? (
-                <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#C21A35]" />
+                <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#C9A86A]" />
               ) : (
-                <AlertTriangle className="mt-0.5 size-4 shrink-0 text-[#C21A35]" />
+                <AlertTriangle className="mt-0.5 size-4 shrink-0 text-[#C9A86A]" />
               )}
               <span>{feedback.message}</span>
             </div>
@@ -1391,46 +1391,46 @@ export function OrdersAdminConsole() {
           <button
             type="button"
             onClick={() => setStatusFilter("all")}
-            className="rounded-xl border border-[#1E120D]/12 bg-[#FFFDF9] p-4 text-left transition-colors hover:bg-[#FFFDF9]"
+            className="rounded-xl border border-[#1B3B2B]/12 bg-[#FBF9F5] p-4 text-left transition-colors hover:bg-[#FBF9F5]"
           >
-            <p className="text-[11px] font-bold uppercase tracking-wide text-[#1E120D]/60">Total pagos</p>
-            <p className="mt-1.5 text-2xl font-extrabold tabular-nums text-[#C21A35]">{summary.paidOrders}</p>
+            <p className="text-[11px] font-bold uppercase tracking-wide text-[#1B3B2B]/60">Total pagos</p>
+            <p className="mt-1.5 text-2xl font-extrabold tabular-nums text-[#C9A86A]">{summary.paidOrders}</p>
           </button>
           <button
             type="button"
             onClick={() => setStatusFilter("Aguardando postagem")}
-            className="rounded-xl border border-[#1E120D]/12 bg-[#FFFDF9] p-4 text-left transition-colors hover:bg-[#FFFDF9]"
+            className="rounded-xl border border-[#1B3B2B]/12 bg-[#FBF9F5] p-4 text-left transition-colors hover:bg-[#FBF9F5]"
           >
-            <p className="text-[11px] font-bold uppercase tracking-wide text-[#1E120D]/60">Aguardando postagem</p>
-            <p className="mt-1.5 text-2xl font-extrabold tabular-nums text-[#C21A35]">{summary.awaitingPost}</p>
+            <p className="text-[11px] font-bold uppercase tracking-wide text-[#1B3B2B]/60">Aguardando postagem</p>
+            <p className="mt-1.5 text-2xl font-extrabold tabular-nums text-[#C9A86A]">{summary.awaitingPost}</p>
           </button>
           <button
             type="button"
             onClick={() => setStatusFilter("Em trânsito")}
-            className="rounded-xl border border-[#1E120D]/12 bg-[#FFFDF9] p-4 text-left transition-colors hover:bg-[#FFFDF9]"
+            className="rounded-xl border border-[#1B3B2B]/12 bg-[#FBF9F5] p-4 text-left transition-colors hover:bg-[#FBF9F5]"
           >
-            <p className="text-[11px] font-bold uppercase tracking-wide text-[#1E120D]/60">Em trânsito</p>
-            <p className="mt-1.5 text-2xl font-extrabold tabular-nums text-[#1E120D]">{summary.inTransit}</p>
+            <p className="text-[11px] font-bold uppercase tracking-wide text-[#1B3B2B]/60">Em trânsito</p>
+            <p className="mt-1.5 text-2xl font-extrabold tabular-nums text-[#1B3B2B]">{summary.inTransit}</p>
           </button>
           <button
             type="button"
             onClick={() => setStatusFilter("Entregue")}
-            className="rounded-xl border border-[#1E120D]/12 bg-[#FFFDF9] p-4 text-left transition-colors hover:bg-[#FFFDF9]"
+            className="rounded-xl border border-[#1B3B2B]/12 bg-[#FBF9F5] p-4 text-left transition-colors hover:bg-[#FBF9F5]"
           >
-            <p className="text-[11px] font-bold uppercase tracking-wide text-[#1E120D]/60">Entregues</p>
-            <p className="mt-1.5 text-2xl font-extrabold tabular-nums text-[#C21A35]">{summary.delivered}</p>
+            <p className="text-[11px] font-bold uppercase tracking-wide text-[#1B3B2B]/60">Entregues</p>
+            <p className="mt-1.5 text-2xl font-extrabold tabular-nums text-[#C9A86A]">{summary.delivered}</p>
           </button>
           <button
             type="button"
             onClick={() => setStatusFilter((prev) => (prev === "sem_email" ? "all" : "sem_email"))}
             className={`rounded-xl border p-4 text-left transition-colors ${
               statusFilter === "sem_email"
-                ? "border-[#C21A35] bg-[#1E120D]/[0.05]"
-                : "border-[#1E120D]/12 bg-[#FFFDF9] hover:bg-[#FFFDF9]"
+                ? "border-[#C9A86A] bg-[#1B3B2B]/[0.05]"
+                : "border-[#1B3B2B]/12 bg-[#FBF9F5] hover:bg-[#FBF9F5]"
             }`}
           >
-            <p className="text-[11px] font-bold uppercase tracking-wide text-[#1E120D]">Sem e-mail enviado</p>
-            <p className="mt-1.5 text-2xl font-extrabold tabular-nums text-[#1E120D]">
+            <p className="text-[11px] font-bold uppercase tracking-wide text-[#1B3B2B]">Sem e-mail enviado</p>
+            <p className="mt-1.5 text-2xl font-extrabold tabular-nums text-[#1B3B2B]">
               {summary.withoutEmailSent}
             </p>
           </button>
@@ -1439,24 +1439,24 @@ export function OrdersAdminConsole() {
             onClick={() => setStatusFilter((prev) => (prev === "email_error" ? "all" : "email_error"))}
             className={`rounded-xl border p-4 text-left transition-colors ${
               summary.emailErrors > 0 || statusFilter === "email_error"
-                ? "border-[#C21A35]/25 bg-[#C21A35]/[0.08] hover:bg-[#C21A35]/[0.08]"
-                : "border-[#1E120D]/12 bg-[#FFFDF9] hover:bg-[#FFFDF9]"
+                ? "border-[#C9A86A]/25 bg-[#C9A86A]/16 hover:bg-[#C9A86A]/16"
+                : "border-[#1B3B2B]/12 bg-[#FBF9F5] hover:bg-[#FBF9F5]"
             }`}
           >
-            <p className="text-[11px] font-bold uppercase tracking-wide text-[#C21A35]">Erros de e-mail</p>
-            <p className="mt-1.5 text-2xl font-extrabold tabular-nums text-[#C21A35]">{summary.emailErrors}</p>
+            <p className="text-[11px] font-bold uppercase tracking-wide text-[#C9A86A]">Erros de e-mail</p>
+            <p className="mt-1.5 text-2xl font-extrabold tabular-nums text-[#C9A86A]">{summary.emailErrors}</p>
           </button>
         </section>
 
         {/* Área dedicada: Importar pedidos colando da tabela (Sync Pay) */}
-        <section className="rounded-2xl border border-[#1E120D]/12 bg-[#FFFDF9] p-5 shadow-xs">
+        <section className="rounded-2xl border border-[#1B3B2B]/12 bg-[#FBF9F5] p-5 shadow-xs">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 className="flex items-center gap-2 text-sm font-extrabold text-[#1E120D] sm:text-base">
-                <ClipboardPaste className="size-4 text-[#C21A35]" />
+              <h2 className="flex items-center gap-2 text-sm font-extrabold text-[#1B3B2B] sm:text-base">
+                <ClipboardPaste className="size-4 text-[#C9A86A]" />
                 Importar pedidos colando da tabela (Sync Pay)
               </h2>
-              <p className="mt-0.5 text-xs text-[#1E120D]/70">
+              <p className="mt-0.5 text-xs text-[#1B3B2B]/70">
                 Copie as linhas da tela de transações da Sync Pay e cole abaixo. O sistema salva{" "}
                 <strong>somente os pedidos com status Pago</strong> no Supabase (via UPSERT sem duplicar, preservando
                 códigos reais e logs de e-mail) e ignora automaticamente os <strong>Pendentes</strong>.
@@ -1466,12 +1466,12 @@ export function OrdersAdminConsole() {
               type="button"
               onClick={() => void handleSeedInitialOrders()}
               disabled={seedingInitial || !supabaseConfigured}
-              className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#1E120D]/12 bg-[#FFFDF9] px-3.5 py-2 text-xs font-bold text-[#1E120D] transition-colors hover:border-[#C21A35] hover:text-[#C21A35] disabled:opacity-50"
+              className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#1B3B2B]/12 bg-[#FBF9F5] px-3.5 py-2 text-xs font-bold text-[#1B3B2B] transition-colors hover:border-[#C9A86A] hover:text-[#C9A86A] disabled:opacity-50"
             >
               {seedingInitial ? (
                 <Loader2 className="size-3.5 animate-spin" />
               ) : (
-                <Sparkles className="size-3.5 text-[#C21A35]" />
+                <Sparkles className="size-3.5 text-[#C9A86A]" />
               )}
               Importar 8 pedidos iniciais (Seed)
             </button>
@@ -1483,12 +1483,12 @@ export function OrdersAdminConsole() {
               value={pasteText}
               onChange={(e) => setPasteText(e.target.value)}
               placeholder={`Cole aqui as linhas copiadas da tabela da Sync Pay (Nome, E-mail, Telefone, Valor R$, Data/Hora e Status Pago/Pendente)...`}
-              className="w-full rounded-xl border border-[#1E120D]/12 bg-[#FFFDF9] p-3 font-mono text-xs text-[#1E120D] placeholder:text-[#1E120D]/45 focus:border-[#C21A35] focus:outline-none focus:ring-3 focus:ring-[#C21A35]/15"
+              className="w-full rounded-xl border border-[#1B3B2B]/12 bg-[#FBF9F5] p-3 font-mono text-xs text-[#1B3B2B] placeholder:text-[#1B3B2B]/45 focus:border-[#C9A86A] focus:outline-none focus:ring-3 focus:ring-[#C9A86A]/15"
             />
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="text-xs text-[#1E120D]/60">
+              <div className="text-xs text-[#1B3B2B]/60">
                 {lastImportSummary ? (
-                  <span className="font-bold text-[#C21A35]">{lastImportSummary}</span>
+                  <span className="font-bold text-[#C9A86A]">{lastImportSummary}</span>
                 ) : (
                   <span>Aceita blocos colados direto do navegador, separados por TAB ou por pipe (|).</span>
                 )}
@@ -1496,7 +1496,7 @@ export function OrdersAdminConsole() {
               <button
                 type="submit"
                 disabled={importingPaste || !supabaseConfigured}
-                className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-[#C21A35] px-5 py-2 text-xs font-bold text-[#FFFDF9] transition-colors hover:bg-[#C21A35]/90 disabled:opacity-50"
+                className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-[#1B3B2B] px-5 py-2 text-xs font-bold text-[#FBF9F5] transition-colors hover:bg-[#1B3B2B]/90 hover:ring-2 hover:ring-[#C9A86A]/70 disabled:opacity-50"
               >
                 {importingPaste ? <Loader2 className="size-4 animate-spin" /> : <Database className="size-4" />}
                 Processar e Salvar no Supabase
@@ -1509,19 +1509,19 @@ export function OrdersAdminConsole() {
         {showTestForm ? (
           <form
             onSubmit={handleCreateTestOrder}
-            className="rounded-2xl border border-[#1E120D]/12 bg-[#FFFDF9] p-5 shadow-xs"
+            className="rounded-2xl border border-[#1B3B2B]/12 bg-[#FBF9F5] p-5 shadow-xs"
           >
             <div className="flex items-center justify-between gap-2">
               <div>
-                <h2 className="text-sm font-extrabold text-[#1E120D]">Criar pedido pago de teste no Supabase</h2>
-                <p className="text-xs text-[#1E120D]/60">
+                <h2 className="text-sm font-extrabold text-[#1B3B2B]">Criar pedido pago de teste no Supabase</h2>
+                <p className="text-xs text-[#1B3B2B]/60">
                   Útil para testar a linha do tempo em /rastreio, /meu-pedido e o disparo real no Resend.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setShowTestForm(false)}
-                className="text-xs font-bold text-[#1E120D]/60 underline"
+                className="text-xs font-bold text-[#1B3B2B]/60 underline"
               >
                 Cancelar
               </button>
@@ -1529,50 +1529,50 @@ export function OrdersAdminConsole() {
 
             <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
               <div>
-                <label className="block text-[11px] font-bold uppercase text-[#1E120D]/60">Nome</label>
+                <label className="block text-[11px] font-bold uppercase text-[#1B3B2B]/60">Nome</label>
                 <input
                   type="text"
                   required
                   value={testName}
                   onChange={(e) => setTestName(e.target.value)}
-                  className="mt-1 h-10 w-full rounded-lg border border-[#1E120D]/12 px-3 text-sm"
+                  className="mt-1 h-10 w-full rounded-lg border border-[#1B3B2B]/12 px-3 text-sm"
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-bold uppercase text-[#1E120D]/60">E-mail destino</label>
+                <label className="block text-[11px] font-bold uppercase text-[#1B3B2B]/60">E-mail destino</label>
                 <input
                   type="email"
                   required
                   value={testEmail}
                   onChange={(e) => setTestEmail(e.target.value)}
                   placeholder="seu@email.com"
-                  className="mt-1 h-10 w-full rounded-lg border border-[#1E120D]/12 px-3 text-sm"
+                  className="mt-1 h-10 w-full rounded-lg border border-[#1B3B2B]/12 px-3 text-sm"
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-bold uppercase text-[#1E120D]/60">Telefone / Valor</label>
+                <label className="block text-[11px] font-bold uppercase text-[#1B3B2B]/60">Telefone / Valor</label>
                 <div className="mt-1 flex gap-1.5">
                   <input
                     type="text"
                     value={testPhone}
                     onChange={(e) => setTestPhone(e.target.value)}
                     placeholder="11999998888"
-                    className="h-10 w-full rounded-lg border border-[#1E120D]/12 px-2.5 text-sm"
+                    className="h-10 w-full rounded-lg border border-[#1B3B2B]/12 px-2.5 text-sm"
                   />
                   <input
                     type="text"
                     value={testAmount}
                     onChange={(e) => setTestAmount(e.target.value)}
-                    className="h-10 w-24 rounded-lg border border-[#1E120D]/12 px-2 text-sm"
+                    className="h-10 w-24 rounded-lg border border-[#1B3B2B]/12 px-2 text-sm"
                   />
                 </div>
               </div>
               <div>
-                <label className="block text-[11px] font-bold uppercase text-[#1E120D]/60">Simular pago há (horas)</label>
+                <label className="block text-[11px] font-bold uppercase text-[#1B3B2B]/60">Simular pago há (horas)</label>
                 <select
                   value={testHoursAgo}
                   onChange={(e) => setTestHoursAgo(e.target.value)}
-                  className="mt-1 h-10 w-full rounded-lg border border-[#1E120D]/12 bg-[#FFFDF9] px-2.5 text-sm"
+                  className="mt-1 h-10 w-full rounded-lg border border-[#1B3B2B]/12 bg-[#FBF9F5] px-2.5 text-sm"
                 >
                   <option value="0">Agora (Aguardando postagem)</option>
                   <option value="2">2 horas atrás (Postado)</option>
@@ -1583,19 +1583,19 @@ export function OrdersAdminConsole() {
                 </select>
               </div>
               <div className="flex flex-col justify-end gap-2">
-                <label className="inline-flex items-center gap-2 text-xs font-medium text-[#1E120D]">
+                <label className="inline-flex items-center gap-2 text-xs font-medium text-[#1B3B2B]">
                   <input
                     type="checkbox"
                     checked={testSendEmail}
                     onChange={(e) => setTestSendEmail(e.target.checked)}
-                    className="size-4 accent-[#C21A35]"
+                    className="size-4 accent-[#C9A86A]"
                   />
                   Enviar e-mail de confirmação
                 </label>
                 <button
                   type="submit"
                   disabled={creatingTest || !supabaseConfigured}
-                  className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg bg-[#C21A35] px-4 text-xs font-bold text-[#FFFDF9] hover:bg-[#C21A35]/90 disabled:opacity-60"
+                  className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg bg-[#1B3B2B] px-4 text-xs font-bold text-[#FBF9F5] hover:bg-[#1B3B2B]/90 hover:ring-2 hover:ring-[#C9A86A]/70 disabled:opacity-60"
                 >
                   {creatingTest ? <Loader2 className="size-3.5 animate-spin" /> : <Plus className="size-3.5" />}
                   Criar pedido teste
@@ -1606,10 +1606,10 @@ export function OrdersAdminConsole() {
         ) : null}
 
         {/* Barra de busca e filtros */}
-        <section className="flex flex-col gap-3 rounded-xl border border-[#1E120D]/12 bg-[#FFFDF9] p-4 sm:flex-row sm:items-center sm:justify-between">
+        <section className="flex flex-col gap-3 rounded-xl border border-[#1B3B2B]/12 bg-[#FBF9F5] p-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="relative flex-1">
             <Search
-              className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[#1E120D]/60"
+              className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[#1B3B2B]/60"
               aria-hidden="true"
             />
             <input
@@ -1617,19 +1617,19 @@ export function OrdersAdminConsole() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Buscar por nome, e-mail, telefone, external_order_id ou código de rastreio..."
-              className="h-11 w-full rounded-lg border border-[#1E120D]/12 bg-[#FFFDF9] pl-9 pr-3 text-sm text-[#1E120D] focus:border-[#C21A35] focus:outline-none"
+              className="h-11 w-full rounded-lg border border-[#1B3B2B]/12 bg-[#FBF9F5] pl-9 pr-3 text-sm text-[#1B3B2B] focus:border-[#C9A86A] focus:outline-none"
             />
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <label htmlFor="admin-status-filter" className="text-xs font-bold text-[#1E120D]/60">
+            <label htmlFor="admin-status-filter" className="text-xs font-bold text-[#1B3B2B]/60">
               Filtrar:
             </label>
             <select
               id="admin-status-filter"
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="h-11 rounded-lg border border-[#1E120D]/12 bg-[#FFFDF9] px-3 text-sm font-medium text-[#1E120D] focus:border-[#C21A35] focus:outline-none"
+              className="h-11 rounded-lg border border-[#1B3B2B]/12 bg-[#FBF9F5] px-3 text-sm font-medium text-[#1B3B2B] focus:border-[#C9A86A] focus:outline-none"
             >
               <option value="all">Todos os pedidos</option>
               <option value="sem_email">Sem e-mail enviado</option>
@@ -1646,15 +1646,15 @@ export function OrdersAdminConsole() {
         {/* Lista completa de pedidos do Supabase */}
         <section className="space-y-4">
           {loading && orders.length === 0 ? (
-            <div className="rounded-2xl border border-[#1E120D]/12 bg-[#FFFDF9] p-10 text-center text-sm text-[#1E120D]/60">
-              <Loader2 className="mx-auto mb-2 size-5 animate-spin text-[#C21A35]" />
+            <div className="rounded-2xl border border-[#1B3B2B]/12 bg-[#FBF9F5] p-10 text-center text-sm text-[#1B3B2B]/60">
+              <Loader2 className="mx-auto mb-2 size-5 animate-spin text-[#C9A86A]" />
               Carregando pedidos do Supabase...
             </div>
           ) : orders.length === 0 ? (
-            <div className="rounded-2xl border border-[#1E120D]/12 bg-[#FFFDF9] p-10 text-center">
-              <Package className="mx-auto size-9 text-[#1E120D]/45" />
-              <h2 className="mt-3 text-base font-extrabold text-[#1E120D]">Nenhum pedido encontrado</h2>
-              <p className="mx-auto mt-1 max-w-md text-sm text-[#1E120D]/60">
+            <div className="rounded-2xl border border-[#1B3B2B]/12 bg-[#FBF9F5] p-10 text-center">
+              <Package className="mx-auto size-9 text-[#1B3B2B]/45" />
+              <h2 className="mt-3 text-base font-extrabold text-[#1B3B2B]">Nenhum pedido encontrado</h2>
+              <p className="mx-auto mt-1 max-w-md text-sm text-[#1B3B2B]/60">
                 Cole os pedidos pagos da Sync Pay acima ou clique em{" "}
                 <strong>Importar 8 pedidos iniciais (Seed)</strong> para popular sua base no Supabase agora.
               </p>
@@ -1663,7 +1663,7 @@ export function OrdersAdminConsole() {
                   type="button"
                   onClick={() => void handleSeedInitialOrders()}
                   disabled={seedingInitial || !supabaseConfigured}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#C21A35] px-5 py-2.5 text-sm font-bold text-[#FFFDF9] hover:bg-[#C21A35]/90 disabled:opacity-50"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#1B3B2B] px-5 py-2.5 text-sm font-bold text-[#FBF9F5] hover:bg-[#1B3B2B]/90 hover:ring-2 hover:ring-[#C9A86A]/70 disabled:opacity-50"
                 >
                   <Sparkles className="size-4" />
                   Importar 8 pedidos iniciais (Seed)
@@ -1684,19 +1684,19 @@ export function OrdersAdminConsole() {
               return (
                 <article
                   key={order.id}
-                  className="overflow-hidden rounded-2xl border border-[#1E120D]/12 bg-[#FFFDF9] shadow-xs"
+                  className="overflow-hidden rounded-2xl border border-[#1B3B2B]/12 bg-[#FBF9F5] shadow-xs"
                 >
                   {/* Cabeçalho da linha */}
-                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1E120D]/12 bg-[#FFFDF9] px-4 py-3.5 sm:px-5">
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1B3B2B]/12 bg-[#FBF9F5] px-4 py-3.5 sm:px-5">
                     <div className="flex flex-wrap items-center gap-2.5">
-                      <span className="font-mono text-base font-extrabold text-[#1E120D]">
+                      <span className="font-mono text-base font-extrabold text-[#1B3B2B]">
                         {order.external_order_id}
                       </span>
                       <span
                         className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${
                           order.status_pagamento === "Pago"
-                            ? "border-[#C21A35]/25 bg-[#C21A35]/[0.08] text-[#C21A35]"
-                            : "border-[#1E120D]/15 bg-[#1E120D]/[0.05] text-[#1E120D]"
+                            ? "border-[#C9A86A]/25 bg-[#C9A86A]/16 text-[#C9A86A]"
+                            : "border-[#1B3B2B]/15 bg-[#1B3B2B]/[0.05] text-[#1B3B2B]"
                         }`}
                       >
                         {order.status_pagamento}
@@ -1710,12 +1710,12 @@ export function OrdersAdminConsole() {
                         {order.tracking.isManualOverride ? " · Manual" : " · Auto"}
                       </span>
                       {!order.hasSentAny && order.status_pagamento === "Pago" ? (
-                        <span className="inline-flex items-center rounded-full border border-[#1E120D]/15 bg-[#1E120D]/[0.05] px-2.5 py-0.5 text-[11px] font-bold text-[#1E120D]">
+                        <span className="inline-flex items-center rounded-full border border-[#1B3B2B]/15 bg-[#1B3B2B]/[0.05] px-2.5 py-0.5 text-[11px] font-bold text-[#1B3B2B]">
                           Sem e-mail enviado
                         </span>
                       ) : null}
                       {order.hasEmailError ? (
-                        <span className="inline-flex items-center gap-1 rounded-full border border-[#C21A35]/25 bg-[#C21A35]/[0.08] px-2.5 py-0.5 text-[11px] font-extrabold text-[#C21A35]">
+                        <span className="inline-flex items-center gap-1 rounded-full border border-[#C9A86A]/25 bg-[#C9A86A]/16 px-2.5 py-0.5 text-[11px] font-extrabold text-[#C9A86A]">
                           <AlertTriangle className="size-3" />
                           ERRO
                         </span>
@@ -1723,10 +1723,10 @@ export function OrdersAdminConsole() {
                     </div>
 
                     <div className="flex flex-wrap items-center gap-3 text-xs">
-                      <span className="font-extrabold tabular-nums text-[#C21A35] sm:text-sm">
+                      <span className="font-extrabold tabular-nums text-[#C9A86A] sm:text-sm">
                         {brl(order.amount)}
                       </span>
-                      <span className="tabular-nums text-[#1E120D]/60">
+                      <span className="tabular-nums text-[#1B3B2B]/60">
                         {order.data_pagamento
                           ? `Pago em ${formatDateTimeBrasilia(order.data_pagamento)}`
                           : `Atualizado em ${formatDateTimeBrasilia(order.updated_at)}`}
@@ -1735,7 +1735,7 @@ export function OrdersAdminConsole() {
                         href={`/rastreio?codigo=${encodeURIComponent(order.codigo_rastreio)}`}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1 font-bold text-[#C21A35] hover:underline"
+                        className="inline-flex items-center gap-1 font-bold text-[#C9A86A] hover:underline"
                       >
                         Ver /rastreio
                         <ExternalLink className="size-3" />
@@ -1747,8 +1747,8 @@ export function OrdersAdminConsole() {
                   <div className="grid grid-cols-1 gap-5 p-4 sm:p-5 lg:grid-cols-12">
                     {/* Coluna 1: Dados do Cliente */}
                     <div className="space-y-2.5 lg:col-span-3">
-                      <p className="text-[11px] font-bold uppercase tracking-wide text-[#1E120D]/60">Cliente</p>
-                      <p className="text-sm font-bold text-[#1E120D]">{order.cliente_nome}</p>
+                      <p className="text-[11px] font-bold uppercase tracking-wide text-[#1B3B2B]/60">Cliente</p>
+                      <p className="text-sm font-bold text-[#1B3B2B]">{order.cliente_nome}</p>
                       {editingEmailId === order.id ? (
                         <div className="space-y-1.5">
                           <input
@@ -1759,14 +1759,14 @@ export function OrdersAdminConsole() {
                             }
                             placeholder="cliente@email.com"
                             aria-label={`E-mail do cliente para ${order.external_order_id}`}
-                            className="h-9 w-full rounded-lg border border-[#1E120D]/12 bg-[#FFFDF9] px-2.5 text-xs text-[#1E120D] focus:border-[#C21A35] focus:outline-none"
+                            className="h-9 w-full rounded-lg border border-[#1B3B2B]/12 bg-[#FBF9F5] px-2.5 text-xs text-[#1B3B2B] focus:border-[#C9A86A] focus:outline-none"
                           />
                           <div className="flex items-center gap-1.5">
                             <button
                               type="button"
                               disabled={Boolean(rowBusy)}
                               onClick={() => void handleSaveClienteEmail(order)}
-                              className="inline-flex min-h-[32px] items-center gap-1 rounded-lg bg-[#C21A35] px-2.5 text-[11px] font-bold text-[#FFFDF9] hover:bg-[#C21A35]/90 disabled:opacity-60"
+                              className="inline-flex min-h-[32px] items-center gap-1 rounded-lg bg-[#C9A86A] px-2.5 text-[11px] font-bold text-[#1B3B2B] hover:bg-[#1B3B2B]/90 hover:ring-2 hover:ring-[#C9A86A]/70 disabled:opacity-60"
                             >
                               {rowBusy === "email_edit" ? (
                                 <Loader2 className="size-3 animate-spin" />
@@ -1784,7 +1784,7 @@ export function OrdersAdminConsole() {
                                   [order.id]: order.cliente_email || "",
                                 }));
                               }}
-                              className="min-h-[32px] rounded-lg border border-[#1E120D]/12 bg-[#FFFDF9] px-2.5 text-[11px] font-bold text-[#1E120D]/70 hover:bg-[#FFFDF9]"
+                              className="min-h-[32px] rounded-lg border border-[#1B3B2B]/12 bg-[#FBF9F5] px-2.5 text-[11px] font-bold text-[#1B3B2B]/70 hover:bg-[#FBF9F5]"
                             >
                               Cancelar
                             </button>
@@ -1794,7 +1794,7 @@ export function OrdersAdminConsole() {
                         <div className="flex flex-wrap items-center gap-1.5">
                           <p
                             className={`break-all text-xs ${
-                              order.cliente_email ? "text-[#1E120D]/70" : "font-bold text-[#C21A35]"
+                              order.cliente_email ? "text-[#1B3B2B]/70" : "font-bold text-[#C9A86A]"
                             }`}
                           >
                             {order.cliente_email || "Sem e-mail"}
@@ -1808,7 +1808,7 @@ export function OrdersAdminConsole() {
                               }));
                               setEditingEmailId(order.id);
                             }}
-                            className="inline-flex items-center gap-1 rounded-md border border-[#1E120D]/12 bg-[#FFFDF9] px-1.5 py-0.5 text-[10px] font-bold text-[#1E120D]/60 hover:border-[#C21A35] hover:text-[#C21A35]"
+                            className="inline-flex items-center gap-1 rounded-md border border-[#1B3B2B]/12 bg-[#FBF9F5] px-1.5 py-0.5 text-[10px] font-bold text-[#1B3B2B]/60 hover:border-[#C9A86A] hover:text-[#C9A86A]"
                           >
                             <Pencil className="size-2.5" />
                             {order.cliente_email ? "Editar" : "Informar e-mail"}
@@ -1816,8 +1816,8 @@ export function OrdersAdminConsole() {
                         </div>
                       )}
                       {order.cliente_telefone ? (
-                        <p className="inline-flex items-center gap-1.5 text-xs text-[#1E120D]/70">
-                          <Phone className="size-3 text-[#1E120D]/60" />
+                        <p className="inline-flex items-center gap-1.5 text-xs text-[#1B3B2B]/70">
+                          <Phone className="size-3 text-[#1B3B2B]/60" />
                           {formatPhoneBR(order.cliente_telefone)}
                         </p>
                       ) : null}
@@ -1826,7 +1826,7 @@ export function OrdersAdminConsole() {
                           href={`/meu-pedido?codigo=${encodeURIComponent(order.external_order_id)}`}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1 text-xs font-bold text-[#1E120D]/60 underline-offset-2 hover:text-[#C21A35] hover:underline"
+                          className="inline-flex items-center gap-1 text-xs font-bold text-[#1B3B2B]/60 underline-offset-2 hover:text-[#C9A86A] hover:underline"
                         >
                           Abrir em /meu-pedido
                           <ExternalLink className="size-3" />
@@ -1837,23 +1837,23 @@ export function OrdersAdminConsole() {
                     {/* Coluna 2: Código de Rastreio + Status de Envio */}
                     <div className="space-y-4 lg:col-span-4">
                       {/* Código real dos Correios */}
-                      <div className="rounded-xl border border-[#1E120D]/12 bg-[#FFFDF9] p-3.5">
+                      <div className="rounded-xl border border-[#1B3B2B]/12 bg-[#FBF9F5] p-3.5">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-[#1E120D]/60">
-                            <Truck className="size-3.5 text-[#C21A35]" />
+                          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-[#1B3B2B]/60">
+                            <Truck className="size-3.5 text-[#C9A86A]" />
                             Rastreio atual
                           </span>
                           <span
                             className={`rounded px-2 py-0.5 text-[10px] font-extrabold uppercase ${
                               order.codigo_rastreio_real
-                                ? "bg-[#C21A35]/[0.08] text-[#C21A35]"
-                                : "bg-[#1E120D]/[0.04] text-[#1E120D]/70"
+                                ? "bg-[#C9A86A]/16 text-[#C9A86A]"
+                                : "bg-[#1B3B2B]/[0.04] text-[#1B3B2B]/70"
                             }`}
                           >
                             {order.codigo_rastreio_real ? "REAL CORREIOS" : "INTERNO"}
                           </span>
                         </div>
-                        <p className="mt-1 font-mono text-sm font-extrabold tracking-wider text-[#1E120D]">
+                        <p className="mt-1 font-mono text-sm font-extrabold tracking-wider text-[#1B3B2B]">
                           {order.codigo_rastreio}
                         </p>
                         <div className="mt-2.5 flex flex-col gap-2">
@@ -1865,14 +1865,14 @@ export function OrdersAdminConsole() {
                             }
                             placeholder="Colar código real Correios (ex.: AA123456789BR)"
                             aria-label={`Código real dos Correios para ${order.external_order_id}`}
-                            className="h-10 w-full rounded-lg border border-[#1E120D]/12 bg-[#FFFDF9] px-3 font-mono text-xs font-semibold uppercase text-[#1E120D] placeholder:font-sans placeholder:normal-case placeholder:text-[#1E120D]/45 focus:border-[#C21A35] focus:outline-none"
+                            className="h-10 w-full rounded-lg border border-[#1B3B2B]/12 bg-[#FBF9F5] px-3 font-mono text-xs font-semibold uppercase text-[#1B3B2B] placeholder:font-sans placeholder:normal-case placeholder:text-[#1B3B2B]/45 focus:border-[#C9A86A] focus:outline-none"
                           />
                           <div className="flex flex-wrap gap-2">
                             <button
                               type="button"
                               disabled={Boolean(rowBusy)}
                               onClick={() => void handleSaveAndSendPosted(order)}
-                              className="inline-flex min-h-[38px] flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#C21A35] px-3 py-1.5 text-xs font-bold text-[#FFFDF9] transition-colors hover:bg-[#C21A35]/90 disabled:opacity-60"
+                              className="inline-flex min-h-[38px] flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#C9A86A] px-3 py-1.5 text-xs font-bold text-[#1B3B2B] transition-colors hover:bg-[#1B3B2B]/90 hover:ring-2 hover:ring-[#C9A86A]/70 disabled:opacity-60"
                             >
                               {rowBusy === "postar" ? (
                                 <Loader2 className="size-3.5 animate-spin" />
@@ -1885,7 +1885,7 @@ export function OrdersAdminConsole() {
                               type="button"
                               disabled={Boolean(rowBusy)}
                               onClick={() => void handleSaveTrackingCode(order)}
-                              className="inline-flex min-h-[38px] items-center justify-center gap-1 rounded-lg border border-[#1E120D]/12 bg-[#FFFDF9] px-3 py-1.5 text-xs font-bold text-[#1E120D] hover:bg-[#FFFDF9] disabled:opacity-60"
+                              className="inline-flex min-h-[38px] items-center justify-center gap-1 rounded-lg border border-[#1B3B2B]/12 bg-[#FBF9F5] px-3 py-1.5 text-xs font-bold text-[#1B3B2B] hover:bg-[#FBF9F5] disabled:opacity-60"
                             >
                               {rowBusy === "save_code" ? (
                                 <Loader2 className="size-3.5 animate-spin" />
@@ -1899,10 +1899,10 @@ export function OrdersAdminConsole() {
                       </div>
 
                       {/* Atualização manual de status */}
-                      <div className="rounded-xl border border-[#1E120D]/12 bg-[#FFFDF9] p-3.5">
+                      <div className="rounded-xl border border-[#1B3B2B]/12 bg-[#FBF9F5] p-3.5">
                         <label
                           htmlFor={`status-${order.id}`}
-                          className="block text-[11px] font-bold uppercase tracking-wide text-[#1E120D]/60"
+                          className="block text-[11px] font-bold uppercase tracking-wide text-[#1B3B2B]/60"
                         >
                           Status do envio
                         </label>
@@ -1916,7 +1916,7 @@ export function OrdersAdminConsole() {
                                 [order.id]: e.target.value as StatusEnvio | "auto",
                               }))
                             }
-                            className="h-10 flex-1 rounded-lg border border-[#1E120D]/12 bg-[#FFFDF9] px-2.5 text-xs font-semibold text-[#1E120D] focus:border-[#C21A35] focus:outline-none"
+                            className="h-10 flex-1 rounded-lg border border-[#1B3B2B]/12 bg-[#FBF9F5] px-2.5 text-xs font-semibold text-[#1B3B2B] focus:border-[#C9A86A] focus:outline-none"
                           >
                             <option value="auto">Automático (pelo tempo)</option>
                             {STATUS_ENVIO_VALUES.map((st) => (
@@ -1929,7 +1929,7 @@ export function OrdersAdminConsole() {
                             type="button"
                             disabled={Boolean(rowBusy)}
                             onClick={() => void handleUpdateStatus(order)}
-                            className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[#1E120D] px-3.5 text-xs font-bold text-[#FFFDF9] hover:bg-[#1E120D] disabled:opacity-60"
+                            className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[#1B3B2B] px-3.5 text-xs font-bold text-[#FBF9F5] hover:bg-[#1B3B2B] disabled:opacity-60"
                           >
                             {rowBusy === "status" ? <Loader2 className="size-3.5 animate-spin" /> : null}
                             Atualizar Status
@@ -1940,19 +1940,19 @@ export function OrdersAdminConsole() {
 
                     {/* Coluna 3: Status dos E-mails (email_logs) + Envio Manual */}
                     <div className="space-y-3 lg:col-span-5">
-                      <div className="rounded-xl border border-[#1E120D]/12 bg-[#FFFDF9] p-3.5">
+                      <div className="rounded-xl border border-[#1B3B2B]/12 bg-[#FBF9F5] p-3.5">
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-[#1E120D]/60">
-                            <Mail className="size-3.5 text-[#C21A35]" />
+                          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-[#1B3B2B]/60">
+                            <Mail className="size-3.5 text-[#C9A86A]" />
                             Status dos E-mails (Resend / Supabase)
                           </span>
                           {order.nextDueEtapa ? (
-                            <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#1E120D]">
+                            <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#1B3B2B]">
                               <Clock className="size-3" />
                               Pendente: {EMAIL_ETAPA_LABELS[order.nextDueEtapa]}
                             </span>
                           ) : (
-                            <span className="text-[11px] font-semibold text-[#C21A35]">Em dia</span>
+                            <span className="text-[11px] font-semibold text-[#C9A86A]">Em dia</span>
                           )}
                         </div>
 
@@ -1965,15 +1965,15 @@ export function OrdersAdminConsole() {
                                 key={etapa}
                                 className={`rounded-lg border px-2.5 py-1.5 text-[11px] ${
                                   sentLog
-                                    ? "border-[#C21A35]/25 bg-[#C21A35]/[0.08] text-[#C21A35]"
-                                    : "border-[#1E120D]/12 bg-[#FFFDF9] text-[#1E120D]/60"
+                                    ? "border-[#C9A86A]/25 bg-[#C9A86A]/16 text-[#C9A86A]"
+                                    : "border-[#1B3B2B]/12 bg-[#FBF9F5] text-[#1B3B2B]/60"
                                 }`}
                               >
                                 <div className="flex items-center gap-1 font-bold">
                                   {sentLog ? (
-                                    <CheckCircle2 className="size-3 shrink-0 text-[#C21A35]" />
+                                    <CheckCircle2 className="size-3 shrink-0 text-[#C9A86A]" />
                                   ) : (
-                                    <Clock className="size-3 shrink-0 text-[#1E120D]/45" />
+                                    <Clock className="size-3 shrink-0 text-[#1B3B2B]/45" />
                                   )}
                                   <span className="truncate">{EMAIL_ETAPA_LABELS[etapa]}</span>
                                 </div>
@@ -1987,7 +1987,7 @@ export function OrdersAdminConsole() {
 
                         {/* Erros de envio recentes */}
                         {errorLogs.length > 0 ? (
-                          <div className="mt-2.5 rounded-lg border border-[#C21A35]/25 bg-[#C21A35]/[0.08] px-3 py-2 text-[11px] text-[#C21A35]">
+                          <div className="mt-2.5 rounded-lg border border-[#C9A86A]/25 bg-[#C9A86A]/16 px-3 py-2 text-[11px] text-[#C9A86A]">
                             <p className="font-extrabold">
                               Último erro ({EMAIL_ETAPA_LABELS[errorLogs[errorLogs.length - 1]!.etapa]}):
                             </p>
@@ -1998,10 +1998,10 @@ export function OrdersAdminConsole() {
                         ) : null}
 
                         {/* Disparo manual de qualquer etapa */}
-                        <div className="mt-3 border-t border-[#1E120D]/12 pt-3">
+                        <div className="mt-3 border-t border-[#1B3B2B]/12 pt-3">
                           <label
                             htmlFor={`etapa-${order.id}`}
-                            className="block text-[11px] font-bold uppercase tracking-wide text-[#1E120D]/60"
+                            className="block text-[11px] font-bold uppercase tracking-wide text-[#1B3B2B]/60"
                           >
                             Enviar E-mail Manual
                           </label>
@@ -2015,7 +2015,7 @@ export function OrdersAdminConsole() {
                                   [order.id]: e.target.value as EmailEtapa | "atual",
                                 }))
                               }
-                              className="h-10 flex-1 rounded-lg border border-[#1E120D]/12 bg-[#FFFDF9] px-2.5 text-xs font-semibold text-[#1E120D] focus:border-[#C21A35] focus:outline-none"
+                              className="h-10 flex-1 rounded-lg border border-[#1B3B2B]/12 bg-[#FBF9F5] px-2.5 text-xs font-semibold text-[#1B3B2B] focus:border-[#C9A86A] focus:outline-none"
                             >
                               {ETAPA_OPTIONS.map((opt) => (
                                 <option key={opt.value} value={opt.value}>
@@ -2029,7 +2029,7 @@ export function OrdersAdminConsole() {
                               onClick={() =>
                                 void handleManualEmail(order, etapaDrafts[order.id] ?? "postado_1h")
                               }
-                              className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 rounded-lg border border-[#C21A35] bg-[#FFFDF9] px-3.5 text-xs font-bold text-[#C21A35] transition-colors hover:bg-[#1E120D]/5 disabled:opacity-60"
+                              className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 rounded-lg border border-[#C9A86A] bg-[#FBF9F5] px-3.5 text-xs font-bold text-[#C9A86A] transition-colors hover:bg-[#1B3B2B]/5 disabled:opacity-60"
                             >
                               {rowBusy?.startsWith("email_") ? (
                                 <Loader2 className="size-3.5 animate-spin" />

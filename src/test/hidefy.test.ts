@@ -135,7 +135,7 @@ describe("HideFy adapter", () => {
   };
 
   it("builds cent-accurate POST /api/v1/charges body with exact composition and tracking", () => {
-    const body = hideFyPixBody(sampleOrder, sampleInput, "PS9001", "https://www.lacre.shop");
+    const body = hideFyPixBody(sampleOrder, sampleInput, "PS9001", "https://lacrebr.shop");
     expect(body.amount_cents).toBe(9168);
     expect(body.shipping_fee_cents).toBe(1500);
     expect(body.discount_cents).toBe(500);
@@ -161,7 +161,7 @@ describe("HideFy adapter", () => {
     expect(body.metadata).toEqual({
       provider: "Lacre",
       order_id: "PS9001",
-      return_url: "https://www.lacre.shop/obrigado",
+      return_url: "https://lacrebr.shop/obrigado",
     });
     expect(body.track).toEqual({
       utm_source: "instagram",
@@ -171,7 +171,7 @@ describe("HideFy adapter", () => {
     });
     expect(body.client_ip).toBe("203.0.113.42");
     expect(body.client_ua).toBe("Mozilla/5.0 TestBrowser");
-    expect(body.store_url).toBe("https://www.lacre.shop");
+    expect(body.store_url).toBe("https://lacrebr.shop");
   });
 
   it("omits items composition if rounding ever mismatches total so amount_mismatch cannot occur", () => {
@@ -300,7 +300,7 @@ describe("HideFy disabled in payment router", () => {
 
   it("does not route checkout to HideFy even when HIDEFY_API_KEY and PAYMENT_PROVIDER=hidefy are set", async () => {
     const createRes = await handlePaymentRouter(
-      new Request("https://www.lacre.shop/api/public/payment", {
+      new Request("https://lacrebr.shop/api/public/payment", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
@@ -347,7 +347,7 @@ describe("HideFy disabled in payment router", () => {
       data: { id: txId, status: "paid" },
     });
     const res = await handlePaymentRouter(
-      new Request("https://www.lacre.shop/api/public/hidefy-webhook", {
+      new Request("https://lacrebr.shop/api/public/hidefy-webhook", {
         method: "POST",
         headers: {
           "content-type": "application/json",

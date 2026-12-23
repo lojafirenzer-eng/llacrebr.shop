@@ -396,7 +396,7 @@ describe("vtxpag disabled in payment router", () => {
 
   it("does not route checkout to vtxpag even when FLUXA_API_KEY and PAYMENT_PROVIDER=vtxpag are set", async () => {
     const res = await handlePaymentRouter(
-      new Request("https://www.lacre.shop/api/public/payment", {
+      new Request("https://lacrebr.shop/api/public/payment", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
@@ -440,7 +440,7 @@ describe("vtxpag disabled in payment router", () => {
     const paidBody = JSON.stringify({ id: txId, status: "paid", external_id: "PS8888" });
     const sig = signVtxPagPayload(paidBody, "whsec_vtxpag_router");
     const res = await handlePaymentRouter(
-      new Request("https://www.lacre.shop/api/public/vtxpag-webhook", {
+      new Request("https://lacrebr.shop/api/public/vtxpag-webhook", {
         method: "POST",
         headers: {
           "content-type": "application/json",

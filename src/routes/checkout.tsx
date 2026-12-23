@@ -791,7 +791,7 @@ function CheckoutPage() {
                             >
                               {selected && <span className="size-2.5 rounded-full bg-primary" />}
                             </span>
-                            <span className="flex h-8 w-16 shrink-0 items-center justify-center rounded-lg border border-border bg-[#FFFDF9] px-1.5 py-1 sm:h-10 sm:w-24 sm:px-2">
+                            <span className="flex h-8 w-16 shrink-0 items-center justify-center rounded-lg border border-border bg-[#FBF9F5] px-1.5 py-1 sm:h-10 sm:w-24 sm:px-2">
                               <img
                                 src={opt.logo}
                                 alt={opt.carrier}

@@ -52,7 +52,7 @@ describe("Coleção Natal Lacrê (/natal)", () => {
         { id: "natal-cesta-luz", qty: 1 },
       ],
       {},
-      "https://www.lacre.shop",
+      "https://lacrebr.shop",
     );
     expect(products).toHaveLength(2);
     expect(products[0]!.name).toContain("Grande Cofre de Natal Lacrê");

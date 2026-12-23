@@ -273,7 +273,7 @@ export const NEW_PRODUCTS: CatalogProductRecord[] = [
     seoTitle: "Lacrê Raspberry White — Framboesa com Chocolate Branco",
     seoDescription:
       "Conheça o Lacrê Raspberry White: framboesa lacrente com cobertura de chocolate branco. Uma explosão de fruta e chocolate em cada mordida.",
-    accentHex: "#C21A35",
+    accentHex: "#C9A86A",
   },
   {
     id: "lacre-grape-noir",
@@ -432,7 +432,7 @@ export const NEW_PRODUCTS: CatalogProductRecord[] = [
     seoTitle: "Lacrê Grape Noir — Uvas com Chocolate Amargo",
     seoDescription:
       "Descubra o Lacrê Grape Noir: uvas combinadas com cobertura de chocolate amargo, unindo sabor frutado e intensidade do cacau.",
-    accentHex: "#C21A35",
+    accentHex: "#C9A86A",
   },
   {
     id: "lacre-banana-bites",
@@ -585,7 +585,7 @@ export const NEW_PRODUCTS: CatalogProductRecord[] = [
     seoTitle: "Lacrê Banana Bites — Pedaços de Banana com Chocolate",
     seoDescription:
       "Experimente o Lacrê Banana Bites: pedaços de banana com cobertura de chocolate em pequenos formatos práticos para degustar e compartilhar.",
-    accentHex: "#C21A35",
+    accentHex: "#C9A86A",
   },
   {
     id: "lacre-almond-crunch",
@@ -738,7 +738,7 @@ export const NEW_PRODUCTS: CatalogProductRecord[] = [
     seoTitle: "Lacrê Almond Crunch — Amêndoas Cobertas com Chocolate",
     seoDescription:
       "Conheça o Lacrê Almond Crunch: amêndoas cobertas com chocolate com crocância em dobro. Ideal para acompanhar café ou degustar.",
-    accentHex: "#C21A35",
+    accentHex: "#C9A86A",
   },
   {
     id: "lacre-pistachio-dark",
@@ -891,7 +891,7 @@ export const NEW_PRODUCTS: CatalogProductRecord[] = [
     seoTitle: "Lacrê Pistachio Dark — Pistache com Chocolate Amargo",
     seoDescription:
       "Descubra o Lacrê Pistachio Dark: pistache com chocolate amargo em uma combinação sofisticada e apresentação gourmet.",
-    accentHex: "#C21A35",
+    accentHex: "#C9A86A",
   },
   {
     id: "lacre-fruit-mix",
@@ -1045,7 +1045,7 @@ export const NEW_PRODUCTS: CatalogProductRecord[] = [
     seoTitle: "Lacrê Fruit Mix — Mix de Frutas Liofilizadas Lacrentes",
     seoDescription:
       "Conheça o Lacrê Fruit Mix: uma seleção variada de frutas liofilizadas com cores, formatos e sabores em uma experiência lacrente.",
-    accentHex: "#C21A35",
+    accentHex: "#C9A86A",
   },
   {
     id: "lacre-mango-crisps",
@@ -1198,7 +1198,7 @@ export const NEW_PRODUCTS: CatalogProductRecord[] = [
     seoTitle: "Lacrê Mango Crisps — Manga Liofilizada Lacrente",
     seoDescription:
       "Experimente o Lacrê Mango Crisps: fatias de manga liofilizada em uma versão leve e lacrente que destaca o sabor tropical da fruta.",
-    accentHex: "#C21A35",
+    accentHex: "#C9A86A",
   },
   {
     id: "lacre-date-pistachio",
@@ -1352,7 +1352,7 @@ export const NEW_PRODUCTS: CatalogProductRecord[] = [
     seoTitle: "Lacrê Date Pistachio — Tâmaras Recheadas com Pistache",
     seoDescription:
       "Descubra o Lacrê Date Pistachio: tâmaras macias recheadas com pistache em uma combinação gourmet cheia de contraste e textura.",
-    accentHex: "#C21A35",
+    accentHex: "#C9A86A",
   },
   {
     id: "lacre-fruit-selection",
@@ -1506,7 +1506,7 @@ export const NEW_PRODUCTS: CatalogProductRecord[] = [
     seoTitle: "Lacrê Fruit Selection — Seleção de Frutas Secas com Chocolate",
     seoDescription:
       "Conheça a Lacrê Fruit Selection: seleção especial de frutas secas combinadas com chocolate para degustar, compartilhar e presentear.",
-    accentHex: "#C21A35",
+    accentHex: "#C9A86A",
   },
   {
     id: "lacre-yogurt-cubes",
@@ -1659,7 +1659,7 @@ export const NEW_PRODUCTS: CatalogProductRecord[] = [
     seoTitle: "Lacrê Yogurt Cubes — Cubos de Iogurte Liofilizados",
     seoDescription:
       "Experimente o Lacrê Yogurt Cubes: cubos de iogurte liofilizados em apresentação leve e diferenciada com crocância surpreendente.",
-    accentHex: "#C21A35",
+    accentHex: "#C9A86A",
   },
 ];
 

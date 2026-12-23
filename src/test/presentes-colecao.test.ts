@@ -30,7 +30,7 @@ describe("Coleção Presentes", () => {
   });
 
   it("o pedido leva o nome da peça e o valor em centavos", () => {
-    const { products, totals } = (buildOrder as any)([{ id: "presente-carta-secreta", qty: 2 }], {}, "https://www.lacre.shop");
+    const { products, totals } = (buildOrder as any)([{ id: "presente-carta-secreta", qty: 2 }], {}, "https://lacrebr.shop");
     expect(products[0]!.name).toContain("Carta Secreta Lacrê");
     expect(totals.products).toBe(Math.round(findKit("presente-carta-secreta")!.price * 100) * 2);
   });

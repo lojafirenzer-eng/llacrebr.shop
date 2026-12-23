@@ -147,11 +147,11 @@ describe("Lacrê 10-product catalog expansion (pré-lançamento suspenso até fi
     const garantiaHtml = fs.readFileSync(path.join(siteDir, "garantia.html"), "utf8");
     expect(garantiaHtml.toLowerCase()).not.toContain("lacrado");
     expect(garantiaHtml.toLowerCase()).toContain("art. 49");
-    expect(garantiaHtml).toContain("vendas@lacre.shop");
+    expect(garantiaHtml).toContain("vendas@lacrebr.shop");
     expect(garantiaHtml).toContain("00.000.000/0001-00");
 
     const privacidadeHtml = fs.readFileSync(path.join(siteDir, "politica-de-privacidade.html"), "utf8");
-    expect(privacidadeHtml).toContain("privacidade@lacre.shop");
+    expect(privacidadeHtml).toContain("privacidade@lacrebr.shop");
     expect(privacidadeHtml).toContain("Lacrê Presentes e Confeitaria Ltda.");
     expect(privacidadeHtml).toContain("00.000.000/0001-00");
     expect(privacidadeHtml).toContain("São Paulo – SP · Atendimento exclusivo on-line");

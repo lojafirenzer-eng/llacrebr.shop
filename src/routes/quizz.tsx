@@ -378,9 +378,9 @@ function QuizzFunnelPage() {
       {/* Barra de progresso do funil consultivo (visível nas etapas 2–4) */}
       <div ref={funnelTopRef} className="scroll-mt-20">
         {stage !== "entrada" && (
-          <div className="border-b border-[#1E120D]/12 bg-[#FFFDF9]">
+          <div className="border-b border-[#1B3B2B]/12 bg-[#FBF9F5]">
             <div className="mx-auto flex max-w-[1160px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-              <div className="flex items-center gap-3 text-xs font-semibold text-[#1E120D]/70 sm:text-sm">
+              <div className="flex items-center gap-3 text-xs font-semibold text-[#1B3B2B]/70 sm:text-sm">
                 <button
                   type="button"
                   onClick={() =>
@@ -392,19 +392,19 @@ function QuizzFunnelPage() {
                           : "recomendacao",
                     )
                   }
-                  className="inline-flex items-center gap-1.5 font-bold text-[#1E120D] transition-colors hover:text-[#C21A35] whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1.5 font-bold text-[#1B3B2B] transition-colors hover:text-[#C9A86A] whitespace-nowrap shrink-0"
                 >
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M15 18l-6-6 6-6" />
                   </svg>
                   Voltar
                 </button>
-                <span aria-hidden="true" className="text-[#1E120D]/30">·</span>
-                <span className="tabular-nums text-[#1E120D]">
+                <span aria-hidden="true" className="text-[#1B3B2B]/30">·</span>
+                <span className="tabular-nums text-[#1B3B2B]">
                   Etapa {stageStepNumber} de 4
                 </span>
-                <span aria-hidden="true" className="hidden text-[#1E120D]/30 sm:inline">·</span>
-                <span className="hidden text-[#1E120D]/60 sm:inline">
+                <span aria-hidden="true" className="hidden text-[#1B3B2B]/30 sm:inline">·</span>
+                <span className="hidden text-[#1B3B2B]/60 sm:inline">
                   {stage === "diagnostico"
                     ? "Quiz de sabor"
                     : stage === "recomendacao"
@@ -414,9 +414,9 @@ function QuizzFunnelPage() {
               </div>
 
               <div className="flex items-center gap-4">
-                <div className="h-1.5 w-28 overflow-hidden rounded-full bg-[#1E120D]/[0.04] sm:w-40" aria-hidden="true">
+                <div className="h-1.5 w-28 overflow-hidden rounded-full bg-[#1B3B2B]/[0.04] sm:w-40" aria-hidden="true">
                   <div
-                    className="h-full rounded-full bg-[#C21A35] transition-all duration-300"
+                    className="h-full rounded-full bg-[#C9A86A] transition-all duration-300"
                     style={{ width: `${(stageStepNumber / 4) * 100}%` }}
                   />
                 </div>
@@ -426,7 +426,7 @@ function QuizzFunnelPage() {
                     setShowAllFlavors(true);
                     goStage("recomendacao");
                   }}
-                  className="text-xs font-bold text-[#1E120D]/70 underline-offset-4 transition-colors hover:text-[#C21A35] hover:underline whitespace-nowrap shrink-0"
+                  className="text-xs font-bold text-[#1B3B2B]/70 underline-offset-4 transition-colors hover:text-[#C9A86A] hover:underline whitespace-nowrap shrink-0"
                 >
                   Ver os 7 sabores
                 </button>
@@ -443,8 +443,8 @@ function QuizzFunnelPage() {
             <div className="grid items-stretch gap-8 lg:grid-cols-[1.05fr_1fr] lg:gap-12">
               {/* Coluna Editorial + CTA Consultivo */}
               <div className="flex flex-col justify-center">
-                <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#1E120D]/60 sm:text-[13px]">
-                  <span className="font-bold text-[#C21A35]">Experiência Lacrê</span>
+                <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#1B3B2B]/60 sm:text-[13px]">
+                  <span className="font-bold text-[#C9A86A]">Experiência Lacrê</span>
                   <span aria-hidden="true">·</span>
                   <span>7 sabores de morango</span>
                   <span aria-hidden="true">·</span>
@@ -453,21 +453,21 @@ function QuizzFunnelPage() {
 
                 <h1
                   id="quizz-hero-title"
-                  className="mt-3 text-[clamp(2.1rem,4.2vw,3.45rem)] font-extrabold leading-[1.06] tracking-[-0.03em] text-[#1E120D]"
+                  className="mt-3 text-[clamp(2.1rem,4.2vw,3.45rem)] font-extrabold leading-[1.06] tracking-[-0.03em] text-[#1B3B2B]"
                   style={{ textWrap: "balance" }}
                 >
                   Você ainda não experimentou um{" "}
-                  <em className="font-['Lora',Georgia,serif] font-semibold italic text-[#C21A35]">
+                  <em className="font-['Lora',Georgia,serif] font-semibold italic text-[#C9A86A]">
                     morango assim
                   </em>
                   .
                 </h1>
 
-                <p className="mt-4 max-w-xl text-base leading-relaxed text-[#1E120D]/80 sm:text-lg">
+                <p className="mt-4 max-w-xl text-base leading-relaxed text-[#1B3B2B]/80 sm:text-lg">
                   Uma combinação surpreendente: a crocância do morango inteiro liofilizado de verdade com a cobertura irresistível de chocolate.
                 </p>
 
-                <p className="mt-3 text-sm font-semibold text-[#1E120D] sm:text-[15px]">
+                <p className="mt-3 text-sm font-semibold text-[#1B3B2B] sm:text-[15px]">
                   Em 20 segundos, o quiz indica o sabor (ou o mix de 3 pacotes) feito para o seu paladar.
                 </p>
 
@@ -475,7 +475,7 @@ function QuizzFunnelPage() {
                   <button
                     type="button"
                     onClick={() => goStage("diagnostico")}
-                    className="inline-flex h-13 items-center justify-center gap-2.5 rounded-full bg-[#C21A35] px-8 text-[15px] font-extrabold tracking-[0.02em] text-[#FFFDF9] shadow-[0_10px_24px_rgb(194_26_53_/_0.28)] transition-all duration-150 hover:bg-[#C21A35]/90 active:scale-[0.99] whitespace-nowrap shrink-0"
+                    className="inline-flex h-13 items-center justify-center gap-2.5 rounded-full bg-[#1B3B2B] px-8 text-[15px] font-extrabold tracking-[0.02em] text-[#FBF9F5] shadow-[0_10px_24px_rgb(27_59_43_/_0.28)] transition-all duration-150 hover:bg-[#1B3B2B]/90 hover:ring-2 hover:ring-[#C9A86A]/70 active:scale-[0.99] whitespace-nowrap shrink-0"
                   >
                     Descobrir meu Lacrê
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -489,15 +489,15 @@ function QuizzFunnelPage() {
                       setShowAllFlavors(true);
                       goStage("recomendacao");
                     }}
-                    className="inline-flex h-13 items-center justify-center rounded-full border border-[#1E120D]/12 bg-[#FFFDF9] px-6 text-sm font-bold text-[#1E120D] transition-colors hover:border-[#C21A35] hover:text-[#C21A35] whitespace-nowrap shrink-0"
+                    className="inline-flex h-13 items-center justify-center rounded-full border border-[#1B3B2B]/12 bg-[#FBF9F5] px-6 text-sm font-bold text-[#1B3B2B] transition-colors hover:border-[#C9A86A] hover:text-[#C9A86A] whitespace-nowrap shrink-0"
                   >
                     Já sei o que quero · ver 7 sabores
                   </button>
                 </div>
 
                 {/* Destaques objetivos da loja */}
-                <div className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-[#1E120D]/12 pt-5 text-xs text-[#1E120D]/70 sm:text-[13px]">
-                  <a href="#transparencia-quizz" className="font-semibold text-[#1E120D] hover:text-[#C21A35]">
+                <div className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-[#1B3B2B]/12 pt-5 text-xs text-[#1B3B2B]/70 sm:text-[13px]">
+                  <a href="#transparencia-quizz" className="font-semibold text-[#1B3B2B] hover:text-[#C9A86A]">
                     7 sabores oficiais (250 g)
                   </a>
                   <span aria-hidden="true">·</span>
@@ -509,7 +509,7 @@ function QuizzFunnelPage() {
 
               {/* Coluna Visual 4K (Vídeo real do estalo + galeria real da página inicial) */}
               <div className="flex flex-col">
-                <div className="relative aspect-square w-full overflow-hidden rounded-3xl border border-[#1E120D]/12 bg-[#1E120D] shadow-[0_14px_36px_rgb(30_18_13_/_0.12)] lg:h-full">
+                <div className="relative aspect-square w-full overflow-hidden rounded-3xl border border-[#1B3B2B]/12 bg-[#1B3B2B] shadow-[0_14px_36px_rgb(27_59_43_/_0.12)] lg:h-full">
                   {activeHeroSlide.type === "video" ? (
                     <>
                       <video
@@ -524,16 +524,16 @@ function QuizzFunnelPage() {
                         aria-label={activeHeroSlide.caption}
                         className="size-full object-cover"
                       />
-                      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#1E120D]/80 via-[#1E120D]/35 to-transparent" />
+                      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#1B3B2B]/80 via-[#1B3B2B]/35 to-transparent" />
                       <div className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-3 sm:inset-x-5 sm:bottom-5">
-                        <p className="max-w-[75%] text-xs font-medium leading-snug text-[#FFFDF9] sm:text-sm">
+                        <p className="max-w-[75%] text-xs font-medium leading-snug text-[#FBF9F5] sm:text-sm">
                           {activeHeroSlide.caption}
                         </p>
                         <button
                           type="button"
                           onClick={toggleHeroSound}
                           aria-pressed={!heroMuted}
-                          className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-[#FFFDF9]/95 px-3.5 text-xs font-bold text-[#1E120D] shadow-sm transition-colors hover:bg-[#FFFDF9] whitespace-nowrap"
+                          className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-[#FBF9F5]/95 px-3.5 text-xs font-bold text-[#1B3B2B] shadow-sm transition-colors hover:bg-[#FBF9F5] whitespace-nowrap"
                         >
                           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                             {heroMuted ? (
@@ -563,12 +563,12 @@ function QuizzFunnelPage() {
                         loading="eager"
                         className={`size-full ${
                           activeHeroSlide.id === "linha-completa" || activeHeroSlide.id === "mix-3"
-                            ? "bg-[#FFFDF9] object-contain p-4 sm:p-6"
+                            ? "bg-[#FBF9F5] object-contain p-4 sm:p-6"
                             : "object-cover"
                         }`}
                       />
-                      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#1E120D]/75 via-[#1E120D]/30 to-transparent" />
-                      <p className="absolute inset-x-5 bottom-4 text-xs font-medium text-[#FFFDF9] sm:text-sm">
+                      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#1B3B2B]/75 via-[#1B3B2B]/30 to-transparent" />
+                      <p className="absolute inset-x-5 bottom-4 text-xs font-medium text-[#FBF9F5] sm:text-sm">
                         {activeHeroSlide.caption}
                       </p>
                     </>
@@ -586,10 +586,10 @@ function QuizzFunnelPage() {
                         onClick={() => setHeroSlideIdx(idx)}
                         aria-label={`Visualizar: ${slide.label}`}
                         aria-current={active ? "true" : undefined}
-                        className={`relative aspect-square overflow-hidden rounded-xl border-2 bg-[#FFFDF9] transition-all ${
+                        className={`relative aspect-square overflow-hidden rounded-xl border-2 bg-[#FBF9F5] transition-all ${
                           active
-                            ? "border-[#C21A35] shadow-xs"
-                            : "border-[#1E120D]/12 opacity-75 hover:border-[#C21A35]/50 hover:opacity-100"
+                            ? "border-[#C9A86A] shadow-xs"
+                            : "border-[#1B3B2B]/12 opacity-75 hover:border-[#C9A86A]/50 hover:opacity-100"
                         }`}
                       >
                         <ProductImage
@@ -602,7 +602,7 @@ function QuizzFunnelPage() {
                         />
                         {slide.type === "video" && (
                           <span
-                            className="absolute inset-0 flex items-center justify-center bg-[#1E120D]/25 text-[#FFFDF9]"
+                            className="absolute inset-0 flex items-center justify-center bg-[#1B3B2B]/25 text-[#FBF9F5]"
                             aria-hidden="true"
                           >
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
@@ -624,23 +624,23 @@ function QuizzFunnelPage() {
            ============================================================ */}
         {stage === "diagnostico" && (
           <section className="mx-auto max-w-[960px] px-4 py-10 sm:px-6 md:py-14" aria-labelledby="quizz-diag-title">
-            <div className="rounded-3xl border border-[#1E120D]/12 bg-[#FFFDF9] shadow-[0_12px_32px_rgb(30_18_13_/_0.06)]">
+            <div className="rounded-3xl border border-[#1B3B2B]/12 bg-[#FBF9F5] shadow-[0_12px_32px_rgb(27_59_43_/_0.06)]">
               {/* Cabeçalho do Consultor Lacrê */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1E120D]/12 bg-[#FFFDF9] px-5 py-4 rounded-t-3xl sm:px-7">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1B3B2B]/12 bg-[#FBF9F5] px-5 py-4 rounded-t-3xl sm:px-7">
                 <div className="flex items-center gap-3">
-                  <div className="flex size-11 shrink-0 items-center justify-center rounded-full border border-[#1E120D]/12 bg-[#FFFDF9] p-2">
+                  <div className="flex size-11 shrink-0 items-center justify-center rounded-full border border-[#1B3B2B]/12 bg-[#FBF9F5] p-2">
                     <img src="/lacre/symbol.svg" alt="" width="28" height="28" className="size-full object-contain" />
                   </div>
                   <div>
-                    <h1 id="quizz-diag-title" className="text-base font-extrabold text-[#1E120D]">
+                    <h1 id="quizz-diag-title" className="text-base font-extrabold text-[#1B3B2B]">
                       Quiz de sabor Lacrê
                     </h1>
-                    <p className="text-xs text-[#1E120D]/70">
+                    <p className="text-xs text-[#1B3B2B]/70">
                       Quiz de sabor · 3 perguntas rápidas
                     </p>
                   </div>
                 </div>
-                <span className="text-xs font-semibold text-[#1E120D]/60">
+                <span className="text-xs font-semibold text-[#1B3B2B]/60">
                   Atendimento guiado · Sem compromisso
                 </span>
               </div>
@@ -649,10 +649,10 @@ function QuizzFunnelPage() {
               <div className="space-y-8 p-5 sm:p-8">
                 {/* Mensagem 1 + Pergunta 1 */}
                 <div className="space-y-4">
-                  <div className="max-w-xl rounded-2xl rounded-tl-sm bg-[#FFFDF9] px-5 py-4 text-[15px] leading-relaxed text-[#1E120D]">
+                  <div className="max-w-xl rounded-2xl rounded-tl-sm bg-[#FBF9F5] px-5 py-4 text-[15px] leading-relaxed text-[#1B3B2B]">
                     <p className="font-bold">Vamos encontrar seu sabor ideal?</p>
-                    <p className="mt-1 text-[#1E120D]/80">
-                      Primeiro, me conta uma coisa: <strong className="font-bold text-[#1E120D]">qual tipo de chocolate você mais gosta?</strong>
+                    <p className="mt-1 text-[#1B3B2B]/80">
+                      Primeiro, me conta uma coisa: <strong className="font-bold text-[#1B3B2B]">qual tipo de chocolate você mais gosta?</strong>
                     </p>
                   </div>
 
@@ -668,11 +668,11 @@ function QuizzFunnelPage() {
                           onClick={() => handleSelectChocolate(opt.value)}
                           className={`group flex items-center gap-3.5 rounded-2xl border p-3.5 text-left transition-all ${
                             active
-                              ? "border-[#C21A35] bg-[#1E120D]/[0.04] shadow-xs"
-                              : "border-[#1E120D]/12 bg-[#FFFDF9] hover:border-[#C21A35]/50 hover:bg-[#FFFDF9]/60"
+                              ? "border-[#C9A86A] bg-[#1B3B2B]/[0.04] shadow-xs"
+                              : "border-[#1B3B2B]/12 bg-[#FBF9F5] hover:border-[#C9A86A]/50 hover:bg-[#FBF9F5]/60"
                           }`}
                         >
-                          <div className="size-14 shrink-0 overflow-hidden rounded-xl border border-[#1E120D]/12 bg-[#FFFDF9] p-1">
+                          <div className="size-14 shrink-0 overflow-hidden rounded-xl border border-[#1B3B2B]/12 bg-[#FBF9F5] p-1">
                             <ProductImage
                               src={opt.previewImage}
                               alt=""
@@ -685,15 +685,15 @@ function QuizzFunnelPage() {
                           <div className="min-w-0 flex-1">
                             <div className="flex items-center gap-2">
                               <span
-                                className="inline-block size-2.5 shrink-0 rounded-full border border-[#1E120D]/15"
+                                className="inline-block size-2.5 shrink-0 rounded-full border border-[#1B3B2B]/15"
                                 style={{ backgroundColor: opt.swatch }}
                                 aria-hidden="true"
                               />
-                              <span className="text-sm font-extrabold text-[#1E120D] sm:text-[15px]">
+                              <span className="text-sm font-extrabold text-[#1B3B2B] sm:text-[15px]">
                                 {opt.label}
                               </span>
                             </div>
-                            <p className="mt-0.5 text-xs leading-snug text-[#1E120D]/70">{opt.hint}</p>
+                            <p className="mt-0.5 text-xs leading-snug text-[#1B3B2B]/70">{opt.hint}</p>
                           </div>
                         </button>
                       );
@@ -703,14 +703,14 @@ function QuizzFunnelPage() {
 
                 {/* Pergunta 2 (revelada imediatamente após Q1) */}
                 {answers.chocolate && (
-                  <div className="space-y-4 border-t border-[#1E120D]/12 pt-7">
+                  <div className="space-y-4 border-t border-[#1B3B2B]/12 pt-7">
                     <div className="flex justify-end">
-                      <p className="rounded-2xl rounded-tr-sm bg-[#1E120D] px-4 py-2.5 text-xs font-semibold text-[#FFFDF9] sm:text-sm">
+                      <p className="rounded-2xl rounded-tr-sm bg-[#1B3B2B] px-4 py-2.5 text-xs font-semibold text-[#FBF9F5] sm:text-sm">
                         Prefiro: {CHOCOLATE_OPTIONS.find((o) => o.value === answers.chocolate)?.label}
                       </p>
                     </div>
 
-                    <div className="max-w-xl rounded-2xl rounded-tl-sm bg-[#FFFDF9] px-5 py-4 text-[15px] leading-relaxed text-[#1E120D]">
+                    <div className="max-w-xl rounded-2xl rounded-tl-sm bg-[#FBF9F5] px-5 py-4 text-[15px] leading-relaxed text-[#1B3B2B]">
                       <p>
                         Ótima escolha! E <strong className="font-bold">para qual ocasião você quer o Lacrê?</strong>
                       </p>
@@ -728,12 +728,12 @@ function QuizzFunnelPage() {
                             onClick={() => handleSelectOccasion(opt.value)}
                             className={`flex flex-col rounded-2xl border p-4 text-left transition-all ${
                               active
-                                ? "border-[#C21A35] bg-[#1E120D]/[0.04] shadow-xs"
-                                : "border-[#1E120D]/12 bg-[#FFFDF9] hover:border-[#C21A35]/50 hover:bg-[#FFFDF9]/60"
+                                ? "border-[#C9A86A] bg-[#1B3B2B]/[0.04] shadow-xs"
+                                : "border-[#1B3B2B]/12 bg-[#FBF9F5] hover:border-[#C9A86A]/50 hover:bg-[#FBF9F5]/60"
                             }`}
                           >
-                            <span className="text-sm font-extrabold text-[#1E120D]">{opt.label}</span>
-                            <span className="mt-1 text-xs leading-relaxed text-[#1E120D]/70">{opt.hint}</span>
+                            <span className="text-sm font-extrabold text-[#1B3B2B]">{opt.label}</span>
+                            <span className="mt-1 text-xs leading-relaxed text-[#1B3B2B]/70">{opt.hint}</span>
                           </button>
                         );
                       })}
@@ -743,14 +743,14 @@ function QuizzFunnelPage() {
 
                 {/* Pergunta 3 (revelada imediatamente após Q2) */}
                 {answers.chocolate && answers.occasion && (
-                  <div className="space-y-4 border-t border-[#1E120D]/12 pt-7">
+                  <div className="space-y-4 border-t border-[#1B3B2B]/12 pt-7">
                     <div className="flex justify-end">
-                      <p className="rounded-2xl rounded-tr-sm bg-[#1E120D] px-4 py-2.5 text-xs font-semibold text-[#FFFDF9] sm:text-sm">
+                      <p className="rounded-2xl rounded-tr-sm bg-[#1B3B2B] px-4 py-2.5 text-xs font-semibold text-[#FBF9F5] sm:text-sm">
                         Ocasião: {OCCASION_OPTIONS.find((o) => o.value === answers.occasion)?.label}
                       </p>
                     </div>
 
-                    <div className="max-w-xl rounded-2xl rounded-tl-sm bg-[#FFFDF9] px-5 py-4 text-[15px] leading-relaxed text-[#1E120D]">
+                    <div className="max-w-xl rounded-2xl rounded-tl-sm bg-[#FBF9F5] px-5 py-4 text-[15px] leading-relaxed text-[#1B3B2B]">
                       <p>
                         Último detalhe: <strong className="font-bold">você prefere tradicional ou Zero Açúcar &amp; Vegano?</strong>
                       </p>
@@ -768,25 +768,25 @@ function QuizzFunnelPage() {
                             onClick={() => handleSelectSugar(opt.value)}
                             className={`flex flex-col rounded-2xl border p-4 text-left transition-all ${
                               active
-                                ? "border-[#C21A35] bg-[#1E120D]/[0.04] shadow-xs"
-                                : "border-[#1E120D]/12 bg-[#FFFDF9] hover:border-[#C21A35]/50 hover:bg-[#FFFDF9]/60"
+                                ? "border-[#C9A86A] bg-[#1B3B2B]/[0.04] shadow-xs"
+                                : "border-[#1B3B2B]/12 bg-[#FBF9F5] hover:border-[#C9A86A]/50 hover:bg-[#FBF9F5]/60"
                             }`}
                           >
-                            <span className="text-sm font-extrabold text-[#1E120D]">{opt.label}</span>
-                            <span className="mt-1 text-xs leading-relaxed text-[#1E120D]/70">{opt.hint}</span>
+                            <span className="text-sm font-extrabold text-[#1B3B2B]">{opt.label}</span>
+                            <span className="mt-1 text-xs leading-relaxed text-[#1B3B2B]/70">{opt.hint}</span>
                           </button>
                         );
                       })}
                     </div>
 
                     <div className="flex flex-col items-stretch justify-between gap-3 pt-4 sm:flex-row sm:items-center">
-                      <p className="text-xs text-[#1E120D]/70">
+                      <p className="text-xs text-[#1B3B2B]/70">
                         Você poderá trocar os sabores ou escolher qualquer um dos 7 na próxima tela.
                       </p>
                       <button
                         type="button"
                         onClick={handleRevealRecommendation}
-                        className="inline-flex h-13 items-center justify-center gap-2 rounded-full bg-[#C21A35] px-8 text-[15px] font-extrabold text-[#FFFDF9] shadow-[0_8px_22px_rgb(194_26_53_/_0.26)] transition-all hover:bg-[#C21A35]/90 whitespace-nowrap shrink-0"
+                        className="inline-flex h-13 items-center justify-center gap-2 rounded-full bg-[#1B3B2B] px-8 text-[15px] font-extrabold text-[#FBF9F5] shadow-[0_8px_22px_rgb(27_59_43_/_0.26)] transition-all hover:bg-[#1B3B2B]/90 hover:ring-2 hover:ring-[#C9A86A]/70 whitespace-nowrap shrink-0"
                       >
                         Descobrir minha combinação
                         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -807,15 +807,15 @@ function QuizzFunnelPage() {
         {stage === "recomendacao" && (
           <section className="mx-auto max-w-[1160px] px-4 py-10 sm:px-6 md:py-14" aria-labelledby="quizz-rec-title">
             <div className="mx-auto max-w-2xl text-center">
-              <p className="text-xs font-bold tracking-[0.08em] text-[#C21A35]">Sua combinação</p>
+              <p className="text-xs font-bold tracking-[0.08em] text-[#C9A86A]">Sua combinação</p>
               <h1
                 id="quizz-rec-title"
-                className="mt-2 text-2xl font-extrabold leading-tight tracking-[-0.025em] text-[#1E120D] sm:text-4xl"
+                className="mt-2 text-2xl font-extrabold leading-tight tracking-[-0.025em] text-[#1B3B2B] sm:text-4xl"
                 style={{ textWrap: "balance" }}
               >
                 {recommendation.headline}
               </h1>
-              <p className="mt-3 text-sm leading-relaxed text-[#1E120D]/80 sm:text-base">
+              <p className="mt-3 text-sm leading-relaxed text-[#1B3B2B]/80 sm:text-base">
                 {recommendation.occasionTip}
               </p>
             </div>
@@ -825,23 +825,23 @@ function QuizzFunnelPage() {
               const guias = mimoParaRespostas(answers.occasion, answers.sugar);
               const g = MIMO_GUIAS[guias.principal];
               return (
-                <div className="mx-auto mt-6 max-w-2xl rounded-2xl border border-[#1E120D]/12 bg-[#FFFDF9] p-4 text-left sm:p-5">
-                  <p className="text-xs font-bold text-[#C21A35]">Seu guia grátis para essa ocasião</p>
-                  <a href={g.href} className="mt-1 block text-base font-extrabold text-[#1E120D] underline-offset-2 hover:underline sm:text-lg">
+                <div className="mx-auto mt-6 max-w-2xl rounded-2xl border border-[#1B3B2B]/12 bg-[#FBF9F5] p-4 text-left sm:p-5">
+                  <p className="text-xs font-bold text-[#C9A86A]">Seu guia grátis para essa ocasião</p>
+                  <a href={g.href} className="mt-1 block text-base font-extrabold text-[#1B3B2B] underline-offset-2 hover:underline sm:text-lg">
                     {g.titulo}
                   </a>
-                  <p className="mt-1 text-sm text-[#1E120D]/70">{g.resumo}</p>
+                  <p className="mt-1 text-sm text-[#1B3B2B]/70">{g.resumo}</p>
                   <a
                     href={g.href}
-                    className="mt-3 inline-flex min-h-[40px] items-center justify-center rounded-full bg-[#1E120D] px-5 text-sm font-bold text-[#FFFDF9] hover:bg-[#1E120D]"
+                    className="mt-3 inline-flex min-h-[40px] items-center justify-center rounded-full bg-[#1B3B2B] px-5 text-sm font-bold text-[#FBF9F5] hover:bg-[#1B3B2B]"
                   >
                     Abrir o guia
                   </a>
-                  <p className="mt-3 text-xs text-[#1E120D]/70">
+                  <p className="mt-3 text-xs text-[#1B3B2B]/70">
                     Outros guias:{" "}
                     {guias.outros.map((k, i) => (
                       <span key={k}>
-                        <a href={MIMO_GUIAS[k].href} className="font-semibold text-[#1E120D] underline underline-offset-2 hover:text-[#C21A35]">
+                        <a href={MIMO_GUIAS[k].href} className="font-semibold text-[#1B3B2B] underline underline-offset-2 hover:text-[#C9A86A]">
                           {MIMO_GUIAS[k].titulo}
                         </a>
                         {i < guias.outros.length - 1 ? " · " : ""}
@@ -855,15 +855,15 @@ function QuizzFunnelPage() {
             {/* Card Principal: Sabor Recomendado (1 pacote) + Card Mix 3 Sabores (Frete Grátis) */}
             <div className="mt-9 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-3">
               {/* Opção A: 1 Pacote do Sabor Ideal */}
-              <article className="flex flex-col justify-between rounded-3xl border border-[#1E120D]/12 bg-[#FFFDF9] p-6 shadow-[0_8px_24px_rgb(30_18_13_/_0.05)] sm:p-7">
+              <article className="flex flex-col justify-between rounded-3xl border border-[#1B3B2B]/12 bg-[#FBF9F5] p-6 shadow-[0_8px_24px_rgb(27_59_43_/_0.05)] sm:p-7">
                 <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#1E120D]/60">
-                    <span className="font-bold text-[#C21A35]">Escolha individual · 1 pacote</span>
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#1B3B2B]/60">
+                    <span className="font-bold text-[#C9A86A]">Escolha individual · 1 pacote</span>
                     <span>Pacote selado 250 g</span>
                   </div>
 
                   <div className="mt-4 grid items-center gap-5 sm:grid-cols-[0.95fr_1.15fr] lg:grid-cols-1">
-                    <div className="aspect-square w-full overflow-hidden rounded-2xl border border-[#1E120D]/12 bg-[#FFFDF9] p-4">
+                    <div className="aspect-square w-full overflow-hidden rounded-2xl border border-[#1B3B2B]/12 bg-[#FBF9F5] p-4">
                       <ProductImage
                         src={recommendation.primary.image}
                         alt={recommendation.primary.name}
@@ -874,30 +874,30 @@ function QuizzFunnelPage() {
                       />
                     </div>
                     <div>
-                      <h2 className="text-xl font-extrabold text-[#1E120D] sm:text-2xl">
+                      <h2 className="text-xl font-extrabold text-[#1B3B2B] sm:text-2xl">
                         {recommendation.primary.name}
                       </h2>
-                      <p className="mt-1 text-xs font-semibold text-[#C21A35]">
+                      <p className="mt-1 text-xs font-semibold text-[#C9A86A]">
                         {recommendation.primary.tagline}
                       </p>
-                      <p className="mt-3 text-sm leading-relaxed text-[#1E120D]/80">
+                      <p className="mt-3 text-sm leading-relaxed text-[#1B3B2B]/80">
                         {recommendation.consultantReason}
                       </p>
-                      <p className="mt-2.5 text-xs italic text-[#1E120D]/60">
+                      <p className="mt-2.5 text-xs italic text-[#1B3B2B]/60">
                         {recommendation.primary.tastingNote}
                       </p>
                     </div>
                   </div>
                 </div>
 
-                <div className="mt-6 border-t border-[#1E120D]/12 pt-5">
+                <div className="mt-6 border-t border-[#1B3B2B]/12 pt-5">
                   <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1 tabular-nums">
-                    <span className="text-3xl font-extrabold text-[#C21A35]">
+                    <span className="text-3xl font-extrabold text-[#C9A86A]">
                       {formatBRL(singlePrimaryPix.total)}
                     </span>
-                    <span className="text-xs font-bold text-[#1E120D]">no Pix ou no cartão</span>
+                    <span className="text-xs font-bold text-[#1B3B2B]">no Pix ou no cartão</span>
                   </div>
-                  <p className="mt-1 text-xs text-[#1E120D]/70 tabular-nums">
+                  <p className="mt-1 text-xs text-[#1B3B2B]/70 tabular-nums">
                     Mesmo preço no Pix e no cartão · ou {MAX_INSTALLMENTS}x de{" "}
                     {formatBRL(singlePrimaryCard.installment)} no cartão
                   </p>
@@ -905,7 +905,7 @@ function QuizzFunnelPage() {
                   <button
                     type="button"
                     onClick={() => handleChooseSingleToFinish(recommendation.primary.kitId)}
-                    className="mt-4 inline-flex h-12 w-full items-center justify-center rounded-full border-2 border-[#1E120D] bg-[#FFFDF9] px-6 text-sm font-extrabold text-[#1E120D] transition-colors hover:bg-[#1E120D] hover:text-[#FFFDF9]"
+                    className="mt-4 inline-flex h-12 w-full items-center justify-center rounded-full border-2 border-[#1B3B2B] bg-[#FBF9F5] px-6 text-sm font-extrabold text-[#1B3B2B] transition-colors hover:bg-[#1B3B2B] hover:text-[#FBF9F5]"
                   >
                     Minha escolha · 1 pacote (250 g)
                   </button>
@@ -913,45 +913,45 @@ function QuizzFunnelPage() {
               </article>
 
               {/* Opção do meio: Dupla · 2 pacotes (500 g) */}
-              <article className="flex flex-col justify-between rounded-3xl border border-[#1E120D]/12 bg-[#FFFDF9] p-6 shadow-[0_8px_24px_rgb(30_18_13_/_0.05)] sm:p-7" data-opcao-dupla>
+              <article className="flex flex-col justify-between rounded-3xl border border-[#1B3B2B]/12 bg-[#FBF9F5] p-6 shadow-[0_8px_24px_rgb(27_59_43_/_0.05)] sm:p-7" data-opcao-dupla>
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <span className="font-extrabold text-[#C21A35]">Meio-termo · 2 pacotes · 500 g</span>
-                    <span className="font-bold text-[#C21A35]">5% off</span>
+                    <span className="font-extrabold text-[#C9A86A]">Meio-termo · 2 pacotes · 500 g</span>
+                    <span className="font-bold text-[#C9A86A]">5% off</span>
                   </div>
-                  <h2 className="mt-2.5 text-xl font-extrabold text-[#1E120D] sm:text-2xl">
+                  <h2 className="mt-2.5 text-xl font-extrabold text-[#1B3B2B] sm:text-2xl">
                     Leve uma dupla de sabores
                   </h2>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#1E120D]/80">
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#1B3B2B]/80">
                     Dois pacotes para provar e comparar. Os sabores seguem os dois primeiros do seu mix; troque lá se quiser.
                   </p>
                   <div className="mt-4 grid grid-cols-2 gap-2.5">
                     {duplaIds.map((kitId, i) => {
                       const prof = getFlavorProfile(kitId);
                       return (
-                        <div key={`${i}-${kitId}`} className="flex flex-col items-center rounded-2xl border border-[#1E120D]/12 bg-[#FFFDF9] p-2.5 text-center">
+                        <div key={`${i}-${kitId}`} className="flex flex-col items-center rounded-2xl border border-[#1B3B2B]/12 bg-[#FBF9F5] p-2.5 text-center">
                           <div className="aspect-square w-full max-w-[110px]">
                             <ProductImage src={prof.image} alt={prof.name} fallbackTitle={prof.shortName} width={160} height={160} className="size-full object-contain" />
                           </div>
-                          <span className="mt-2 text-xs font-extrabold leading-tight text-[#1E120D]">{prof.shortName}</span>
+                          <span className="mt-2 text-xs font-extrabold leading-tight text-[#1B3B2B]">{prof.shortName}</span>
                         </div>
                       );
                     })}
                   </div>
                 </div>
 
-                <div className="mt-6 border-t border-[#1E120D]/12 pt-5">
+                <div className="mt-6 border-t border-[#1B3B2B]/12 pt-5">
                   <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1 tabular-nums">
-                    <span className="text-3xl font-extrabold text-[#C21A35]">{formatBRL(duplaPixSummary.total)}</span>
-                    <span className="text-xs font-bold text-[#1E120D]">2 pacotes · 500 g</span>
+                    <span className="text-3xl font-extrabold text-[#C9A86A]">{formatBRL(duplaPixSummary.total)}</span>
+                    <span className="text-xs font-bold text-[#1B3B2B]">2 pacotes · 500 g</span>
                   </div>
-                  <p className="mt-1 text-xs text-[#1E120D]/70 tabular-nums">
+                  <p className="mt-1 text-xs text-[#1B3B2B]/70 tabular-nums">
                     Mesmo preço no Pix e no cartão · ou {MAX_INSTALLMENTS}x de {formatBRL(duplaCardSummary.installment)} no cartão
                   </p>
                   <button
                     type="button"
                     onClick={handleChooseDuplaToFinish}
-                    className="mt-4 inline-flex h-12 w-full items-center justify-center rounded-full border-2 border-[#C21A35] bg-[#FFFDF9] px-6 text-sm font-extrabold text-[#C21A35] transition-colors hover:bg-[#C21A35] hover:text-[#FFFDF9]"
+                    className="mt-4 inline-flex h-12 w-full items-center justify-center rounded-full border-2 border-[#C9A86A] bg-[#FBF9F5] px-6 text-sm font-extrabold text-[#C9A86A] transition-colors hover:bg-[#C9A86A] hover:text-[#1B3B2B]"
                   >
                     Quero a dupla · 2 pacotes
                   </button>
@@ -959,17 +959,17 @@ function QuizzFunnelPage() {
               </article>
 
               {/* Opção B: Mix Personalizado de 3 Sabores (750 g) */}
-              <article className="flex flex-col justify-between rounded-3xl border-2 border-[#C21A35] bg-[#FFFDF9] p-6 shadow-[0_12px_30px_rgb(194_26_53_/_0.1)] sm:p-7">
+              <article className="flex flex-col justify-between rounded-3xl border-2 border-[#C9A86A] bg-[#FBF9F5] p-6 shadow-[0_12px_30px_rgb(27_59_43_/_0.1)] sm:p-7">
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <span className="font-extrabold text-[#C21A35]">Mix 3 sabores · 750 g</span>
-                    <span className="font-bold text-[#C21A35]">Correios Grátis para todo o Brasil</span>
+                    <span className="font-extrabold text-[#C9A86A]">Mix 3 sabores · 750 g</span>
+                    <span className="font-bold text-[#C9A86A]">Correios Grátis para todo o Brasil</span>
                   </div>
 
-                  <h2 className="mt-2.5 text-xl font-extrabold text-[#1E120D] sm:text-2xl">
+                  <h2 className="mt-2.5 text-xl font-extrabold text-[#1B3B2B] sm:text-2xl">
                     Monte seu mix com 3 sabores
                   </h2>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#1E120D]/80">
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#1B3B2B]/80">
                     Selecionamos 3 pacotes que conversam com o seu perfil. Toque em qualquer sabor abaixo se quiser trocar antes de continuar.
                   </p>
 
@@ -984,10 +984,10 @@ function QuizzFunnelPage() {
                           type="button"
                           onClick={() => setEditingSlot(isEditing ? null : slotIdx)}
                           aria-expanded={isEditing}
-                          className={`flex flex-col items-center rounded-2xl border bg-[#FFFDF9] p-2.5 text-center transition-all ${
+                          className={`flex flex-col items-center rounded-2xl border bg-[#FBF9F5] p-2.5 text-center transition-all ${
                             isEditing
-                              ? "border-[#C21A35] ring-2 ring-[#C21A35]/20"
-                              : "border-[#1E120D]/12 hover:border-[#C21A35]/50"
+                              ? "border-[#C9A86A] ring-2 ring-[#C9A86A]/20"
+                              : "border-[#1B3B2B]/12 hover:border-[#C9A86A]/50"
                           }`}
                         >
                           <div className="aspect-square w-full max-w-[92px]">
@@ -1000,10 +1000,10 @@ function QuizzFunnelPage() {
                               className="size-full object-contain"
                             />
                           </div>
-                          <span className="mt-2 text-xs font-extrabold leading-tight text-[#1E120D]">
+                          <span className="mt-2 text-xs font-extrabold leading-tight text-[#1B3B2B]">
                             {prof.shortName}
                           </span>
-                          <span className="mt-0.5 text-[11px] font-semibold text-[#C21A35]">
+                          <span className="mt-0.5 text-[11px] font-semibold text-[#C9A86A]">
                             {isEditing ? "Fechar" : "Trocar"}
                           </span>
                         </button>
@@ -1013,8 +1013,8 @@ function QuizzFunnelPage() {
 
                   {/* Seletor rápido para trocar o sabor do slot clicado */}
                   {editingSlot !== null && (
-                    <div className="mt-3 rounded-2xl border border-[#1E120D]/12 bg-[#FFFDF9] p-3">
-                      <p className="text-xs font-bold text-[#1E120D]">
+                    <div className="mt-3 rounded-2xl border border-[#1B3B2B]/12 bg-[#FBF9F5] p-3">
+                      <p className="text-xs font-bold text-[#1B3B2B]">
                         Escolha o sabor para o pacote {editingSlot + 1}:
                       </p>
                       <div className="mt-2 flex flex-wrap gap-1.5">
@@ -1034,8 +1034,8 @@ function QuizzFunnelPage() {
                               }}
                               className={`rounded-lg border px-2.5 py-1.5 text-xs font-bold transition-colors ${
                                 current
-                                  ? "border-[#C21A35] bg-[#C21A35] text-[#FFFDF9]"
-                                  : "border-[#1E120D]/12 bg-[#FFFDF9] text-[#1E120D] hover:border-[#C21A35]"
+                                  ? "border-[#C9A86A] bg-[#1B3B2B] text-[#FBF9F5]"
+                                  : "border-[#1B3B2B]/12 bg-[#FBF9F5] text-[#1B3B2B] hover:border-[#C9A86A]"
                               }`}
                             >
                               {f.shortName}
@@ -1047,14 +1047,14 @@ function QuizzFunnelPage() {
                   )}
                 </div>
 
-                <div className="mt-6 border-t border-[#1E120D]/12 pt-5">
+                <div className="mt-6 border-t border-[#1B3B2B]/12 pt-5">
                   <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1 tabular-nums">
-                    <span className="text-3xl font-extrabold text-[#C21A35]">
+                    <span className="text-3xl font-extrabold text-[#C9A86A]">
                       {formatBRL(mixPixSummary.total)}
                     </span>
-                    <span className="text-xs font-bold text-[#1E120D]">3 pacotes · 750 g</span>
+                    <span className="text-xs font-bold text-[#1B3B2B]">3 pacotes · 750 g</span>
                   </div>
-                  <p className="mt-1 text-xs text-[#1E120D]/80 tabular-nums">
+                  <p className="mt-1 text-xs text-[#1B3B2B]/80 tabular-nums">
                     Correios Grátis para todo o Brasil · ou {MAX_INSTALLMENTS}x de{" "}
                     {formatBRL(mixCardSummary.installment)} no cartão
                   </p>
@@ -1062,7 +1062,7 @@ function QuizzFunnelPage() {
                   <button
                     type="button"
                     onClick={handleChooseMixToFinish}
-                    className="mt-4 inline-flex h-12 w-full items-center justify-center rounded-full bg-[#C21A35] px-6 text-sm font-extrabold text-[#FFFDF9] shadow-[0_8px_20px_rgb(194_26_53_/_0.26)] transition-colors hover:bg-[#C21A35]/90"
+                    className="mt-4 inline-flex h-12 w-full items-center justify-center rounded-full bg-[#1B3B2B] px-6 text-sm font-extrabold text-[#FBF9F5] shadow-[0_8px_20px_rgb(27_59_43_/_0.26)] transition-colors hover:bg-[#1B3B2B]/90 hover:ring-2 hover:ring-[#C9A86A]/70"
                   >
                     Quero este mix de 3 sabores
                   </button>
@@ -1071,11 +1071,11 @@ function QuizzFunnelPage() {
             </div>
 
             {/* Alternativa direta: Conhecer todos os 7 sabores */}
-            <div className="mt-10 rounded-3xl border border-[#1E120D]/12 bg-[#FFFDF9] p-6 sm:p-8">
+            <div className="mt-10 rounded-3xl border border-[#1B3B2B]/12 bg-[#FBF9F5] p-6 sm:p-8">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <p className="text-xs font-bold tracking-[0.08em] text-[#C21A35]">Linha completa de morango</p>
-                  <h3 className="mt-1 text-xl font-extrabold text-[#1E120D]">
+                  <p className="text-xs font-bold tracking-[0.08em] text-[#C9A86A]">Linha completa de morango</p>
+                  <h3 className="mt-1 text-xl font-extrabold text-[#1B3B2B]">
                     Ou conheça os outros 6 sabores
                   </h3>
                 </div>
@@ -1083,14 +1083,14 @@ function QuizzFunnelPage() {
                   <button
                     type="button"
                     onClick={() => setShowAllFlavors((v) => !v)}
-                    className="inline-flex h-10 items-center justify-center rounded-full border border-[#1E120D]/12 bg-[#FFFDF9] px-5 text-xs font-bold text-[#1E120D] transition-colors hover:border-[#C21A35] hover:text-[#C21A35] whitespace-nowrap shrink-0"
+                    className="inline-flex h-10 items-center justify-center rounded-full border border-[#1B3B2B]/12 bg-[#FBF9F5] px-5 text-xs font-bold text-[#1B3B2B] transition-colors hover:border-[#C9A86A] hover:text-[#C9A86A] whitespace-nowrap shrink-0"
                   >
                     {showAllFlavors ? "Ocultar sabores" : "Conhecer os 7 sabores"}
                   </button>
                   <button
                     type="button"
                     onClick={() => goStage("diagnostico")}
-                    className="text-xs font-bold text-[#1E120D]/70 underline-offset-4 hover:text-[#C21A35] hover:underline whitespace-nowrap shrink-0"
+                    className="text-xs font-bold text-[#1B3B2B]/70 underline-offset-4 hover:text-[#C9A86A] hover:underline whitespace-nowrap shrink-0"
                   >
                     Refazer o quiz
                   </button>
@@ -1105,10 +1105,10 @@ function QuizzFunnelPage() {
                     return (
                       <article
                         key={flavor.kitId}
-                        className="flex flex-col justify-between rounded-2xl border border-[#1E120D]/12 bg-[#FFFDF9] p-4"
+                        className="flex flex-col justify-between rounded-2xl border border-[#1B3B2B]/12 bg-[#FBF9F5] p-4"
                       >
                         <div>
-                          <div className="aspect-square w-full overflow-hidden rounded-xl bg-[#FFFDF9] p-3">
+                          <div className="aspect-square w-full overflow-hidden rounded-xl bg-[#FBF9F5] p-3">
                             <ProductImage
                               src={flavor.image}
                               alt={flavor.name}
@@ -1118,23 +1118,23 @@ function QuizzFunnelPage() {
                               className="size-full object-contain"
                             />
                           </div>
-                          <div className="mt-3 flex items-center justify-between gap-2 text-xs text-[#1E120D]/60">
+                          <div className="mt-3 flex items-center justify-between gap-2 text-xs text-[#1B3B2B]/60">
                             <span>250 g</span>
-                            {flavor.badge && <span className="font-bold text-[#C21A35]">{flavor.badge}</span>}
+                            {flavor.badge && <span className="font-bold text-[#C9A86A]">{flavor.badge}</span>}
                           </div>
-                          <h4 className="mt-1 text-base font-extrabold text-[#1E120D]">{flavor.name}</h4>
-                          <p className="mt-1 text-xs leading-relaxed text-[#1E120D]/70">{flavor.description}</p>
+                          <h4 className="mt-1 text-base font-extrabold text-[#1B3B2B]">{flavor.name}</h4>
+                          <p className="mt-1 text-xs leading-relaxed text-[#1B3B2B]/70">{flavor.description}</p>
                         </div>
 
-                        <div className="mt-4 border-t border-[#1E120D]/12 pt-3">
+                        <div className="mt-4 border-t border-[#1B3B2B]/12 pt-3">
                           <div className="flex items-baseline gap-2 tabular-nums">
-                            <span className="text-lg font-extrabold text-[#C21A35]">{formatBRL(pixUnit)}</span>
-                            <span className="text-[11px] font-semibold text-[#1E120D]">o pacote</span>
+                            <span className="text-lg font-extrabold text-[#C9A86A]">{formatBRL(pixUnit)}</span>
+                            <span className="text-[11px] font-semibold text-[#1B3B2B]">o pacote</span>
                           </div>
                           <button
                             type="button"
                             onClick={() => handleChooseSingleToFinish(flavor.kitId)}
-                            className="mt-2.5 inline-flex h-10 w-full items-center justify-center rounded-full bg-[#1E120D] px-4 text-xs font-bold text-[#FFFDF9] transition-colors hover:bg-[#C21A35]"
+                            className="mt-2.5 inline-flex h-10 w-full items-center justify-center rounded-full bg-[#1B3B2B] px-4 text-xs font-bold text-[#FBF9F5] transition-colors hover:bg-[#C9A86A] hover:text-[#1B3B2B]"
                           >
                             Escolher {flavor.shortName}
                           </button>
@@ -1154,16 +1154,16 @@ function QuizzFunnelPage() {
         {stage === "finalizacao" && (
           <section className="mx-auto max-w-[1160px] px-4 py-10 sm:px-6 md:py-14" aria-labelledby="quizz-close-title">
             <div className="mx-auto max-w-2xl text-center">
-              <p className="text-xs font-bold tracking-[0.08em] text-[#C21A35]">Última etapa · Finalização</p>
+              <p className="text-xs font-bold tracking-[0.08em] text-[#C9A86A]">Última etapa · Finalização</p>
               <h1
                 id="quizz-close-title"
-                className="mt-2 text-2xl font-extrabold leading-tight tracking-[-0.025em] text-[#1E120D] sm:text-4xl"
+                className="mt-2 text-2xl font-extrabold leading-tight tracking-[-0.025em] text-[#1B3B2B] sm:text-4xl"
                 style={{ textWrap: "balance" }}
               >
                 Seu momento Lacrê está{" "}
-                <em className="font-['Lora',Georgia,serif] font-semibold italic text-[#C21A35]">chegando</em>!
+                <em className="font-['Lora',Georgia,serif] font-semibold italic text-[#C9A86A]">chegando</em>!
               </h1>
-              <p className="mt-3 text-sm leading-relaxed text-[#1E120D]/80 sm:text-base">
+              <p className="mt-3 text-sm leading-relaxed text-[#1B3B2B]/80 sm:text-base">
                 Olha só o que preparamos para você! Você escolheu uma experiência diferente, e queremos que ela chegue até você da melhor maneira.
               </p>
             </div>
@@ -1171,10 +1171,10 @@ function QuizzFunnelPage() {
             <div className="mt-9 grid grid-cols-1 items-start gap-8 lg:grid-cols-[1.05fr_1fr] lg:gap-10">
               {/* Coluna Esquerda: Seus sabores escolhidos + Sugestão de mix com 3 sabores */}
               <div className="space-y-6">
-                <div className="rounded-3xl border border-[#1E120D]/12 bg-[#FFFDF9] p-5 shadow-[0_8px_24px_rgb(30_18_13_/_0.05)] sm:p-7">
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1E120D]/12 pb-4">
-                    <h2 className="text-lg font-extrabold text-[#1E120D]">Seus sabores escolhidos</h2>
-                    <span className="text-xs font-bold tabular-nums text-[#1E120D]/60">
+                <div className="rounded-3xl border border-[#1B3B2B]/12 bg-[#FBF9F5] p-5 shadow-[0_8px_24px_rgb(27_59_43_/_0.05)] sm:p-7">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1B3B2B]/12 pb-4">
+                    <h2 className="text-lg font-extrabold text-[#1B3B2B]">Seus sabores escolhidos</h2>
+                    <span className="text-xs font-bold tabular-nums text-[#1B3B2B]/60">
                       {totalPacotes} {totalPacotes === 1 ? "pacote" : "pacotes"} ·{" "}
                       {totalPacotes * 250} g
                     </span>
@@ -1182,20 +1182,20 @@ function QuizzFunnelPage() {
 
                   {finalPixSummary.lines.length === 0 ? (
                     <div className="py-8 text-center">
-                      <p className="text-sm text-[#1E120D]/70">Nenhum pacote selecionado ainda.</p>
+                      <p className="text-sm text-[#1B3B2B]/70">Nenhum pacote selecionado ainda.</p>
                       <button
                         type="button"
                         onClick={() => handleChooseSingleToFinish(recommendation.primary.kitId)}
-                        className="mt-3 inline-flex h-10 items-center justify-center rounded-full bg-[#C21A35] px-5 text-xs font-bold text-[#FFFDF9]"
+                        className="mt-3 inline-flex h-10 items-center justify-center rounded-full bg-[#1B3B2B] px-5 text-xs font-bold text-[#FBF9F5]"
                       >
                         Restaurar {recommendation.primary.name}
                       </button>
                     </div>
                   ) : (
-                    <ul className="divide-y divide-[#1E120D]/12">
+                    <ul className="divide-y divide-[#1B3B2B]/12">
                       {finalPixSummary.lines.map((line) => (
                         <li key={line.id} className="flex items-center gap-4 py-4">
-                          <div className="size-16 shrink-0 overflow-hidden rounded-xl border border-[#1E120D]/12 bg-[#FFFDF9] p-1.5">
+                          <div className="size-16 shrink-0 overflow-hidden rounded-xl border border-[#1B3B2B]/12 bg-[#FBF9F5] p-1.5">
                             <ProductImage
                               src={line.kit.image}
                               alt={line.kit.title}
@@ -1206,32 +1206,32 @@ function QuizzFunnelPage() {
                             />
                           </div>
                           <div className="min-w-0 flex-1">
-                            <p className="truncate text-sm font-extrabold text-[#1E120D]">
+                            <p className="truncate text-sm font-extrabold text-[#1B3B2B]">
                               Lacrê {line.kit.title}
                             </p>
-                            <p className="text-xs text-[#1E120D]/60 tabular-nums">
+                            <p className="text-xs text-[#1B3B2B]/60 tabular-nums">
                               {(Number(line.kit.packs) || 1) > 1
                                 ? `${line.kit.packs} pacotes de 250 g · ${formatBRL(line.kit.price)}`
                                 : `Pacote 250 g · ${formatBRL(line.kit.price)} un.`}
                             </p>
                           </div>
-                          <div className="inline-flex items-center rounded-full border border-[#1E120D]/12 bg-[#FFFDF9] p-0.5">
+                          <div className="inline-flex items-center rounded-full border border-[#1B3B2B]/12 bg-[#FBF9F5] p-0.5">
                             <button
                               type="button"
                               onClick={() => setSelectedItems((prev) => setQty(prev, line.id, line.qty - 1))}
                               aria-label={`Diminuir quantidade de ${line.kit.title}`}
-                              className="inline-flex size-8 items-center justify-center rounded-full text-sm font-bold text-[#1E120D] hover:bg-[#FFFDF9]"
+                              className="inline-flex size-8 items-center justify-center rounded-full text-sm font-bold text-[#1B3B2B] hover:bg-[#FBF9F5]"
                             >
                               −
                             </button>
-                            <span className="min-w-7 text-center text-xs font-extrabold tabular-nums text-[#1E120D]">
+                            <span className="min-w-7 text-center text-xs font-extrabold tabular-nums text-[#1B3B2B]">
                               {line.qty}
                             </span>
                             <button
                               type="button"
                               onClick={() => setSelectedItems((prev) => setQty(prev, line.id, Math.min(20, line.qty + 1)))}
                               aria-label={`Aumentar quantidade de ${line.kit.title}`}
-                              className="inline-flex size-8 items-center justify-center rounded-full text-sm font-bold text-[#1E120D] hover:bg-[#FFFDF9]"
+                              className="inline-flex size-8 items-center justify-center rounded-full text-sm font-bold text-[#1B3B2B] hover:bg-[#FBF9F5]"
                             >
                               +
                             </button>
@@ -1242,15 +1242,15 @@ function QuizzFunnelPage() {
                   )}
 
                   {/* Adicionar outro sabor com 1 clique */}
-                  <div className="mt-4 border-t border-[#1E120D]/12 pt-4">
-                    <p className="text-xs font-bold text-[#1E120D]/70">Quer acrescentar mais um sabor?</p>
+                  <div className="mt-4 border-t border-[#1B3B2B]/12 pt-4">
+                    <p className="text-xs font-bold text-[#1B3B2B]/70">Quer acrescentar mais um sabor?</p>
                     <div className="mt-2.5 flex flex-wrap gap-1.5">
                       {FLAVOR_PROFILES.map((f) => (
                         <button
                           key={f.kitId}
                           type="button"
                           onClick={() => setSelectedItems((prev) => addItem(prev, f.kitId, 1))}
-                          className="rounded-lg border border-[#1E120D]/12 bg-[#FFFDF9] px-2.5 py-1.5 text-xs font-semibold text-[#1E120D] transition-colors hover:border-[#C21A35] hover:text-[#C21A35]"
+                          className="rounded-lg border border-[#1B3B2B]/12 bg-[#FBF9F5] px-2.5 py-1.5 text-xs font-semibold text-[#1B3B2B] transition-colors hover:border-[#C9A86A] hover:text-[#C9A86A]"
                         >
                           + {f.shortName}
                         </button>
@@ -1261,8 +1261,8 @@ function QuizzFunnelPage() {
 
                 {/* Convite contextual para montar mix com 3 sabores (quando < 3 pacotes) */}
                 {totalPacotes > 0 && totalPacotes < 3 && (
-                  <div className="grid items-center gap-4 rounded-3xl border border-[#1E120D]/12 bg-[#1E120D]/[0.04] p-5 sm:grid-cols-[110px_1fr] sm:p-6">
-                    <div className="aspect-square w-24 overflow-hidden rounded-2xl bg-[#FFFDF9] p-2 sm:w-full">
+                  <div className="grid items-center gap-4 rounded-3xl border border-[#1B3B2B]/12 bg-[#1B3B2B]/[0.04] p-5 sm:grid-cols-[110px_1fr] sm:p-6">
+                    <div className="aspect-square w-24 overflow-hidden rounded-2xl bg-[#FBF9F5] p-2 sm:w-full">
                       <ProductImage
                         src="/lacre/embalagens/mix-3-sabores.webp?v=3"
                         alt="Mix Lacrê com 3 sabores"
@@ -1273,17 +1273,17 @@ function QuizzFunnelPage() {
                       />
                     </div>
                     <div>
-                      <p className="text-xs font-bold text-[#C21A35]">Sugestão do quiz</p>
-                      <h3 className="mt-1 text-base font-extrabold text-[#1E120D]">
+                      <p className="text-xs font-bold text-[#C9A86A]">Sugestão do quiz</p>
+                      <h3 className="mt-1 text-base font-extrabold text-[#1B3B2B]">
                         Que tal aproveitar e montar seu mix com 3 sabores?
                       </h3>
-                      <p className="mt-1 text-xs leading-relaxed text-[#1E120D]/80 sm:text-sm">
+                      <p className="mt-1 text-xs leading-relaxed text-[#1B3B2B]/80 sm:text-sm">
                         Assim você conhece 3 combinações (750 g) no mesmo pedido — todos os envios contam com Correios Grátis para todo o Brasil.
                       </p>
                       <button
                         type="button"
                         onClick={handleUpgradeSelectionTo3Pack}
-                        className="mt-3 inline-flex h-10 items-center justify-center rounded-full bg-[#1E120D] px-5 text-xs font-extrabold text-[#FFFDF9] transition-colors hover:bg-[#C21A35]"
+                        className="mt-3 inline-flex h-10 items-center justify-center rounded-full bg-[#1B3B2B] px-5 text-xs font-extrabold text-[#FBF9F5] transition-colors hover:bg-[#C9A86A] hover:text-[#1B3B2B]"
                       >
                         Completar meu mix com 3 sabores
                       </button>
@@ -1293,13 +1293,13 @@ function QuizzFunnelPage() {
               </div>
 
               {/* Coluna Direita: Previsão pelo CEP + Resumo Financeiro + CTA Checkout */}
-              <div className="rounded-3xl border border-[#1E120D]/12 bg-[#FFFDF9] p-5 shadow-[0_10px_28px_rgb(30_18_13_/_0.06)] sm:p-7">
+              <div className="rounded-3xl border border-[#1B3B2B]/12 bg-[#FBF9F5] p-5 shadow-[0_10px_28px_rgb(27_59_43_/_0.06)] sm:p-7">
                 {/* Previsão de entrega pelo CEP */}
                 <div>
-                  <label htmlFor="quizz-cep" className="block text-sm font-extrabold text-[#1E120D]">
+                  <label htmlFor="quizz-cep" className="block text-sm font-extrabold text-[#1B3B2B]">
                     Previsão de entrega calculada pelo CEP
                   </label>
-                  <p className="mt-0.5 text-xs text-[#1E120D]/70">
+                  <p className="mt-0.5 text-xs text-[#1B3B2B]/70">
                     Despacho de {DISPATCH_ORIGIN} em até 24 h úteis após a confirmação.
                   </p>
                   <div className="mt-3 flex gap-2">
@@ -1310,22 +1310,22 @@ function QuizzFunnelPage() {
                       placeholder="00000-000"
                       value={cep}
                       onChange={(e) => setCep(formatCepMask(e.target.value))}
-                      className="h-11 flex-1 rounded-xl border border-[#1E120D]/12 bg-[#FFFDF9] px-4 text-sm font-semibold tabular-nums text-[#1E120D] outline-none transition-colors focus:border-[#C21A35] focus:bg-[#FFFDF9]"
+                      className="h-11 flex-1 rounded-xl border border-[#1B3B2B]/12 bg-[#FBF9F5] px-4 text-sm font-semibold tabular-nums text-[#1B3B2B] outline-none transition-colors focus:border-[#C9A86A] focus:bg-[#FBF9F5]"
                     />
                   </div>
 
                   {cepLookup.status === "loading" && (
-                    <p className="mt-2 text-xs text-[#1E120D]/70">Consultando CEP…</p>
+                    <p className="mt-2 text-xs text-[#1B3B2B]/70">Consultando CEP…</p>
                   )}
                   {cepLookup.status === "error" && (
-                    <p className="mt-2 text-xs font-semibold text-[#C21A35]">
+                    <p className="mt-2 text-xs font-semibold text-[#C9A86A]">
                       CEP não localizado. Você ainda pode confirmar o endereço completo no checkout.
                     </p>
                   )}
                   {cepLookup.status === "ok" && (
                     <div className="mt-3 space-y-2">
                       {cepLookup.city && (
-                        <p className="text-xs font-bold text-[#C21A35]">
+                        <p className="text-xs font-bold text-[#C9A86A]">
                           Entrega disponível para {cepLookup.city} - {cepLookup.uf}
                         </p>
                       )}
@@ -1341,15 +1341,15 @@ function QuizzFunnelPage() {
                               onClick={() => setSelectedShip(m.id as ShippingMethodId)}
                               className={`flex w-full items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 text-left text-xs transition-colors ${
                                 chosen
-                                  ? "border-[#C21A35] bg-[#1E120D]/[0.04]"
-                                  : "border-[#1E120D]/12 bg-[#FFFDF9]/60 hover:border-[#C21A35]/40"
+                                  ? "border-[#C9A86A] bg-[#1B3B2B]/[0.04]"
+                                  : "border-[#1B3B2B]/12 bg-[#FBF9F5]/60 hover:border-[#C9A86A]/40"
                               }`}
                             >
                               <span>
-                                <strong className="block font-bold text-[#1E120D]">{m.name}</strong>
-                                <span className="text-[#1E120D]/70">{m.eta}</span>
+                                <strong className="block font-bold text-[#1B3B2B]">{m.name}</strong>
+                                <span className="text-[#1B3B2B]/70">{m.eta}</span>
                               </span>
-                              <strong className={`tabular-nums ${m.price === 0 ? "text-[#C21A35]" : "text-[#1E120D]"}`}>
+                              <strong className={`tabular-nums ${m.price === 0 ? "text-[#C9A86A]" : "text-[#1B3B2B]"}`}>
                                 {m.price === 0 ? "Grátis" : formatBRL(m.price)}
                               </strong>
                             </button>
@@ -1361,16 +1361,16 @@ function QuizzFunnelPage() {
                 </div>
 
                 {/* Valor do pedido */}
-                <div className="mt-6 space-y-2.5 border-t border-[#1E120D]/12 pt-5 text-sm tabular-nums">
-                  <div className="flex items-center justify-between text-[#1E120D]/80">
+                <div className="mt-6 space-y-2.5 border-t border-[#1B3B2B]/12 pt-5 text-sm tabular-nums">
+                  <div className="flex items-center justify-between text-[#1B3B2B]/80">
                     <span>
                       Subtotal ({totalPacotes} {totalPacotes === 1 ? "pacote" : "pacotes"})
                     </span>
                     <span>{formatBRL(finalPixSummary.subtotal)}</span>
                   </div>
-                  <div className="flex items-center justify-between text-[#1E120D]/80">
+                  <div className="flex items-center justify-between text-[#1B3B2B]/80">
                     <span>Frete estimado</span>
-                    <span className="font-semibold text-[#C21A35]">
+                    <span className="font-semibold text-[#C9A86A]">
                       {finalPixSummary.shipping === null
                         ? "Correios Grátis no checkout"
                         : finalPixSummary.shipping === 0
@@ -1379,13 +1379,13 @@ function QuizzFunnelPage() {
                     </span>
                   </div>
 
-                  <div className="flex items-baseline justify-between border-t border-[#1E120D]/12 pt-3">
-                    <span className="text-base font-extrabold text-[#1E120D]">Total</span>
-                    <span className="text-2xl font-extrabold text-[#C21A35]">
+                  <div className="flex items-baseline justify-between border-t border-[#1B3B2B]/12 pt-3">
+                    <span className="text-base font-extrabold text-[#1B3B2B]">Total</span>
+                    <span className="text-2xl font-extrabold text-[#C9A86A]">
                       {formatBRL(finalPixSummary.total)}
                     </span>
                   </div>
-                  <p className="text-right text-xs text-[#1E120D]/70">
+                  <p className="text-right text-xs text-[#1B3B2B]/70">
                     no Pix ou em {MAX_INSTALLMENTS}x de {formatBRL(finalCardSummary.installment)} no cartão de crédito
                   </p>
                 </div>
@@ -1396,7 +1396,7 @@ function QuizzFunnelPage() {
                     type="button"
                     disabled={selectedItems.length === 0}
                     onClick={() => commitToRealStoreCart("checkout")}
-                    className="inline-flex h-13 w-full items-center justify-center gap-2 rounded-full bg-[#C21A35] px-7 text-[15px] font-extrabold text-[#FFFDF9] shadow-[0_10px_22px_rgb(194_26_53_/_0.28)] transition-all hover:bg-[#C21A35]/90 disabled:opacity-45"
+                    className="inline-flex h-13 w-full items-center justify-center gap-2 rounded-full bg-[#1B3B2B] px-7 text-[15px] font-extrabold text-[#FBF9F5] shadow-[0_10px_22px_rgb(27_59_43_/_0.28)] transition-all hover:bg-[#1B3B2B]/90 hover:ring-2 hover:ring-[#C9A86A]/70 disabled:opacity-45"
                   >
                     Finalizar meu pedido
                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -1408,15 +1408,15 @@ function QuizzFunnelPage() {
                     type="button"
                     disabled={selectedItems.length === 0}
                     onClick={() => commitToRealStoreCart("drawer")}
-                    className="inline-flex h-11 w-full items-center justify-center rounded-full border border-[#1E120D]/12 bg-[#FFFDF9] px-6 text-xs font-bold text-[#1E120D] transition-colors hover:border-[#C21A35] hover:text-[#C21A35] disabled:opacity-45"
+                    className="inline-flex h-11 w-full items-center justify-center rounded-full border border-[#1B3B2B]/12 bg-[#FBF9F5] px-6 text-xs font-bold text-[#1B3B2B] transition-colors hover:border-[#C9A86A] hover:text-[#C9A86A] disabled:opacity-45"
                   >
                     {bagAddedToast ? "Adicionado à sacola!" : "Abrir na sacola para revisar"}
                   </button>
                 </div>
 
-                <p className="mt-4 text-center text-xs leading-relaxed text-[#1E120D]/70">
+                <p className="mt-4 text-center text-xs leading-relaxed text-[#1B3B2B]/70">
                   Pagamento seguro via Pix ou Cartão em até 5x · Código de rastreio enviado após o despacho ·{" "}
-                  <a href="/garantia" className="font-semibold text-[#1E120D] underline underline-offset-2 hover:text-[#C21A35]">
+                  <a href="/garantia" className="font-semibold text-[#1B3B2B] underline underline-offset-2 hover:text-[#C9A86A]">
                     Trocas e devoluções
                   </a>
                 </p>
@@ -1431,29 +1431,29 @@ function QuizzFunnelPage() {
          ============================================================ */}
 
       {/* A Experiência — Vídeo real do estalo + 3 sensações */}
-      <section className="border-t border-[#1E120D]/12 bg-[#1E120D]/[0.04] py-14 md:py-20" aria-labelledby="quizz-sensacao-title">
+      <section className="border-t border-[#1B3B2B]/12 bg-[#1B3B2B]/[0.04] py-14 md:py-20" aria-labelledby="quizz-sensacao-title">
         <div className="mx-auto max-w-[1160px] px-4 sm:px-6">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-bold tracking-[0.08em] text-[#C21A35]">A experiência</p>
+            <p className="text-xs font-bold tracking-[0.08em] text-[#C9A86A]">A experiência</p>
             <h2
               id="quizz-sensacao-title"
-              className="mt-2 text-2xl font-extrabold leading-tight tracking-[-0.02em] text-[#1E120D] sm:text-4xl"
+              className="mt-2 text-2xl font-extrabold leading-tight tracking-[-0.02em] text-[#1B3B2B] sm:text-4xl"
               style={{ textWrap: "balance" }}
             >
               Uma mordida,{" "}
-              <em className="font-['Lora',Georgia,serif] font-semibold italic text-[#C21A35]">
+              <em className="font-['Lora',Georgia,serif] font-semibold italic text-[#C9A86A]">
                 três sensações
               </em>
               .
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#1E120D]/80 sm:text-base">
+            <p className="mt-3 text-sm leading-relaxed text-[#1B3B2B]/80 sm:text-base">
               Não é bombom, não é bala. É o morango inteiro, leve e lacrente, dentro de uma casquinha de chocolate.
             </p>
           </div>
 
           {/* Palco do vídeo real Lacrê */}
           <div className="mx-auto mt-8 max-w-[360px]">
-            <div className="relative aspect-[9/16] w-full overflow-hidden rounded-3xl border border-[#1E120D]/12 bg-[#1E120D] shadow-[0_12px_30px_rgb(30_18_13_/_0.12)]">
+            <div className="relative aspect-[9/16] w-full overflow-hidden rounded-3xl border border-[#1B3B2B]/12 bg-[#1B3B2B] shadow-[0_12px_30px_rgb(27_59_43_/_0.12)]">
               <video
                 ref={sensationVideoRef}
                 src="/assets/aistudio/Substituir_produto_e_traduzir_le__b14a78ec_t0-4.4_deb80231.mp4"
@@ -1470,13 +1470,13 @@ function QuizzFunnelPage() {
                 type="button"
                 onClick={toggleSensationSound}
                 aria-pressed={!sensationMuted}
-                className="absolute bottom-4 right-4 inline-flex h-10 items-center gap-1.5 rounded-full bg-[#FFFDF9]/95 px-4 text-xs font-bold text-[#1E120D] shadow-sm transition-colors hover:bg-[#FFFDF9]"
+                className="absolute bottom-4 right-4 inline-flex h-10 items-center gap-1.5 rounded-full bg-[#FBF9F5]/95 px-4 text-xs font-bold text-[#1B3B2B] shadow-sm transition-colors hover:bg-[#FBF9F5]"
               >
                 {sensationMuted ? "Ouvir vídeo" : "Som ligado"}
               </button>
             </div>
-            <p className="mt-3 text-center text-sm text-[#1E120D]/80">
-              A casquinha estala e o morango liofilizado aparece, <strong className="text-[#1E120D]">leve e lacrente</strong>.
+            <p className="mt-3 text-center text-sm text-[#1B3B2B]/80">
+              A casquinha estala e o morango liofilizado aparece, <strong className="text-[#1B3B2B]">leve e lacrente</strong>.
             </p>
           </div>
 
@@ -1484,9 +1484,9 @@ function QuizzFunnelPage() {
             {HOME_SENSATIONS.map((card) => (
               <article
                 key={card.num}
-                className="flex flex-col overflow-hidden rounded-2xl border border-[#1E120D]/12 bg-[#FFFDF9] shadow-[0_6px_20px_rgb(30_18_13_/_0.04)]"
+                className="flex flex-col overflow-hidden rounded-2xl border border-[#1B3B2B]/12 bg-[#FBF9F5] shadow-[0_6px_20px_rgb(27_59_43_/_0.04)]"
               >
-                <div className="aspect-[4/3] w-full overflow-hidden bg-[#FFFDF9]">
+                <div className="aspect-[4/3] w-full overflow-hidden bg-[#FBF9F5]">
                   <ProductImage
                     src={card.image}
                     alt={card.alt}
@@ -1497,9 +1497,9 @@ function QuizzFunnelPage() {
                   />
                 </div>
                 <div className="p-5">
-                  <span className="text-xs font-extrabold tracking-wider text-[#C21A35] tabular-nums">{card.num}</span>
-                  <h3 className="mt-1.5 text-lg font-extrabold text-[#1E120D]">{card.title}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#1E120D]/70">{card.description}</p>
+                  <span className="text-xs font-extrabold tracking-wider text-[#C9A86A] tabular-nums">{card.num}</span>
+                  <h3 className="mt-1.5 text-lg font-extrabold text-[#1B3B2B]">{card.title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#1B3B2B]/70">{card.description}</p>
                 </div>
               </article>
             ))}
@@ -1508,10 +1508,10 @@ function QuizzFunnelPage() {
       </section>
 
       {/* Como é feito — 4 etapas interativas com os vídeos reais da página inicial */}
-      <section className="bg-[#1E120D] py-14 text-[#FFFDF9] md:py-20" aria-labelledby="quizz-como-title">
+      <section className="bg-[#1B3B2B] py-14 text-[#FBF9F5] md:py-20" aria-labelledby="quizz-como-title">
         <div className="mx-auto max-w-[1160px] px-4 sm:px-6">
           <div className="grid items-center gap-8 lg:grid-cols-[1.05fr_1fr] lg:gap-12">
-            <div className="relative overflow-hidden rounded-3xl border border-[#FFFDF9]/15 bg-[#1E120D] shadow-[0_18px_40px_rgb(0_0_0_/_0.3)]">
+            <div className="relative overflow-hidden rounded-3xl border border-[#FBF9F5]/15 bg-[#1B3B2B] shadow-[0_18px_40px_rgb(27_59_43_/_0.3)]">
               <div className="aspect-video w-full overflow-hidden lg:aspect-[4/3]">
                 <video
                   ref={processVideoRef}
@@ -1527,13 +1527,13 @@ function QuizzFunnelPage() {
                   className="size-full object-cover"
                 />
               </div>
-              <div className="flex items-center justify-between gap-3 border-t border-[#FFFDF9]/10 bg-[#1E120D]/95 px-5 py-3.5 text-xs sm:text-sm">
-                <span className="font-bold text-[#FFFDF9]/80">{activeProcessStep.badge}</span>
+              <div className="flex items-center justify-between gap-3 border-t border-[#FBF9F5]/10 bg-[#1B3B2B]/95 px-5 py-3.5 text-xs sm:text-sm">
+                <span className="font-bold text-[#FBF9F5]/80">{activeProcessStep.badge}</span>
                 <button
                   type="button"
                   onClick={() => setProcessMuted((m) => !m)}
                   aria-pressed={!processMuted}
-                  className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[#FFFDF9]/20 px-3 text-xs font-bold text-[#FFFDF9] transition-colors hover:bg-[#FFFDF9]/10"
+                  className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[#FBF9F5]/20 px-3 text-xs font-bold text-[#FBF9F5] transition-colors hover:bg-[#FBF9F5]/10"
                 >
                   {processMuted ? "Ouvir vídeo" : "Som ligado"}
                 </button>
@@ -1541,16 +1541,16 @@ function QuizzFunnelPage() {
             </div>
 
             <div>
-              <p className="text-xs font-bold tracking-[0.08em] text-[#FFFDF9]/80">Como é feito</p>
+              <p className="text-xs font-bold tracking-[0.08em] text-[#FBF9F5]/80">Como é feito</p>
               <h2
                 id="quizz-como-title"
-                className="mt-2 text-2xl font-extrabold leading-tight tracking-[-0.02em] text-[#FFFDF9] sm:text-4xl"
+                className="mt-2 text-2xl font-extrabold leading-tight tracking-[-0.02em] text-[#FBF9F5] sm:text-4xl"
                 style={{ textWrap: "balance" }}
               >
                 Do morango fresco ao{" "}
-                <em className="font-['Lora',Georgia,serif] font-semibold italic text-[#FFFDF9]/80">lacrente</em>.
+                <em className="font-['Lora',Georgia,serif] font-semibold italic text-[#FBF9F5]/80">lacrente</em>.
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#FFFDF9]/80 sm:text-base">
+              <p className="mt-3 text-sm leading-relaxed text-[#FBF9F5]/80 sm:text-base">
                 O segredo da textura está na liofilização, um processo que tira a água da fruta sem cozinhar.
               </p>
 
@@ -1565,22 +1565,22 @@ function QuizzFunnelPage() {
                         aria-pressed={isActive}
                         className={`flex w-full items-start gap-3.5 rounded-2xl border p-4 text-left transition-all ${
                           isActive
-                            ? "border-[#FFFDF9]/50 bg-[#FFFDF9]/12 text-[#FFFDF9]"
-                            : "border-[#FFFDF9]/10 bg-[#FFFDF9]/[0.03] text-[#FFFDF9]/80 hover:border-[#FFFDF9]/25 hover:bg-[#FFFDF9]/[0.07]"
+                            ? "border-[#FBF9F5]/50 bg-[#FBF9F5]/12 text-[#FBF9F5]"
+                            : "border-[#FBF9F5]/10 bg-[#FBF9F5]/[0.03] text-[#FBF9F5]/80 hover:border-[#FBF9F5]/25 hover:bg-[#FBF9F5]/[0.07]"
                         }`}
                       >
                         <span
                           className={`mt-0.5 inline-flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-extrabold tabular-nums ${
-                            isActive ? "bg-[#C21A35] text-[#FFFDF9]" : "bg-[#FFFDF9]/12 text-[#FFFDF9]/80"
+                            isActive ? "bg-[#1B3B2B] text-[#FBF9F5]" : "bg-[#FBF9F5]/12 text-[#FBF9F5]/80"
                           }`}
                         >
                           {item.step}
                         </span>
                         <span className="block">
-                          <strong className="block text-sm font-extrabold text-[#FFFDF9] sm:text-[15px]">
+                          <strong className="block text-sm font-extrabold text-[#FBF9F5] sm:text-[15px]">
                             {item.title}
                           </strong>
-                          <span className="mt-1 block text-xs leading-relaxed text-[#FFFDF9]/75 sm:text-[13px]">
+                          <span className="mt-1 block text-xs leading-relaxed text-[#FBF9F5]/75 sm:text-[13px]">
                             {item.description}
                           </span>
                         </span>
@@ -1595,21 +1595,21 @@ function QuizzFunnelPage() {
       </section>
 
       {/* Transparência Lacrê — Fatos claros sobre processo, rotulagem e compra segura */}
-      <section id="transparencia-quizz" className="bg-[#FFFDF9] py-14 md:py-16" aria-labelledby="quizz-transparency-title">
+      <section id="transparencia-quizz" className="bg-[#FBF9F5] py-14 md:py-16" aria-labelledby="quizz-transparency-title">
         <div className="mx-auto max-w-[1160px] px-4 sm:px-6">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-bold tracking-[0.08em] text-[#C21A35]">Transparência Lacrê</p>
+            <p className="text-xs font-bold tracking-[0.08em] text-[#C9A86A]">Transparência Lacrê</p>
             <h2
               id="quizz-transparency-title"
-              className="mt-2 text-2xl font-extrabold leading-tight tracking-[-0.02em] text-[#1E120D] sm:text-4xl"
+              className="mt-2 text-2xl font-extrabold leading-tight tracking-[-0.02em] text-[#1B3B2B] sm:text-4xl"
             >
               O que você recebe em{" "}
-              <em className="font-['Lora',Georgia,serif] font-semibold italic text-[#C21A35]">
+              <em className="font-['Lora',Georgia,serif] font-semibold italic text-[#C9A86A]">
                 cada pacote
               </em>
               .
             </h2>
-            <p className="mt-3 text-sm text-[#1E120D]/70 sm:text-base">
+            <p className="mt-3 text-sm text-[#1B3B2B]/70 sm:text-base">
               Informações claras sobre processo, rotulagem, envio e direitos do consumidor antes de finalizar o pedido.
             </p>
           </div>
@@ -1618,13 +1618,13 @@ function QuizzFunnelPage() {
             {BRAND_TRANSPARENCY_PILLARS.map((pillar) => (
               <div
                 key={pillar.num}
-                className="flex flex-col rounded-2xl border border-[#1E120D]/12 bg-[#FFFDF9] p-6"
+                className="flex flex-col rounded-2xl border border-[#1B3B2B]/12 bg-[#FBF9F5] p-6"
               >
-                <span className="text-xs font-extrabold uppercase tracking-wider text-[#C21A35]">
+                <span className="text-xs font-extrabold uppercase tracking-wider text-[#C9A86A]">
                   {pillar.num} · {pillar.tag}
                 </span>
-                <h3 className="mt-2 text-base font-extrabold text-[#1E120D]">{pillar.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#1E120D]/70">{pillar.description}</p>
+                <h3 className="mt-2 text-base font-extrabold text-[#1B3B2B]">{pillar.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#1B3B2B]/70">{pillar.description}</p>
               </div>
             ))}
           </div>
@@ -1632,45 +1632,45 @@ function QuizzFunnelPage() {
       </section>
 
       {/* Diferenças entre produtos (Tabela informativa + 4 ocasiões de consumo) */}
-      <section className="border-t border-[#1E120D]/12 bg-[#FFFDF9] py-14 md:py-16" aria-labelledby="quizz-compare-title">
+      <section className="border-t border-[#1B3B2B]/12 bg-[#FBF9F5] py-14 md:py-16" aria-labelledby="quizz-compare-title">
         <div className="mx-auto max-w-[1000px] px-4 sm:px-6">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-bold tracking-[0.08em] text-[#C21A35]">Entenda a diferença</p>
+            <p className="text-xs font-bold tracking-[0.08em] text-[#C9A86A]">Entenda a diferença</p>
             <h2
               id="quizz-compare-title"
-              className="mt-2 text-2xl font-extrabold leading-tight tracking-[-0.02em] text-[#1E120D] sm:text-3xl"
+              className="mt-2 text-2xl font-extrabold leading-tight tracking-[-0.02em] text-[#1B3B2B] sm:text-3xl"
             >
               Por que o Lacrê é diferente do{" "}
-              <em className="font-['Lora',Georgia,serif] font-semibold italic text-[#C21A35]">morango fresco com chocolate</em>?
+              <em className="font-['Lora',Georgia,serif] font-semibold italic text-[#C9A86A]">morango fresco com chocolate</em>?
             </h2>
-            <p className="mt-2.5 text-sm text-[#1E120D]/70 sm:text-base">
+            <p className="mt-2.5 text-sm text-[#1B3B2B]/70 sm:text-base">
               São produtos diferentes, com processos de fabricação e conservação distintos: o Lacrê passa por liofilização a frio antes do banho de chocolate, dispensando geladeira enquanto fechado e seguindo a validade impressa no rótulo.
             </p>
           </div>
 
-          <div className="mt-8 overflow-x-auto rounded-2xl border border-[#1E120D]/12 bg-[#FFFDF9]">
+          <div className="mt-8 overflow-x-auto rounded-2xl border border-[#1B3B2B]/12 bg-[#FBF9F5]">
             <table className="w-full min-w-[520px] border-collapse text-left text-sm">
               <thead>
-                <tr className="border-b border-[#1E120D]/12 bg-[#FFFDF9]">
-                  <th scope="col" className="px-5 py-3.5 font-bold text-[#1E120D]/60">
+                <tr className="border-b border-[#1B3B2B]/12 bg-[#FBF9F5]">
+                  <th scope="col" className="px-5 py-3.5 font-bold text-[#1B3B2B]/60">
                     Característica
                   </th>
-                  <th scope="col" className="bg-[#1E120D]/[0.04] px-5 py-3.5 font-extrabold text-[#C21A35]">
+                  <th scope="col" className="bg-[#1B3B2B]/[0.04] px-5 py-3.5 font-extrabold text-[#C9A86A]">
                     Lacrê
                   </th>
-                  <th scope="col" className="px-5 py-3.5 font-bold text-[#1E120D]/70">
+                  <th scope="col" className="px-5 py-3.5 font-bold text-[#1B3B2B]/70">
                     Morango fresco com chocolate
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#1E120D]/12">
+              <tbody className="divide-y divide-[#1B3B2B]/12">
                 {HOME_COMPARISON_ROWS.map((row) => (
                   <tr key={row.label}>
-                    <th scope="row" className="px-5 py-3.5 font-bold text-[#1E120D]">
+                    <th scope="row" className="px-5 py-3.5 font-bold text-[#1B3B2B]">
                       {row.label}
                     </th>
-                    <td className="bg-[#1E120D]/[0.04] px-5 py-3.5 font-semibold text-[#1E120D]">{row.lacre}</td>
-                    <td className="px-5 py-3.5 text-[#1E120D]/70">{row.fresh}</td>
+                    <td className="bg-[#1B3B2B]/[0.04] px-5 py-3.5 font-semibold text-[#1B3B2B]">{row.lacre}</td>
+                    <td className="px-5 py-3.5 text-[#1B3B2B]/70">{row.fresh}</td>
                   </tr>
                 ))}
               </tbody>
@@ -1679,10 +1679,10 @@ function QuizzFunnelPage() {
 
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {HOME_OCCASIONS.map((moment, idx) => (
-              <div key={moment.title} className="rounded-2xl border border-[#1E120D]/12 bg-[#FFFDF9] p-5">
-                <p className="text-xs font-extrabold tabular-nums text-[#C21A35]">0{idx + 1}</p>
-                <h3 className="mt-2 text-base font-extrabold text-[#1E120D]">{moment.title}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-[#1E120D]/70">{moment.description}</p>
+              <div key={moment.title} className="rounded-2xl border border-[#1B3B2B]/12 bg-[#FBF9F5] p-5">
+                <p className="text-xs font-extrabold tabular-nums text-[#C9A86A]">0{idx + 1}</p>
+                <h3 className="mt-2 text-base font-extrabold text-[#1B3B2B]">{moment.title}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-[#1B3B2B]/70">{moment.description}</p>
               </div>
             ))}
           </div>
@@ -1690,11 +1690,11 @@ function QuizzFunnelPage() {
       </section>
 
       {/* Perguntas frequentes + Chamada final para o diagnóstico */}
-      <section className="border-t border-[#1E120D]/12 bg-[#FFFDF9] py-14 md:py-16" aria-labelledby="quizz-faq-title">
+      <section className="border-t border-[#1B3B2B]/12 bg-[#FBF9F5] py-14 md:py-16" aria-labelledby="quizz-faq-title">
         <div className="mx-auto max-w-[820px] px-4 sm:px-6">
           <div className="text-center">
-            <p className="text-xs font-bold tracking-[0.08em] text-[#C21A35]">Dúvidas</p>
-            <h2 id="quizz-faq-title" className="mt-2 text-2xl font-extrabold tracking-[-0.02em] text-[#1E120D] sm:text-3xl">
+            <p className="text-xs font-bold tracking-[0.08em] text-[#C9A86A]">Dúvidas</p>
+            <h2 id="quizz-faq-title" className="mt-2 text-2xl font-extrabold tracking-[-0.02em] text-[#1B3B2B] sm:text-3xl">
               Perguntas frequentes
             </h2>
           </div>
@@ -1703,43 +1703,43 @@ function QuizzFunnelPage() {
             {HOME_FAQS.map((item) => (
               <details
                 key={item.q}
-                className="group rounded-2xl border border-[#1E120D]/12 bg-[#FFFDF9] px-5 py-4"
+                className="group rounded-2xl border border-[#1B3B2B]/12 bg-[#FBF9F5] px-5 py-4"
               >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] font-bold text-[#1E120D] marker:content-none">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] font-bold text-[#1B3B2B] marker:content-none">
                   <span>{item.q}</span>
                   <span
-                    className="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-[#FFFDF9] text-[#C21A35] transition-transform group-open:rotate-45"
+                    className="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-[#FBF9F5] text-[#C9A86A] transition-transform group-open:rotate-45"
                     aria-hidden="true"
                   >
                     +
                   </span>
                 </summary>
-                <p className="mt-3 border-t border-[#1E120D]/12 pt-3 text-sm leading-relaxed text-[#1E120D]/80">
+                <p className="mt-3 border-t border-[#1B3B2B]/12 pt-3 text-sm leading-relaxed text-[#1B3B2B]/80">
                   {item.a}
                 </p>
               </details>
             ))}
           </div>
 
-          <div className="mt-12 rounded-3xl bg-[#1E120D] p-8 text-center text-[#FFFDF9] sm:p-10">
+          <div className="mt-12 rounded-3xl bg-[#1B3B2B] p-8 text-center text-[#FBF9F5] sm:p-10">
             <h2 className="text-2xl font-extrabold leading-tight sm:text-3xl" style={{ textWrap: "balance" }}>
               Pronto para descobrir o seu{" "}
-              <em className="font-['Lora',Georgia,serif] italic text-[#FFFDF9]/80">Lacrê ideal</em>?
+              <em className="font-['Lora',Georgia,serif] italic text-[#FBF9F5]/80">Lacrê ideal</em>?
             </h2>
-            <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-[#FFFDF9]/80 sm:text-base">
+            <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-[#FBF9F5]/80 sm:text-base">
               Responda ao quiz em segundos ou explore também nossa nova coleção completa de produtos.
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <button
                 type="button"
                 onClick={() => goStage("diagnostico")}
-                className="inline-flex h-12 items-center justify-center rounded-full bg-[#C21A35] px-7 text-sm font-extrabold text-[#FFFDF9] transition-colors hover:bg-[#C21A35]"
+                className="inline-flex h-12 items-center justify-center rounded-full bg-[#1B3B2B] px-7 text-sm font-extrabold text-[#FBF9F5] transition-colors hover:bg-[#C9A86A] hover:text-[#1B3B2B]"
               >
                 Começar o quiz de sabor
               </button>
               <Link
                 to="/produtos"
-                className="inline-flex h-12 items-center justify-center rounded-full border border-[#FFFDF9]/25 px-6 text-sm font-bold text-[#FFFDF9] transition-colors hover:bg-[#FFFDF9]/10"
+                className="inline-flex h-12 items-center justify-center rounded-full border border-[#FBF9F5]/25 px-6 text-sm font-bold text-[#FBF9F5] transition-colors hover:bg-[#FBF9F5]/10"
               >
                 Ver catálogo completo
               </Link>

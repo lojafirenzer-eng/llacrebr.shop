@@ -101,17 +101,17 @@ function ConsultantHeader({ prompt }: { prompt: string }) {
   return (
     <div className="mx-auto max-w-2xl">
       <div className="flex items-center gap-3">
-        <div className="flex size-11 shrink-0 items-center justify-center rounded-full border border-[#1E120D]/12 bg-[#FFFDF9] p-2 shadow-xs">
+        <div className="flex size-11 shrink-0 items-center justify-center rounded-full border border-[#1B3B2B]/12 bg-[#FBF9F5] p-2 shadow-xs">
           <img src="/lacre/symbol.svg" alt="" width="28" height="28" className="size-full object-contain" />
         </div>
         <div className="text-left">
-          <p className="text-sm font-extrabold text-[#1E120D]">Quiz de sabor Lacrê</p>
-          <p className="text-xs font-medium text-[#C21A35]">Quiz automático · 3 perguntas</p>
+          <p className="text-sm font-extrabold text-[#1B3B2B]">Quiz de sabor Lacrê</p>
+          <p className="text-xs font-medium text-[#C9A86A]">Quiz automático · 3 perguntas</p>
         </div>
       </div>
 
       <h1
-        className="mt-4 text-left text-2xl font-extrabold leading-tight tracking-[-0.025em] text-[#1E120D] sm:text-3xl"
+        className="mt-4 text-left text-2xl font-extrabold leading-tight tracking-[-0.025em] text-[#1B3B2B] sm:text-3xl"
         style={{ textWrap: "balance" }}
       >
         {prompt}
@@ -427,12 +427,12 @@ function NovidasFunnelPage() {
   const activePillar = NOVIDAS_LYOPHILIZATION_PILLARS[activePillarIdx] ?? NOVIDAS_LYOPHILIZATION_PILLARS[0]!;
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#FFFDF9] text-[#1E120D]">
+    <div className="flex min-h-screen flex-col bg-[#FBF9F5] text-[#1B3B2B]">
       {/* Header minimalista sem distrações + barra de progresso contínua no topo */}
-      <header className="sticky top-0 z-40 border-b border-[#1E120D]/12 bg-[#FFFDF9]/95 backdrop-blur-md">
-        <div className="h-1 w-full bg-[#1E120D]/[0.04]" role="progressbar" aria-valuenow={progressPct} aria-valuemin={0} aria-valuemax={100} aria-label="Progresso da quiz de sabor">
+      <header className="sticky top-0 z-40 border-b border-[#1B3B2B]/12 bg-[#FBF9F5]/95 backdrop-blur-md">
+        <div className="h-1 w-full bg-[#1B3B2B]/[0.04]" role="progressbar" aria-valuenow={progressPct} aria-valuemin={0} aria-valuemax={100} aria-label="Progresso da quiz de sabor">
           <div
-            className="h-full bg-[#C21A35] transition-all duration-300 ease-out"
+            className="h-full bg-[#C9A86A] transition-all duration-300 ease-out"
             style={{ width: `${progressPct}%` }}
           />
         </div>
@@ -441,7 +441,7 @@ function NovidasFunnelPage() {
           <button
             type="button"
             onClick={handleBack}
-            className="inline-flex h-10 items-center gap-1.5 text-xs font-bold text-[#1E120D]/70 transition-colors hover:text-[#1E120D] sm:text-sm whitespace-nowrap shrink-0"
+            className="inline-flex h-10 items-center gap-1.5 text-xs font-bold text-[#1B3B2B]/70 transition-colors hover:text-[#1B3B2B] sm:text-sm whitespace-nowrap shrink-0"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M15 18l-6-6 6-6" />
@@ -459,7 +459,7 @@ function NovidasFunnelPage() {
               onClick={() => setSoundFx((s) => !s)}
               aria-label={soundFx ? "Desativar feedback sonoro" : "Ativar feedback sonoro"}
               aria-pressed={soundFx}
-              className="hidden h-9 items-center gap-1.5 rounded-full border border-[#1E120D]/12 bg-[#FFFDF9] px-3 text-[11px] font-semibold text-[#1E120D]/70 transition-colors hover:border-[#C21A35] hover:text-[#1E120D] sm:inline-flex"
+              className="hidden h-9 items-center gap-1.5 rounded-full border border-[#1B3B2B]/12 bg-[#FBF9F5] px-3 text-[11px] font-semibold text-[#1B3B2B]/70 transition-colors hover:border-[#C9A86A] hover:text-[#1B3B2B] sm:inline-flex"
             >
               <span>{soundFx ? "Som ativo" : "Sem som"}</span>
             </button>
@@ -472,14 +472,14 @@ function NovidasFunnelPage() {
                 setDrawerOpen(true);
               }}
               aria-label={`Abrir sacola (${storeCartCount} itens)`}
-              className="relative inline-flex size-10 items-center justify-center rounded-full text-[#1E120D] transition-colors hover:bg-[#1E120D]/5"
+              className="relative inline-flex size-10 items-center justify-center rounded-full text-[#1B3B2B] transition-colors hover:bg-[#1B3B2B]/5"
             >
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M3 4h2l2.2 10.5a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.2L20 8H7" />
                 <circle cx="9.5" cy="19.5" r="1.3" />
                 <circle cx="17" cy="19.5" r="1.3" />
               </svg>
-              <span className="absolute right-0.5 top-0.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-[#C21A35] px-1 text-[10px] font-bold tabular-nums text-[#FFFDF9]">
+              <span className="absolute right-0.5 top-0.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-[#1B3B2B] px-1 text-[10px] font-bold tabular-nums text-[#1B3B2B]">
                 {storeCartCount}
               </span>
             </button>
@@ -493,7 +493,7 @@ function NovidasFunnelPage() {
            ============================================================ */}
         {step === 0 && (
           <section
-            className="relative flex min-h-[calc(100svh-64px)] items-center overflow-hidden bg-[#1E120D]"
+            className="relative flex min-h-[calc(100svh-64px)] items-center overflow-hidden bg-[#1B3B2B]"
             aria-labelledby="novidas-hero-title"
           >
             {/* Vídeo em loop 4K / High-Res da quebra e crocância do morango */}
@@ -511,33 +511,33 @@ function NovidasFunnelPage() {
             />
             {/* Contrast scrim medido para leitura >= 4.5:1 */}
             <div
-              className="absolute inset-0 bg-gradient-to-r from-[#1E120D]/92 via-[#1E120D]/72 to-[#1E120D]/45"
+              className="absolute inset-0 bg-gradient-to-r from-[#1B3B2B]/92 via-[#1B3B2B]/72 to-[#1B3B2B]/45"
               aria-hidden="true"
             />
             <div
-              className="absolute inset-0 bg-gradient-to-t from-[#1E120D]/85 via-transparent to-[#1E120D]/35"
+              className="absolute inset-0 bg-gradient-to-t from-[#1B3B2B]/85 via-transparent to-[#1B3B2B]/35"
               aria-hidden="true"
             />
 
             <div className="relative z-10 mx-auto grid w-full max-w-[1160px] items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:py-20">
-              <div className="max-w-2xl text-[#FFFDF9]">
-                <p className="text-xs font-bold tracking-[0.12em] text-[#FFFDF9]/80 sm:text-[13px]">
+              <div className="max-w-2xl text-[#FBF9F5]">
+                <p className="text-xs font-bold tracking-[0.12em] text-[#FBF9F5]/80 sm:text-[13px]">
                   Quiz de sabor Lacrê · 30 segundos
                 </p>
 
                 <h1
                   id="novidas-hero-title"
-                  className="mt-4 text-[clamp(2.25rem,5vw,4rem)] font-extrabold leading-[1.04] tracking-[-0.03em] text-[#FFFDF9]"
+                  className="mt-4 text-[clamp(2.25rem,5vw,4rem)] font-extrabold leading-[1.04] tracking-[-0.03em] text-[#FBF9F5]"
                   style={{ textWrap: "balance" }}
                 >
                   Você ainda não experimentou um{" "}
-                  <em className="font-['Lora',Georgia,serif] font-semibold italic text-[#FFFDF9]/80">
+                  <em className="font-['Lora',Georgia,serif] font-semibold italic text-[#FBF9F5]/80">
                     morango assim
                   </em>
                   .
                 </h1>
 
-                <p className="mt-5 max-w-xl text-base leading-relaxed text-[#FFFDF9]/90 sm:text-lg">
+                <p className="mt-5 max-w-xl text-base leading-relaxed text-[#FBF9F5]/90 sm:text-lg">
                   A crocância real do morango liofilizado inteiro envolto em chocolate de verdade. Responda 4 perguntas rápidas e descubra qual dos nossos 7 sabores foi feito para o seu paladar.
                 </p>
 
@@ -545,7 +545,7 @@ function NovidasFunnelPage() {
                   <button
                     type="button"
                     onClick={() => advanceStep(1, 500)}
-                    className="inline-flex h-14 items-center justify-center gap-2.5 rounded-full bg-[#C21A35] px-8 text-[15px] font-extrabold tracking-[0.02em] text-[#FFFDF9] shadow-[0_14px_34px_rgb(194_26_53_/_0.42)] transition-all duration-150 hover:scale-[1.01] hover:bg-[#C21A35] active:scale-[0.99] whitespace-nowrap shrink-0"
+                    className="inline-flex h-14 items-center justify-center gap-2.5 rounded-full bg-[#1B3B2B] px-8 text-[15px] font-extrabold tracking-[0.02em] text-[#FBF9F5] shadow-[0_14px_34px_rgb(27_59_43_/_0.42)] transition-all duration-150 hover:scale-[1.01] hover:bg-[#C9A86A] hover:text-[#1B3B2B] active:scale-[0.99] whitespace-nowrap shrink-0"
                   >
                     Descobrir meu Lacrê ideal
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -555,15 +555,15 @@ function NovidasFunnelPage() {
 
                   <a
                     href="/#comprar"
-                    className="inline-flex h-14 items-center justify-center rounded-full border border-[#FFFDF9]/30 bg-[#FFFDF9]/10 px-6 text-sm font-bold text-[#FFFDF9] backdrop-blur-xs transition-colors hover:bg-[#FFFDF9]/20 whitespace-nowrap shrink-0"
+                    className="inline-flex h-14 items-center justify-center rounded-full border border-[#FBF9F5]/30 bg-[#FBF9F5]/10 px-6 text-sm font-bold text-[#FBF9F5] backdrop-blur-xs transition-colors hover:bg-[#FBF9F5]/20 whitespace-nowrap shrink-0"
                   >
                     Já sei meu sabor · comprar direto
                   </a>
                 </div>
 
                 {/* Informações objetivas da loja logo abaixo do CTA */}
-                <div className="mt-7 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs text-[#FFFDF9]/85 sm:text-sm">
-                  <strong className="font-extrabold text-[#FFFDF9]">7 sabores oficiais (250 g)</strong>
+                <div className="mt-7 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs text-[#FBF9F5]/85 sm:text-sm">
+                  <strong className="font-extrabold text-[#FBF9F5]">7 sabores oficiais (250 g)</strong>
                   <span aria-hidden="true">·</span>
                   <span>Pix ou cartão em até 5x</span>
                   <span aria-hidden="true">·</span>
@@ -577,7 +577,7 @@ function NovidasFunnelPage() {
                   type="button"
                   onClick={toggleHeroSound}
                   aria-pressed={!heroMuted}
-                  className="inline-flex h-11 items-center gap-2 rounded-full border border-[#FFFDF9]/25 bg-[#1E120D]/70 px-5 text-xs font-bold text-[#FFFDF9] backdrop-blur-md transition-colors hover:bg-[#1E120D]/90"
+                  className="inline-flex h-11 items-center gap-2 rounded-full border border-[#FBF9F5]/25 bg-[#1B3B2B]/70 px-5 text-xs font-bold text-[#FBF9F5] backdrop-blur-md transition-colors hover:bg-[#1B3B2B]/90"
                 >
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     {heroMuted ? (
@@ -595,9 +595,9 @@ function NovidasFunnelPage() {
                   {heroMuted ? "Ouvir o estalo real" : "Som do estalo ligado"}
                 </button>
 
-                <div className="w-full max-w-sm rounded-3xl border border-[#FFFDF9]/15 bg-[#1E120D]/70 p-4 text-[#FFFDF9] backdrop-blur-md">
+                <div className="w-full max-w-sm rounded-3xl border border-[#FBF9F5]/15 bg-[#1B3B2B]/70 p-4 text-[#FBF9F5] backdrop-blur-md">
                   <div className="flex items-center gap-3.5">
-                    <div className="size-16 shrink-0 overflow-hidden rounded-2xl bg-[#FFFDF9] p-1.5">
+                    <div className="size-16 shrink-0 overflow-hidden rounded-2xl bg-[#FBF9F5] p-1.5">
                       <ProductImage
                         src="/lacre/embalagens/linha-completa.webp?v=3"
                         alt="Os 7 sabores Lacrê"
@@ -608,8 +608,8 @@ function NovidasFunnelPage() {
                       />
                     </div>
                     <div>
-                      <p className="text-xs font-bold text-[#FFFDF9]/80">7 sabores · 250 g</p>
-                      <p className="mt-0.5 text-sm font-extrabold leading-snug text-[#FFFDF9]">
+                      <p className="text-xs font-bold text-[#FBF9F5]/80">7 sabores · 250 g</p>
+                      <p className="mt-0.5 text-sm font-extrabold leading-snug text-[#FBF9F5]">
                         Do Ao Leite ao Rubi, Limão Siciliano e Zero Açúcar.
                       </p>
                     </div>
@@ -625,7 +625,7 @@ function NovidasFunnelPage() {
            ============================================================ */}
         {step === 1 && (
           <section className="mx-auto max-w-[920px] px-4 py-10 sm:px-6 md:py-16">
-            <p className="mx-auto mb-3 max-w-2xl text-xs font-bold tracking-[0.08em] text-[#C21A35] tabular-nums">
+            <p className="mx-auto mb-3 max-w-2xl text-xs font-bold tracking-[0.08em] text-[#C9A86A] tabular-nums">
               Pergunta 1 de 4 · Base de chocolate
             </p>
             <ConsultantHeader prompt="Vamos encontrar sua combinação perfeita! Primeiro: qual chocolate faz seus olhos brilharem?" />
@@ -640,13 +640,13 @@ function NovidasFunnelPage() {
                     role="radio"
                     aria-checked={active}
                     onClick={() => pickQ1(opt.value)}
-                    className={`group flex flex-col overflow-hidden rounded-2xl border bg-[#FFFDF9] text-left transition-all duration-150 hover:-translate-y-0.5 hover:shadow-md active:scale-[0.99] ${
+                    className={`group flex flex-col overflow-hidden rounded-2xl border bg-[#FBF9F5] text-left transition-all duration-150 hover:-translate-y-0.5 hover:shadow-md active:scale-[0.99] ${
                       active
-                        ? "border-[#C21A35] ring-2 ring-[#C21A35]/20"
-                        : "border-[#1E120D]/12 hover:border-[#C21A35]/60"
+                        ? "border-[#C9A86A] ring-2 ring-[#C9A86A]/20"
+                        : "border-[#1B3B2B]/12 hover:border-[#C9A86A]/60"
                     }`}
                   >
-                    <div className="aspect-[16/10] w-full overflow-hidden bg-[#FFFDF9] p-4">
+                    <div className="aspect-[16/10] w-full overflow-hidden bg-[#FBF9F5] p-4">
                       <ProductImage
                         src={opt.image}
                         alt={opt.title}
@@ -659,13 +659,13 @@ function NovidasFunnelPage() {
                     <div className="flex flex-1 flex-col p-4 sm:p-5">
                       <div className="flex items-center gap-2">
                         <span
-                          className="inline-block size-3 shrink-0 rounded-full border border-[#1E120D]/15"
+                          className="inline-block size-3 shrink-0 rounded-full border border-[#1B3B2B]/15"
                           style={{ backgroundColor: opt.swatch }}
                           aria-hidden="true"
                         />
-                        <span className="text-base font-extrabold text-[#1E120D]">{opt.title}</span>
+                        <span className="text-base font-extrabold text-[#1B3B2B]">{opt.title}</span>
                       </div>
-                      <p className="mt-1.5 text-sm leading-relaxed text-[#1E120D]/70">{opt.subtitle}</p>
+                      <p className="mt-1.5 text-sm leading-relaxed text-[#1B3B2B]/70">{opt.subtitle}</p>
                     </div>
                   </button>
                 );
@@ -679,7 +679,7 @@ function NovidasFunnelPage() {
            ============================================================ */}
         {step === 2 && (
           <section className="mx-auto max-w-[920px] px-4 py-10 sm:px-6 md:py-16">
-            <p className="mx-auto mb-3 max-w-2xl text-xs font-bold tracking-[0.08em] text-[#C21A35] tabular-nums">
+            <p className="mx-auto mb-3 max-w-2xl text-xs font-bold tracking-[0.08em] text-[#C9A86A] tabular-nums">
               Pergunta 2 de 4 · Sensação favorita
             </p>
             <ConsultantHeader prompt="Quando você morde um Lacrê, o que mais te dá vontade?" />
@@ -694,13 +694,13 @@ function NovidasFunnelPage() {
                     role="radio"
                     aria-checked={active}
                     onClick={() => pickQ2(opt.value)}
-                    className={`group flex flex-col overflow-hidden rounded-2xl border bg-[#FFFDF9] text-left transition-all duration-150 hover:-translate-y-0.5 hover:shadow-md active:scale-[0.99] sm:flex-row sm:items-center ${
+                    className={`group flex flex-col overflow-hidden rounded-2xl border bg-[#FBF9F5] text-left transition-all duration-150 hover:-translate-y-0.5 hover:shadow-md active:scale-[0.99] sm:flex-row sm:items-center ${
                       active
-                        ? "border-[#C21A35] ring-2 ring-[#C21A35]/20"
-                        : "border-[#1E120D]/12 hover:border-[#C21A35]/60"
+                        ? "border-[#C9A86A] ring-2 ring-[#C9A86A]/20"
+                        : "border-[#1B3B2B]/12 hover:border-[#C9A86A]/60"
                     }`}
                   >
-                    <div className="aspect-[16/9] w-full shrink-0 overflow-hidden bg-[#FFFDF9] sm:aspect-square sm:w-36">
+                    <div className="aspect-[16/9] w-full shrink-0 overflow-hidden bg-[#FBF9F5] sm:aspect-square sm:w-36">
                       <ProductImage
                         src={opt.image}
                         alt={opt.title}
@@ -711,10 +711,10 @@ function NovidasFunnelPage() {
                       />
                     </div>
                     <div className="flex-1 p-5">
-                      <span className="block text-base font-extrabold text-[#1E120D] sm:text-lg">{opt.title}</span>
-                      <p className="mt-1.5 text-sm leading-relaxed text-[#1E120D]/70">{opt.subtitle}</p>
+                      <span className="block text-base font-extrabold text-[#1B3B2B] sm:text-lg">{opt.title}</span>
+                      <p className="mt-1.5 text-sm leading-relaxed text-[#1B3B2B]/70">{opt.subtitle}</p>
                     </div>
-                    <span className="hidden pr-5 text-[#C21A35] sm:inline-block" aria-hidden="true">
+                    <span className="hidden pr-5 text-[#C9A86A] sm:inline-block" aria-hidden="true">
                       →
                     </span>
                   </button>
@@ -729,7 +729,7 @@ function NovidasFunnelPage() {
            ============================================================ */}
         {step === 3 && (
           <section className="mx-auto max-w-[920px] px-4 py-10 sm:px-6 md:py-16">
-            <p className="mx-auto mb-3 max-w-2xl text-xs font-bold tracking-[0.08em] text-[#C21A35] tabular-nums">
+            <p className="mx-auto mb-3 max-w-2xl text-xs font-bold tracking-[0.08em] text-[#C9A86A] tabular-nums">
               Pergunta 3 de 4 · Momento de consumo
             </p>
             <ConsultantHeader prompt="Qual vai ser o cenário do seu próximo momento Lacrê?" />
@@ -744,16 +744,16 @@ function NovidasFunnelPage() {
                     role="radio"
                     aria-checked={active}
                     onClick={() => pickQ3(opt.value)}
-                    className={`flex flex-col justify-between rounded-2xl border bg-[#FFFDF9] p-5 text-left transition-all duration-150 hover:-translate-y-0.5 hover:shadow-md active:scale-[0.99] ${
+                    className={`flex flex-col justify-between rounded-2xl border bg-[#FBF9F5] p-5 text-left transition-all duration-150 hover:-translate-y-0.5 hover:shadow-md active:scale-[0.99] ${
                       active
-                        ? "border-[#C21A35] bg-[#1E120D]/[0.04] ring-2 ring-[#C21A35]/20"
-                        : "border-[#1E120D]/12 hover:border-[#C21A35]/60"
+                        ? "border-[#C9A86A] bg-[#1B3B2B]/[0.04] ring-2 ring-[#C9A86A]/20"
+                        : "border-[#1B3B2B]/12 hover:border-[#C9A86A]/60"
                     }`}
                   >
                     <div>
-                      <span className="text-xs font-extrabold tabular-nums text-[#C21A35]">0{idx + 1}</span>
-                      <span className="mt-2 block text-base font-extrabold text-[#1E120D]">{opt.title}</span>
-                      <p className="mt-1.5 text-sm leading-relaxed text-[#1E120D]/70">{opt.subtitle}</p>
+                      <span className="text-xs font-extrabold tabular-nums text-[#C9A86A]">0{idx + 1}</span>
+                      <span className="mt-2 block text-base font-extrabold text-[#1B3B2B]">{opt.title}</span>
+                      <p className="mt-1.5 text-sm leading-relaxed text-[#1B3B2B]/70">{opt.subtitle}</p>
                     </div>
                   </button>
                 );
@@ -767,7 +767,7 @@ function NovidasFunnelPage() {
            ============================================================ */}
         {step === 4 && (
           <section className="mx-auto max-w-[920px] px-4 py-10 sm:px-6 md:py-16">
-            <p className="mx-auto mb-3 max-w-2xl text-xs font-bold tracking-[0.08em] text-[#C21A35] tabular-nums">
+            <p className="mx-auto mb-3 max-w-2xl text-xs font-bold tracking-[0.08em] text-[#C9A86A] tabular-nums">
               Pergunta 4 de 4 · Como você prefere pedir
             </p>
             <ConsultantHeader prompt="Para terminar: como você prefere pedir hoje?" />
@@ -785,11 +785,11 @@ function NovidasFunnelPage() {
                     onClick={() => pickQ4(opt.value)}
                     className={`group flex flex-col gap-4 rounded-3xl border p-5 text-left transition-all duration-150 hover:-translate-y-0.5 hover:shadow-md active:scale-[0.99] sm:flex-row sm:items-center sm:p-6 ${
                       isMix
-                        ? "border-2 border-[#C21A35] bg-[#FFFDF9] shadow-[0_10px_28px_rgb(194_26_53_/_0.09)]"
-                        : "border-[#1E120D]/12 bg-[#FFFDF9] hover:border-[#C21A35]/60"
+                        ? "border-2 border-[#C9A86A] bg-[#FBF9F5] shadow-[0_10px_28px_rgb(27_59_43_/_0.09)]"
+                        : "border-[#1B3B2B]/12 bg-[#FBF9F5] hover:border-[#C9A86A]/60"
                     }`}
                   >
-                    <div className="size-20 shrink-0 overflow-hidden rounded-2xl border border-[#1E120D]/12 bg-[#FFFDF9] p-2">
+                    <div className="size-20 shrink-0 overflow-hidden rounded-2xl border border-[#1B3B2B]/12 bg-[#FBF9F5] p-2">
                       <ProductImage
                         src={isMix ? "/lacre/embalagens/mix-3-sabores.webp?v=3" : "/lacre/embalagens/leite.webp?v=3"}
                         alt={opt.title}
@@ -801,16 +801,16 @@ function NovidasFunnelPage() {
                     </div>
                     <div className="flex-1">
                       {opt.highlight && (
-                        <p className="text-xs font-extrabold tracking-[0.06em] text-[#C21A35]">
+                        <p className="text-xs font-extrabold tracking-[0.06em] text-[#C9A86A]">
                           {opt.highlight} · 750 g · Correios Grátis
                         </p>
                       )}
-                      <span className="mt-1 block text-base font-extrabold text-[#1E120D] sm:text-lg">
+                      <span className="mt-1 block text-base font-extrabold text-[#1B3B2B] sm:text-lg">
                         {opt.title}
                       </span>
-                      <p className="mt-1 text-sm leading-relaxed text-[#1E120D]/70">{opt.subtitle}</p>
+                      <p className="mt-1 text-sm leading-relaxed text-[#1B3B2B]/70">{opt.subtitle}</p>
                     </div>
-                    <span className="hidden text-lg font-bold text-[#C21A35] sm:inline-block" aria-hidden="true">
+                    <span className="hidden text-lg font-bold text-[#C9A86A] sm:inline-block" aria-hidden="true">
                       →
                     </span>
                   </button>
@@ -825,12 +825,12 @@ function NovidasFunnelPage() {
            ============================================================ */}
         {step === 5 && (
           <section className="mx-auto flex min-h-[70vh] max-w-xl flex-col items-center justify-center px-4 py-14 text-center sm:px-6">
-            <div className="flex size-16 items-center justify-center rounded-full border border-[#1E120D]/12 bg-[#FFFDF9] p-3.5 shadow-sm">
+            <div className="flex size-16 items-center justify-center rounded-full border border-[#1B3B2B]/12 bg-[#FBF9F5] p-3.5 shadow-sm">
               <img src="/lacre/symbol.svg" alt="" width="36" height="36" className="size-full object-contain" />
             </div>
 
-            <p className="mt-5 text-xs font-bold tracking-[0.08em] text-[#C21A35]">Seu resultado</p>
-            <h1 className="mt-2 text-2xl font-extrabold text-[#1E120D] sm:text-3xl">
+            <p className="mt-5 text-xs font-bold tracking-[0.08em] text-[#C9A86A]">Seu resultado</p>
+            <h1 className="mt-2 text-2xl font-extrabold text-[#1B3B2B] sm:text-3xl">
               Montando sua combinação Lacrê…
             </h1>
 
@@ -842,13 +842,13 @@ function NovidasFunnelPage() {
                     key={label}
                     className={`flex items-center gap-3.5 rounded-2xl border px-4 py-3.5 text-sm transition-all duration-300 ${
                       done
-                        ? "border-[#C21A35]/30 bg-[#FFFDF9] font-semibold text-[#1E120D] shadow-xs"
-                        : "border-[#1E120D]/12 bg-[#FFFDF9] text-[#1E120D]/60"
+                        ? "border-[#C9A86A]/30 bg-[#FBF9F5] font-semibold text-[#1B3B2B] shadow-xs"
+                        : "border-[#1B3B2B]/12 bg-[#FBF9F5] text-[#1B3B2B]/60"
                     }`}
                   >
                     <span
                       className={`inline-flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-extrabold transition-colors ${
-                        done ? "bg-[#C21A35] text-[#FFFDF9]" : "border border-[#1E120D]/12 bg-[#FFFDF9] text-[#1E120D]/60"
+                        done ? "bg-[#1B3B2B] text-[#FBF9F5]" : "border border-[#1B3B2B]/12 bg-[#FBF9F5] text-[#1B3B2B]/60"
                       }`}
                       aria-hidden="true"
                     >
@@ -870,25 +870,25 @@ function NovidasFunnelPage() {
             {/* 1. Card Principal — Sua Combinação Nº 1 */}
             <section className="mx-auto max-w-[1160px] px-4 pb-10 pt-8 sm:px-6 md:pb-14 md:pt-12" aria-labelledby="novidas-result-title">
               <div className="mx-auto max-w-2xl text-center">
-                <p className="text-xs font-extrabold tracking-[0.08em] text-[#C21A35]">
+                <p className="text-xs font-extrabold tracking-[0.08em] text-[#C9A86A]">
                   {result.compatibilityPct}% de compatibilidade com seu paladar
                 </p>
                 <h1
                   id="novidas-result-title"
-                  className="mt-2 text-2xl font-extrabold leading-tight tracking-[-0.025em] text-[#1E120D] sm:text-4xl"
+                  className="mt-2 text-2xl font-extrabold leading-tight tracking-[-0.025em] text-[#1B3B2B] sm:text-4xl"
                   style={{ textWrap: "balance" }}
                 >
                   Sua combinação nº 1 é o{" "}
-                  <em className="font-['Lora',Georgia,serif] font-semibold italic text-[#C21A35]">
+                  <em className="font-['Lora',Georgia,serif] font-semibold italic text-[#C9A86A]">
                     {result.primary.name}
                   </em>
                 </h1>
               </div>
 
-              <div className="mt-8 grid items-stretch gap-6 rounded-3xl border border-[#1E120D]/12 bg-[#FFFDF9] p-5 shadow-[0_12px_32px_rgb(30_18_13_/_0.06)] sm:p-8 lg:grid-cols-[0.95fr_1.15fr] lg:gap-10">
-                <div className="flex flex-col justify-between rounded-2xl border border-[#1E120D]/12 bg-[#FFFDF9] p-6">
-                  <div className="flex items-center justify-between text-xs font-semibold text-[#1E120D]/60">
-                    <span className="font-bold text-[#C21A35]">Sabor recomendado</span>
+              <div className="mt-8 grid items-stretch gap-6 rounded-3xl border border-[#1B3B2B]/12 bg-[#FBF9F5] p-5 shadow-[0_12px_32px_rgb(27_59_43_/_0.06)] sm:p-8 lg:grid-cols-[0.95fr_1.15fr] lg:gap-10">
+                <div className="flex flex-col justify-between rounded-2xl border border-[#1B3B2B]/12 bg-[#FBF9F5] p-6">
+                  <div className="flex items-center justify-between text-xs font-semibold text-[#1B3B2B]/60">
+                    <span className="font-bold text-[#C9A86A]">Sabor recomendado</span>
                     <span>Pacote selado 250 g</span>
                   </div>
                   <div className="mx-auto my-4 aspect-square w-full max-w-[320px]">
@@ -902,13 +902,13 @@ function NovidasFunnelPage() {
                       className="size-full object-contain"
                     />
                   </div>
-                  <p className="text-center text-xs italic text-[#1E120D]/70">{result.primary.tastingNote}</p>
+                  <p className="text-center text-xs italic text-[#1B3B2B]/70">{result.primary.tastingNote}</p>
                 </div>
 
                 <div className="flex flex-col justify-between">
                   <div>
-                    <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#1E120D]/60">
-                      <span className="font-bold text-[#C21A35]">
+                    <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#1B3B2B]/60">
+                      <span className="font-bold text-[#C9A86A]">
                         {result.compatibilityPct}% compatível
                       </span>
                       <span aria-hidden="true">·</span>
@@ -917,38 +917,38 @@ function NovidasFunnelPage() {
                       <span>Validade impressa no rótulo</span>
                     </div>
 
-                    <h2 className="mt-2.5 text-2xl font-extrabold text-[#1E120D] sm:text-3xl">
+                    <h2 className="mt-2.5 text-2xl font-extrabold text-[#1B3B2B] sm:text-3xl">
                       {result.primary.name}
                     </h2>
-                    <p className="mt-1 text-sm font-semibold text-[#C21A35]">{result.primary.tagline}</p>
+                    <p className="mt-1 text-sm font-semibold text-[#C9A86A]">{result.primary.tagline}</p>
 
-                    <p className="mt-4 text-[15px] leading-relaxed text-[#1E120D] sm:text-base">
+                    <p className="mt-4 text-[15px] leading-relaxed text-[#1B3B2B] sm:text-base">
                       {result.personalizedExplanation}
                     </p>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#1E120D]/70">
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#1B3B2B]/70">
                       {result.momentNote}
                     </p>
 
-                    <div className="mt-6 rounded-2xl border border-[#1E120D]/12 bg-[#FFFDF9] p-4 sm:p-5">
+                    <div className="mt-6 rounded-2xl border border-[#1B3B2B]/12 bg-[#FBF9F5] p-4 sm:p-5">
                       <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1 tabular-nums">
-                        <span className="text-3xl font-extrabold text-[#C21A35]">
+                        <span className="text-3xl font-extrabold text-[#C9A86A]">
                           {formatBRL(singlePix.total)}
                         </span>
-                        <span className="text-xs font-bold text-[#1E120D]">no Pix ou no cartão</span>
+                        <span className="text-xs font-bold text-[#1B3B2B]">no Pix ou no cartão</span>
                       </div>
-                      <p className="mt-1.5 text-xs text-[#1E120D]/80 tabular-nums sm:text-[13px]">
+                      <p className="mt-1.5 text-xs text-[#1B3B2B]/80 tabular-nums sm:text-[13px]">
                         Mesmo preço no Pix e no cartão · ou{" "}
                         {MAX_INSTALLMENTS}x de {formatBRL(singleCard.installment)} no cartão
                       </p>
                     </div>
                   </div>
 
-                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#1E120D]/12 pt-4 text-xs text-[#1E120D]/70">
+                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#1B3B2B]/12 pt-4 text-xs text-[#1B3B2B]/70">
                     <span>Quer montar um mix com 3 sabores abaixo?</span>
                     <button
                       type="button"
                       onClick={() => advanceStep(1, 480)}
-                      className="font-bold text-[#C21A35] underline-offset-4 hover:underline"
+                      className="font-bold text-[#C9A86A] underline-offset-4 hover:underline"
                     >
                       Refazer o quiz
                     </button>
@@ -958,32 +958,32 @@ function NovidasFunnelPage() {
             </section>
 
             {/* 2. Bloco de Mix Recomendado (3 sabores · 750 g) */}
-            <section className="border-t border-[#1E120D]/12 bg-[#1E120D]/[0.04] py-12 md:py-16" aria-labelledby="novidas-mix-title">
+            <section className="border-t border-[#1B3B2B]/12 bg-[#1B3B2B]/[0.04] py-12 md:py-16" aria-labelledby="novidas-mix-title">
               <div className="mx-auto max-w-[1040px] px-4 sm:px-6">
-                <div className="rounded-3xl border-2 border-[#C21A35] bg-[#FFFDF9] p-5 shadow-[0_14px_36px_rgb(30_122_76_/_0.12)] sm:p-8">
+                <div className="rounded-3xl border-2 border-[#C9A86A] bg-[#FBF9F5] p-5 shadow-[0_14px_36px_rgb(27_59_43_/_0.12)] sm:p-8">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <span className="font-extrabold tracking-[0.06em] text-[#C21A35]">
+                    <span className="font-extrabold tracking-[0.06em] text-[#C9A86A]">
                       Mix personalizado · 3 sabores
                     </span>
-                    <span className="font-bold tabular-nums text-[#1E120D]/70">3 pacotes · 750 g</span>
+                    <span className="font-bold tabular-nums text-[#1B3B2B]/70">3 pacotes · 750 g</span>
                   </div>
 
                   <h2
                     id="novidas-mix-title"
-                    className="mt-2 text-2xl font-extrabold leading-tight tracking-[-0.02em] text-[#1E120D] sm:text-3xl"
+                    className="mt-2 text-2xl font-extrabold leading-tight tracking-[-0.02em] text-[#1B3B2B] sm:text-3xl"
                   >
                     Seu Mix Recomendado{" "}
-                    <em className="font-['Lora',Georgia,serif] font-semibold italic text-[#C21A35]">
+                    <em className="font-['Lora',Georgia,serif] font-semibold italic text-[#C9A86A]">
                       com 3 sabores
                     </em>
                   </h2>
-                  <p className="mt-2 text-sm leading-relaxed text-[#1E120D]/80">
+                  <p className="mt-2 text-sm leading-relaxed text-[#1B3B2B]/80">
                     Unimos o seu sabor principal a 2 sabores complementares para o seu paladar. Clique em qualquer pacote para trocar entre os 7 sabores da loja.
                   </p>
 
                   {/* Regra unificada de envio */}
-                  <div className="mt-5 rounded-2xl border border-[#C21A35]/25 bg-[#C21A35]/[0.06] p-4">
-                    <p className="text-xs font-extrabold text-[#C21A35] sm:text-sm">
+                  <div className="mt-5 rounded-2xl border border-[#C9A86A]/25 bg-[#C9A86A]/[0.06] p-4">
+                    <p className="text-xs font-extrabold text-[#C9A86A] sm:text-sm">
                       Correios Grátis para todo o Brasil em qualquer pedido · Opções SEDEX e Expresso disponíveis no checkout
                     </p>
                   </div>
@@ -1001,11 +1001,11 @@ function NovidasFunnelPage() {
                           aria-expanded={isEditing}
                           className={`flex items-center gap-3.5 rounded-2xl border p-3.5 text-left transition-all sm:flex-col sm:text-center ${
                             isEditing
-                              ? "border-[#C21A35] bg-[#1E120D]/[0.04] ring-2 ring-[#C21A35]/20"
-                              : "border-[#1E120D]/12 bg-[#FFFDF9] hover:border-[#C21A35]/60"
+                              ? "border-[#C9A86A] bg-[#1B3B2B]/[0.04] ring-2 ring-[#C9A86A]/20"
+                              : "border-[#1B3B2B]/12 bg-[#FBF9F5] hover:border-[#C9A86A]/60"
                           }`}
                         >
-                          <div className="size-20 shrink-0 overflow-hidden rounded-xl bg-[#FFFDF9] p-2 sm:size-28">
+                          <div className="size-20 shrink-0 overflow-hidden rounded-xl bg-[#FBF9F5] p-2 sm:size-28">
                             <ProductImage
                               src={prof.image}
                               alt={prof.name}
@@ -1016,13 +1016,13 @@ function NovidasFunnelPage() {
                             />
                           </div>
                           <div className="min-w-0 flex-1">
-                            <span className="block text-[11px] font-bold text-[#1E120D]/60">
+                            <span className="block text-[11px] font-bold text-[#1B3B2B]/60">
                               {idx === 0 ? "1 · Sabor Principal" : `${idx + 1} · Complementar`}
                             </span>
-                            <span className="mt-0.5 block text-sm font-extrabold text-[#1E120D]">
+                            <span className="mt-0.5 block text-sm font-extrabold text-[#1B3B2B]">
                               {prof.name}
                             </span>
-                            <span className="mt-1 inline-block text-xs font-bold text-[#C21A35]">
+                            <span className="mt-1 inline-block text-xs font-bold text-[#C9A86A]">
                               {isEditing ? "Fechar seletor" : "Trocar sabor"}
                             </span>
                           </div>
@@ -1033,15 +1033,15 @@ function NovidasFunnelPage() {
 
                   {/* Seletor visual com as fotos dos 7 sabores */}
                   {editingSlotIdx !== null && (
-                    <div className="mt-4 rounded-2xl border border-[#1E120D]/12 bg-[#FFFDF9] p-4">
+                    <div className="mt-4 rounded-2xl border border-[#1B3B2B]/12 bg-[#FBF9F5] p-4">
                       <div className="flex items-center justify-between gap-2">
-                        <p className="text-xs font-extrabold text-[#1E120D] sm:text-sm">
+                        <p className="text-xs font-extrabold text-[#1B3B2B] sm:text-sm">
                           Escolha qual dos 7 sabores colocar no pacote {editingSlotIdx + 1}:
                         </p>
                         <button
                           type="button"
                           onClick={() => setEditingSlotIdx(null)}
-                          className="text-xs font-bold text-[#1E120D]/70 hover:text-[#1E120D]"
+                          className="text-xs font-bold text-[#1B3B2B]/70 hover:text-[#1B3B2B]"
                         >
                           Fechar
                         </button>
@@ -1062,10 +1062,10 @@ function NovidasFunnelPage() {
                                 setEditingSlotIdx(null);
                                 if (soundFx) playSoftStepTone(580);
                               }}
-                              className={`flex flex-col items-center rounded-xl border bg-[#FFFDF9] p-2 text-center transition-all ${
+                              className={`flex flex-col items-center rounded-xl border bg-[#FBF9F5] p-2 text-center transition-all ${
                                 selected
-                                  ? "border-[#C21A35] ring-2 ring-[#C21A35]/20"
-                                  : "border-[#1E120D]/12 hover:border-[#C21A35]/50"
+                                  ? "border-[#C9A86A] ring-2 ring-[#C9A86A]/20"
+                                  : "border-[#1B3B2B]/12 hover:border-[#C9A86A]/50"
                               }`}
                             >
                               <div className="size-14">
@@ -1078,7 +1078,7 @@ function NovidasFunnelPage() {
                                   className="size-full object-contain"
                                 />
                               </div>
-                              <span className="mt-1.5 text-[11px] font-bold leading-tight text-[#1E120D]">
+                              <span className="mt-1.5 text-[11px] font-bold leading-tight text-[#1B3B2B]">
                                 {flavor.shortName}
                               </span>
                             </button>
@@ -1089,16 +1089,16 @@ function NovidasFunnelPage() {
                   )}
 
                   {/* CTAs com precificação transparente */}
-                  <div className="mt-7 border-t border-[#1E120D]/12 pt-6 text-center">
+                  <div className="mt-7 border-t border-[#1B3B2B]/12 pt-6 text-center">
                     <div className="flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1 tabular-nums">
-                      <span className="text-3xl font-extrabold text-[#C21A35] sm:text-4xl">
+                      <span className="text-3xl font-extrabold text-[#C9A86A] sm:text-4xl">
                         {formatBRL(mixSummary.total)}
                       </span>
-                      <span className="text-sm font-bold text-[#1E120D]">
+                      <span className="text-sm font-bold text-[#1B3B2B]">
                         no Pix ou no cartão
                       </span>
                     </div>
-                    <p className="mt-1 text-xs text-[#1E120D]/70 tabular-nums sm:text-sm">
+                    <p className="mt-1 text-xs text-[#1B3B2B]/70 tabular-nums sm:text-sm">
                       Mesmo preço no Pix e no cartão · ou{" "}
                       {MAX_INSTALLMENTS}x de {formatBRL(mixCardSummary.installment)} no cartão
                     </p>
@@ -1106,7 +1106,7 @@ function NovidasFunnelPage() {
                     <button
                       type="button"
                       onClick={() => openHumanizedDrawerWith(mixCartItems)}
-                      className="mt-5 inline-flex h-14 w-full max-w-xl items-center justify-center rounded-full bg-[#C21A35] px-7 text-sm font-extrabold tracking-[0.02em] text-[#FFFDF9] shadow-[0_12px_28px_rgb(30_122_76_/_0.28)] transition-all hover:bg-[#C21A35]/90 active:scale-[0.99] sm:text-base"
+                      className="mt-5 inline-flex h-14 w-full max-w-xl items-center justify-center rounded-full bg-[#1B3B2B] px-7 text-sm font-extrabold tracking-[0.02em] text-[#FBF9F5] shadow-[0_12px_28px_rgb(27_59_43_/_0.28)] transition-all hover:bg-[#1B3B2B]/90 hover:ring-2 hover:ring-[#C9A86A]/70 active:scale-[0.99] sm:text-base"
                     >
                       Garantir meu mix de 3 sabores — {formatBRL(mixSummary.total)} no Pix
                     </button>
@@ -1115,7 +1115,7 @@ function NovidasFunnelPage() {
                       <button
                         type="button"
                         onClick={() => openHumanizedDrawerWith([{ id: result.primary.kitId, qty: 1 }])}
-                        className="text-sm font-bold text-[#1E120D]/70 underline decoration-[#1E120D]/30 underline-offset-4 transition-colors hover:text-[#C21A35] hover:decoration-[#C21A35]"
+                        className="text-sm font-bold text-[#1B3B2B]/70 underline decoration-[#1B3B2B]/30 underline-offset-4 transition-colors hover:text-[#C9A86A] hover:decoration-[#C9A86A]"
                       >
                         Levar apenas 1 pacote de {result.primary.name} ({formatBRL(singlePix.total)} no Pix · normal {formatBRL(primaryKit.price)})
                       </button>
@@ -1126,10 +1126,10 @@ function NovidasFunnelPage() {
             </section>
 
             {/* 3. Bloco de Quebra de Objeção (Processo de Liofilização em vídeo + 3 avaliações reais) */}
-            <section className="bg-[#1E120D] py-14 text-[#FFFDF9] md:py-18" aria-labelledby="novidas-process-title">
+            <section className="bg-[#1B3B2B] py-14 text-[#FBF9F5] md:py-18" aria-labelledby="novidas-process-title">
               <div className="mx-auto max-w-[1160px] px-4 sm:px-6">
                 <div className="grid items-center gap-8 lg:grid-cols-[1.05fr_1fr] lg:gap-12">
-                  <div className="overflow-hidden rounded-3xl border border-[#FFFDF9]/15 bg-[#1E120D] shadow-[0_18px_40px_rgb(0_0_0_/_0.3)]">
+                  <div className="overflow-hidden rounded-3xl border border-[#FBF9F5]/15 bg-[#1B3B2B] shadow-[0_18px_40px_rgb(27_59_43_/_0.3)]">
                     <div className="aspect-video w-full overflow-hidden lg:aspect-[4/3]">
                       <video
                         ref={processVideoRef}
@@ -1145,14 +1145,14 @@ function NovidasFunnelPage() {
                         className="size-full object-cover"
                       />
                     </div>
-                    <div className="flex items-center justify-between gap-3 border-t border-[#FFFDF9]/10 px-5 py-3.5 text-xs">
-                      <span className="font-bold text-[#FFFDF9]/80">
+                    <div className="flex items-center justify-between gap-3 border-t border-[#FBF9F5]/10 px-5 py-3.5 text-xs">
+                      <span className="font-bold text-[#FBF9F5]/80">
                         {activePillar.step} · {activePillar.title}
                       </span>
                       <button
                         type="button"
                         onClick={() => setProcessMuted((m) => !m)}
-                        className="rounded-full border border-[#FFFDF9]/20 px-3 py-1 font-bold text-[#FFFDF9] hover:bg-[#FFFDF9]/10"
+                        className="rounded-full border border-[#FBF9F5]/20 px-3 py-1 font-bold text-[#FBF9F5] hover:bg-[#FBF9F5]/10"
                       >
                         {processMuted ? "Ouvir vídeo" : "Som ligado"}
                       </button>
@@ -1160,14 +1160,14 @@ function NovidasFunnelPage() {
                   </div>
 
                   <div>
-                    <p className="text-xs font-bold tracking-[0.08em] text-[#FFFDF9]/80">Processo de liofilização</p>
+                    <p className="text-xs font-bold tracking-[0.08em] text-[#FBF9F5]/80">Processo de liofilização</p>
                     <h2
                       id="novidas-process-title"
-                      className="mt-2 text-2xl font-extrabold leading-tight tracking-[-0.02em] text-[#FFFDF9] sm:text-4xl"
+                      className="mt-2 text-2xl font-extrabold leading-tight tracking-[-0.02em] text-[#FBF9F5] sm:text-4xl"
                       style={{ textWrap: "balance" }}
                     >
                       Morango inteiro de verdade,{" "}
-                      <em className="font-['Lora',Georgia,serif] font-semibold italic text-[#FFFDF9]/80">
+                      <em className="font-['Lora',Georgia,serif] font-semibold italic text-[#FBF9F5]/80">
                         lacrente sem cozinhar
                       </em>
                       .
@@ -1184,20 +1184,20 @@ function NovidasFunnelPage() {
                             aria-pressed={active}
                             className={`flex w-full items-start gap-3.5 rounded-2xl border p-4 text-left transition-all ${
                               active
-                                ? "border-[#FFFDF9]/50 bg-[#FFFDF9]/12 text-[#FFFDF9]"
-                                : "border-[#FFFDF9]/10 bg-[#FFFDF9]/[0.03] text-[#FFFDF9]/80 hover:border-[#FFFDF9]/25"
+                                ? "border-[#FBF9F5]/50 bg-[#FBF9F5]/12 text-[#FBF9F5]"
+                                : "border-[#FBF9F5]/10 bg-[#FBF9F5]/[0.03] text-[#FBF9F5]/80 hover:border-[#FBF9F5]/25"
                             }`}
                           >
                             <span
                               className={`mt-0.5 inline-flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-extrabold tabular-nums ${
-                                active ? "bg-[#C21A35] text-[#FFFDF9]" : "bg-[#FFFDF9]/12 text-[#FFFDF9]/80"
+                                active ? "bg-[#1B3B2B] text-[#FBF9F5]" : "bg-[#FBF9F5]/12 text-[#FBF9F5]/80"
                               }`}
                             >
                               {pillar.step}
                             </span>
                             <span>
-                              <strong className="block text-sm font-extrabold text-[#FFFDF9]">{pillar.title}</strong>
-                              <span className="mt-1 block text-xs leading-relaxed text-[#FFFDF9]/75">
+                              <strong className="block text-sm font-extrabold text-[#FBF9F5]">{pillar.title}</strong>
+                              <span className="mt-1 block text-xs leading-relaxed text-[#FBF9F5]/75">
                                 {pillar.description}
                               </span>
                             </span>
@@ -1211,14 +1211,14 @@ function NovidasFunnelPage() {
             </section>
 
             {/* Transparência Lacrê + Informações de Compra Segura */}
-            <section className="bg-[#FFFDF9] py-14 md:py-16" aria-labelledby="novidas-transparency-title">
+            <section className="bg-[#FBF9F5] py-14 md:py-16" aria-labelledby="novidas-transparency-title">
               <div className="mx-auto max-w-[1160px] px-4 sm:px-6">
                 <div className="mx-auto max-w-2xl text-center">
-                  <p className="text-xs font-bold tracking-[0.08em] text-[#C21A35]">Transparência Lacrê</p>
-                  <h2 id="novidas-transparency-title" className="mt-2 text-2xl font-extrabold text-[#1E120D] sm:text-3xl">
+                  <p className="text-xs font-bold tracking-[0.08em] text-[#C9A86A]">Transparência Lacrê</p>
+                  <h2 id="novidas-transparency-title" className="mt-2 text-2xl font-extrabold text-[#1B3B2B] sm:text-3xl">
                     O que você recebe em cada pacote.
                   </h2>
-                  <p className="mt-2 text-xs text-[#1E120D]/70 sm:text-sm">
+                  <p className="mt-2 text-xs text-[#1B3B2B]/70 sm:text-sm">
                     Processo de liofilização real, rotulagem completa no pacote e direitos garantidos pelo Código de Defesa do Consumidor.
                   </p>
                 </div>
@@ -1227,31 +1227,31 @@ function NovidasFunnelPage() {
                   {BRAND_TRANSPARENCY_PILLARS.map((pillar) => (
                     <div
                       key={pillar.num}
-                      className="flex flex-col rounded-2xl border border-[#1E120D]/12 bg-[#FFFDF9] p-6"
+                      className="flex flex-col rounded-2xl border border-[#1B3B2B]/12 bg-[#FBF9F5] p-6"
                     >
-                      <span className="text-xs font-extrabold uppercase tracking-wider text-[#C21A35]">
+                      <span className="text-xs font-extrabold uppercase tracking-wider text-[#C9A86A]">
                         {pillar.num} · {pillar.tag}
                       </span>
-                      <h3 className="mt-2 text-base font-extrabold text-[#1E120D]">{pillar.title}</h3>
-                      <p className="mt-2 text-sm leading-relaxed text-[#1E120D]/70">{pillar.description}</p>
+                      <h3 className="mt-2 text-base font-extrabold text-[#1B3B2B]">{pillar.title}</h3>
+                      <p className="mt-2 text-sm leading-relaxed text-[#1B3B2B]/70">{pillar.description}</p>
                     </div>
                   ))}
                 </div>
 
                 {/* Selos de compra segura */}
-                <div className="mt-10 grid gap-3 border-t border-[#1E120D]/12 pt-8 text-center text-xs text-[#1E120D]/80 sm:grid-cols-3 sm:text-sm">
+                <div className="mt-10 grid gap-3 border-t border-[#1B3B2B]/12 pt-8 text-center text-xs text-[#1B3B2B]/80 sm:grid-cols-3 sm:text-sm">
                   <p>
-                    <strong className="block font-extrabold text-[#1E120D]">Despacho em até 24 h úteis</strong>
+                    <strong className="block font-extrabold text-[#1B3B2B]">Despacho em até 24 h úteis</strong>
                     Saindo de {DISPATCH_ORIGIN} com código de rastreio
                   </p>
                   <p>
-                    <strong className="block font-extrabold text-[#1E120D]">Pagamento seguro</strong>
+                    <strong className="block font-extrabold text-[#1B3B2B]">Pagamento seguro</strong>
                     Pix ou cartão em até 5x, pelo mesmo preço
                   </p>
                   <p>
-                    <strong className="block font-extrabold text-[#1E120D]">Arrependimento garantido (CDC)</strong>
+                    <strong className="block font-extrabold text-[#1B3B2B]">Arrependimento garantido (CDC)</strong>
                     7 dias corridos após o recebimento —{" "}
-                    <a href="/garantia" className="font-semibold text-[#C21A35] underline underline-offset-2">
+                    <a href="/garantia" className="font-semibold text-[#C9A86A] underline underline-offset-2">
                       ver política
                     </a>
                   </p>
@@ -1262,59 +1262,59 @@ function NovidasFunnelPage() {
         )}
       </main>
 
-      <footer className="bg-[#1E120D] text-[#FFFDF9]/85">
+      <footer className="bg-[#1B3B2B] text-[#FBF9F5]/85">
         <div className="mx-auto max-w-[1160px] px-4 py-10 sm:px-6">
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#FFFDF9]">Fale conosco</p>
-              <ul className="mt-3 space-y-1.5 text-xs text-[#FFFDF9]/80">
+              <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#FBF9F5]">Fale conosco</p>
+              <ul className="mt-3 space-y-1.5 text-xs text-[#FBF9F5]/80">
                 <li>
                   Vendas:{" "}
-                  <a href={COMPANY_INFO.salesPhoneHref} className="font-semibold text-[#FFFDF9] hover:underline">
+                  <a href={COMPANY_INFO.salesPhoneHref} className="font-semibold text-[#FBF9F5] hover:underline">
                     {COMPANY_INFO.salesPhone}
                   </a>{" "}
                   · Telefone:{" "}
-                  <a href={COMPANY_INFO.landlinePhoneHref} className="font-semibold text-[#FFFDF9] hover:underline">
+                  <a href={COMPANY_INFO.landlinePhoneHref} className="font-semibold text-[#FBF9F5] hover:underline">
                     {COMPANY_INFO.landlinePhone}
                   </a>
                 </li>
                 <li>
                   E-mail:{" "}
-                  <a href={`mailto:${COMPANY_INFO.supportEmail}`} className="underline hover:text-[#FFFDF9]">
+                  <a href={`mailto:${COMPANY_INFO.supportEmail}`} className="underline hover:text-[#FBF9F5]">
                     {COMPANY_INFO.supportEmail}
                   </a>{" "}
                   ·{" "}
-                  <a href={`mailto:${COMPANY_INFO.adminEmail}`} className="underline hover:text-[#FFFDF9]">
+                  <a href={`mailto:${COMPANY_INFO.adminEmail}`} className="underline hover:text-[#FBF9F5]">
                     {COMPANY_INFO.adminEmail}
                   </a>
                 </li>
               </ul>
             </div>
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#FFFDF9]">Endereço</p>
-              <p className="mt-3 text-xs leading-relaxed text-[#FFFDF9]/80">
-                <strong className="text-[#FFFDF9]">{COMPANY_INFO.distributionLabel}</strong> · {COMPANY_INFO.districtLabel}
+              <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#FBF9F5]">Endereço</p>
+              <p className="mt-3 text-xs leading-relaxed text-[#FBF9F5]/80">
+                <strong className="text-[#FBF9F5]">{COMPANY_INFO.distributionLabel}</strong> · {COMPANY_INFO.districtLabel}
                 <br />
                 {COMPANY_INFO.streetAddress} · {COMPANY_INFO.physicalStoreNote}
               </p>
             </div>
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#FFFDF9]">Pague com &amp; Compra segura</p>
-              <p className="mt-3 text-xs leading-relaxed text-[#FFFDF9]/80">
+              <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#FBF9F5]">Pague com &amp; Compra segura</p>
+              <p className="mt-3 text-xs leading-relaxed text-[#FBF9F5]/80">
                 Pix (com desconto no pedido) · Cartão ({COMPANY_INFO.paymentBrands.join(", ")})
                 <br />
                 Site protegido com certificado SSL
               </p>
             </div>
           </div>
-          <div className="mt-7 flex flex-col gap-2 border-t border-[#FFFDF9]/15 pt-5 text-xs text-[#FFFDF9]/65 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-7 flex flex-col gap-2 border-t border-[#FBF9F5]/15 pt-5 text-xs text-[#FBF9F5]/65 sm:flex-row sm:items-center sm:justify-between">
             <span>
               © 2026 {COMPANY_INFO.brandName} | {COMPANY_INFO.legalName} - {COMPANY_INFO.cnpjFormatted} | Todos os direitos reservados
             </span>
             <nav className="flex flex-wrap gap-4">
-              <a href="/garantia" className="underline hover:text-[#FFFDF9]">Trocas e devoluções</a>
-              <a href="/termos-e-condicoes" className="underline hover:text-[#FFFDF9]">Termos</a>
-              <a href="/politica-de-privacidade" className="underline hover:text-[#FFFDF9]">Privacidade</a>
+              <a href="/garantia" className="underline hover:text-[#FBF9F5]">Trocas e devoluções</a>
+              <a href="/termos-e-condicoes" className="underline hover:text-[#FBF9F5]">Termos</a>
+              <a href="/politica-de-privacidade" className="underline hover:text-[#FBF9F5]">Privacidade</a>
             </nav>
           </div>
         </div>
@@ -1325,7 +1325,7 @@ function NovidasFunnelPage() {
          ============================================================ */}
       {drawerOpen && (
         <div
-          className="fixed inset-0 z-50 flex justify-end bg-[#1E120D]/55 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex justify-end bg-[#1B3B2B]/55 backdrop-blur-xs"
           role="dialog"
           aria-modal="true"
           aria-labelledby="novidas-drawer-title"
@@ -1333,12 +1333,12 @@ function NovidasFunnelPage() {
             if (e.target === e.currentTarget) setDrawerOpen(false);
           }}
         >
-          <div className="flex h-full w-full max-w-md flex-col bg-[#FFFDF9] shadow-2xl">
+          <div className="flex h-full w-full max-w-md flex-col bg-[#FBF9F5] shadow-2xl">
             {/* Topo acolhedor */}
-            <div className="flex items-start justify-between gap-4 border-b border-[#1E120D]/12 bg-[#FFFDF9] px-5 py-4">
+            <div className="flex items-start justify-between gap-4 border-b border-[#1B3B2B]/12 bg-[#FBF9F5] px-5 py-4">
               <div>
-                <p className="text-xs font-bold text-[#C21A35]">Resumo do seu pedido</p>
-                <h2 id="novidas-drawer-title" className="mt-0.5 text-lg font-extrabold text-[#1E120D]">
+                <p className="text-xs font-bold text-[#C9A86A]">Resumo do seu pedido</p>
+                <h2 id="novidas-drawer-title" className="mt-0.5 text-lg font-extrabold text-[#1B3B2B]">
                   Seu momento Lacrê está quase pronto!
                 </h2>
               </div>
@@ -1346,7 +1346,7 @@ function NovidasFunnelPage() {
                 type="button"
                 onClick={() => setDrawerOpen(false)}
                 aria-label="Fechar sacola"
-                className="inline-flex size-9 items-center justify-center rounded-full text-[#1E120D] hover:bg-[#1E120D]/5"
+                className="inline-flex size-9 items-center justify-center rounded-full text-[#1B3B2B] hover:bg-[#1B3B2B]/5"
               >
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
                   <path d="M6 6l12 12M18 6L6 18" />
@@ -1355,11 +1355,11 @@ function NovidasFunnelPage() {
             </div>
 
             {/* Regra unificada de envio dentro do Drawer */}
-            <div className="border-b border-[#1E120D]/12 bg-[#1E120D]/[0.04] px-5 py-3">
-              <p className="text-xs font-extrabold text-[#C21A35]">
+            <div className="border-b border-[#1B3B2B]/12 bg-[#1B3B2B]/[0.04] px-5 py-3">
+              <p className="text-xs font-extrabold text-[#C9A86A]">
                 Correios Grátis (Envio Econômico) para todo o Brasil em qualquer pedido.
               </p>
-              <p className="mt-0.5 text-[11px] text-[#1E120D]/70">
+              <p className="mt-0.5 text-[11px] text-[#1B3B2B]/70">
                 SEDEX e Expresso também disponíveis como opções pagas no checkout.
               </p>
             </div>
@@ -1367,12 +1367,12 @@ function NovidasFunnelPage() {
             {/* Conteúdo rolável */}
             <div className="flex-1 space-y-5 overflow-y-auto px-5 py-5">
               {drawerPixSummary.lines.length === 0 ? (
-                <div className="rounded-2xl border border-[#1E120D]/12 bg-[#FFFDF9] p-6 text-center">
-                  <p className="text-sm font-semibold text-[#1E120D]/80">Sua sacola está vazia.</p>
+                <div className="rounded-2xl border border-[#1B3B2B]/12 bg-[#FBF9F5] p-6 text-center">
+                  <p className="text-sm font-semibold text-[#1B3B2B]/80">Sua sacola está vazia.</p>
                   <button
                     type="button"
                     onClick={() => handleDrawerAddFlavor(result.primary.kitId)}
-                    className="mt-3 inline-flex h-10 items-center justify-center rounded-full bg-[#C21A35] px-5 text-xs font-bold text-[#FFFDF9]"
+                    className="mt-3 inline-flex h-10 items-center justify-center rounded-full bg-[#1B3B2B] px-5 text-xs font-bold text-[#FBF9F5]"
                   >
                     Adicionar {result.primary.name}
                   </button>
@@ -1382,9 +1382,9 @@ function NovidasFunnelPage() {
                   {drawerPixSummary.lines.map((line) => (
                     <li
                       key={line.id}
-                      className="flex items-center gap-3.5 rounded-2xl border border-[#1E120D]/12 bg-[#FFFDF9] p-3"
+                      className="flex items-center gap-3.5 rounded-2xl border border-[#1B3B2B]/12 bg-[#FBF9F5] p-3"
                     >
-                      <div className="size-15 shrink-0 overflow-hidden rounded-xl bg-[#FFFDF9] p-1">
+                      <div className="size-15 shrink-0 overflow-hidden rounded-xl bg-[#FBF9F5] p-1">
                         <ProductImage
                           src={line.kit.image}
                           alt={line.kit.title}
@@ -1395,30 +1395,30 @@ function NovidasFunnelPage() {
                         />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-sm font-extrabold text-[#1E120D]">
+                        <p className="truncate text-sm font-extrabold text-[#1B3B2B]">
                           Lacrê {line.kit.title}
                         </p>
-                        <p className="text-xs text-[#1E120D]/60 tabular-nums">
+                        <p className="text-xs text-[#1B3B2B]/60 tabular-nums">
                           250 g · {formatBRL(line.kit.price)}
                         </p>
                       </div>
-                      <div className="inline-flex items-center rounded-full border border-[#1E120D]/12 bg-[#FFFDF9] p-0.5">
+                      <div className="inline-flex items-center rounded-full border border-[#1B3B2B]/12 bg-[#FBF9F5] p-0.5">
                         <button
                           type="button"
                           onClick={() => handleDrawerSetQty(line.id, line.qty - 1)}
                           aria-label={`Diminuir ${line.kit.title}`}
-                          className="inline-flex size-7 items-center justify-center rounded-full text-sm font-bold text-[#1E120D] hover:bg-[#FFFDF9]"
+                          className="inline-flex size-7 items-center justify-center rounded-full text-sm font-bold text-[#1B3B2B] hover:bg-[#FBF9F5]"
                         >
                           −
                         </button>
-                        <span className="min-w-6 text-center text-xs font-extrabold tabular-nums text-[#1E120D]">
+                        <span className="min-w-6 text-center text-xs font-extrabold tabular-nums text-[#1B3B2B]">
                           {line.qty}
                         </span>
                         <button
                           type="button"
                           onClick={() => handleDrawerSetQty(line.id, Math.min(20, line.qty + 1))}
                           aria-label={`Aumentar ${line.kit.title}`}
-                          className="inline-flex size-7 items-center justify-center rounded-full text-sm font-bold text-[#1E120D] hover:bg-[#FFFDF9]"
+                          className="inline-flex size-7 items-center justify-center rounded-full text-sm font-bold text-[#1B3B2B] hover:bg-[#FBF9F5]"
                         >
                           +
                         </button>
@@ -1430,14 +1430,14 @@ function NovidasFunnelPage() {
 
               {/* Adicionar sabor complementar rápido */}
               <div>
-                <p className="text-xs font-bold text-[#1E120D]/70">Adicionar mais um sabor (250 g):</p>
+                <p className="text-xs font-bold text-[#1B3B2B]/70">Adicionar mais um sabor (250 g):</p>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {FLAVOR_PROFILES.map((f) => (
                     <button
                       key={f.kitId}
                       type="button"
                       onClick={() => handleDrawerAddFlavor(f.kitId)}
-                      className="rounded-lg border border-[#1E120D]/12 bg-[#FFFDF9] px-2.5 py-1 text-xs font-semibold text-[#1E120D] transition-colors hover:border-[#C21A35] hover:text-[#C21A35]"
+                      className="rounded-lg border border-[#1B3B2B]/12 bg-[#FBF9F5] px-2.5 py-1 text-xs font-semibold text-[#1B3B2B] transition-colors hover:border-[#C9A86A] hover:text-[#C9A86A]"
                     >
                       + {f.shortName}
                     </button>
@@ -1446,8 +1446,8 @@ function NovidasFunnelPage() {
               </div>
 
               {/* Calculadora de prazo por CEP integrada */}
-              <div className="rounded-2xl border border-[#1E120D]/12 bg-[#FFFDF9] p-4">
-                <label htmlFor="novidas-drawer-cep" className="block text-xs font-extrabold text-[#1E120D]">
+              <div className="rounded-2xl border border-[#1B3B2B]/12 bg-[#FBF9F5] p-4">
+                <label htmlFor="novidas-drawer-cep" className="block text-xs font-extrabold text-[#1B3B2B]">
                   Calcular prazo de entrega pelo CEP
                 </label>
                 <input
@@ -1457,21 +1457,21 @@ function NovidasFunnelPage() {
                   placeholder="00000-000"
                   value={cep}
                   onChange={(e) => setCep(formatCepMask(e.target.value))}
-                  className="mt-2 h-10 w-full rounded-xl border border-[#1E120D]/12 bg-[#FFFDF9] px-3.5 text-sm font-semibold tabular-nums text-[#1E120D] outline-none focus:border-[#C21A35] focus:bg-[#FFFDF9]"
+                  className="mt-2 h-10 w-full rounded-xl border border-[#1B3B2B]/12 bg-[#FBF9F5] px-3.5 text-sm font-semibold tabular-nums text-[#1B3B2B] outline-none focus:border-[#C9A86A] focus:bg-[#FBF9F5]"
                 />
 
                 {cepInfo.status === "loading" && (
-                  <p className="mt-2 text-xs text-[#1E120D]/70">Consultando prazo…</p>
+                  <p className="mt-2 text-xs text-[#1B3B2B]/70">Consultando prazo…</p>
                 )}
                 {cepInfo.status === "error" && (
-                  <p className="mt-2 text-xs font-semibold text-[#C21A35]">
+                  <p className="mt-2 text-xs font-semibold text-[#C9A86A]">
                     CEP não localizado. Você poderá ajustar no checkout.
                   </p>
                 )}
                 {cepInfo.status === "ok" && (
                   <div className="mt-3 space-y-1.5">
                     {cepInfo.city && (
-                      <p className="text-xs font-bold text-[#C21A35]">
+                      <p className="text-xs font-bold text-[#C9A86A]">
                         Entrega para {cepInfo.city} - {cepInfo.uf}
                       </p>
                     )}
@@ -1484,15 +1484,15 @@ function NovidasFunnelPage() {
                           onClick={() => setShippingMethod(m.id as ShippingMethodId)}
                           className={`flex w-full items-center justify-between rounded-xl border px-3 py-2 text-left text-xs ${
                             active
-                              ? "border-[#C21A35] bg-[#1E120D]/[0.04]"
-                              : "border-[#1E120D]/12 bg-[#FFFDF9]/60"
+                              ? "border-[#C9A86A] bg-[#1B3B2B]/[0.04]"
+                              : "border-[#1B3B2B]/12 bg-[#FBF9F5]/60"
                           }`}
                         >
                           <span>
-                            <strong className="block font-bold text-[#1E120D]">{m.name}</strong>
-                            <span className="text-[#1E120D]/70">{m.eta}</span>
+                            <strong className="block font-bold text-[#1B3B2B]">{m.name}</strong>
+                            <span className="text-[#1B3B2B]/70">{m.eta}</span>
                           </span>
-                          <strong className={`tabular-nums ${m.price === 0 ? "text-[#C21A35]" : "text-[#1E120D]"}`}>
+                          <strong className={`tabular-nums ${m.price === 0 ? "text-[#C9A86A]" : "text-[#1B3B2B]"}`}>
                             {m.price === 0 ? "Grátis" : formatBRL(m.price)}
                           </strong>
                         </button>
@@ -1504,19 +1504,19 @@ function NovidasFunnelPage() {
             </div>
 
             {/* Rodapé fixo do drawer com totais e botão Finalizar */}
-            <div className="border-t border-[#1E120D]/12 bg-[#FFFDF9] px-5 py-4">
+            <div className="border-t border-[#1B3B2B]/12 bg-[#FBF9F5] px-5 py-4">
               <div className="space-y-1.5 text-xs tabular-nums">
-                <div className="flex justify-between text-[#1E120D]/80">
+                <div className="flex justify-between text-[#1B3B2B]/80">
                   <span>Subtotal ({drawerPixSummary.count} {drawerPixSummary.count === 1 ? "pacote" : "pacotes"})</span>
                   <span>{formatBRL(drawerPixSummary.subtotal)}</span>
                 </div>
-                <div className="flex items-baseline justify-between border-t border-[#1E120D]/12 pt-2 text-sm">
-                  <strong className="font-extrabold text-[#1E120D]">Total</strong>
-                  <strong className="text-xl font-extrabold text-[#C21A35]">
+                <div className="flex items-baseline justify-between border-t border-[#1B3B2B]/12 pt-2 text-sm">
+                  <strong className="font-extrabold text-[#1B3B2B]">Total</strong>
+                  <strong className="text-xl font-extrabold text-[#C9A86A]">
                     {formatBRL(drawerPixSummary.total)}
                   </strong>
                 </div>
-                <p className="text-right text-[11px] text-[#1E120D]/70">
+                <p className="text-right text-[11px] text-[#1B3B2B]/70">
                   no Pix ou em {MAX_INSTALLMENTS}x de {formatBRL(drawerCardSummary.installment)} no cartão
                 </p>
               </div>
@@ -1525,7 +1525,7 @@ function NovidasFunnelPage() {
                 type="button"
                 disabled={drawerItems.length === 0}
                 onClick={handleGoCheckout}
-                className="mt-4 inline-flex h-13 w-full items-center justify-center rounded-full bg-[#C21A35] px-6 text-sm font-extrabold text-[#FFFDF9] shadow-md transition-colors hover:bg-[#C21A35]/90 disabled:opacity-45"
+                className="mt-4 inline-flex h-13 w-full items-center justify-center rounded-full bg-[#1B3B2B] px-6 text-sm font-extrabold text-[#FBF9F5] shadow-md transition-colors hover:bg-[#1B3B2B]/90 hover:ring-2 hover:ring-[#C9A86A]/70 disabled:opacity-45"
               >
                 Finalizar meu pedido agora →
               </button>

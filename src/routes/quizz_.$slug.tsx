@@ -171,28 +171,28 @@ function ProdutoQuizFunnel({ product, media }: { product: CatalogProductRecord; 
     <StoreChrome activeNav="quizz">
       <div ref={funnelTopRef} className="scroll-mt-20">
         {stage !== "entrada" && (
-          <div className="border-b border-[#1E120D]/12 bg-[#FFFDF9]">
+          <div className="border-b border-[#1B3B2B]/12 bg-[#FBF9F5]">
             <div className="mx-auto flex max-w-[1160px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-              <div className="flex items-center gap-3 text-xs font-semibold text-[#1E120D]/70 sm:text-sm">
+              <div className="flex items-center gap-3 text-xs font-semibold text-[#1B3B2B]/70 sm:text-sm">
                 <button
                   type="button"
                   onClick={() => goStage(stage === "diagnostico" ? "entrada" : stage === "recomendacao" ? "diagnostico" : "recomendacao")}
-                  className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap font-bold text-[#1E120D] transition-colors hover:text-[#C21A35]"
+                  className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap font-bold text-[#1B3B2B] transition-colors hover:text-[#C9A86A]"
                 >
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M15 18l-6-6 6-6" />
                   </svg>
                   Voltar
                 </button>
-                <span aria-hidden="true" className="text-[#1E120D]/30">·</span>
-                <span className="tabular-nums text-[#1E120D]">Etapa {stageNum} de 4</span>
-                <span aria-hidden="true" className="hidden text-[#1E120D]/30 sm:inline">·</span>
-                <span className="hidden text-[#1E120D]/60 sm:inline">
+                <span aria-hidden="true" className="text-[#1B3B2B]/30">·</span>
+                <span className="tabular-nums text-[#1B3B2B]">Etapa {stageNum} de 4</span>
+                <span aria-hidden="true" className="hidden text-[#1B3B2B]/30 sm:inline">·</span>
+                <span className="hidden text-[#1B3B2B]/60 sm:inline">
                   {stage === "diagnostico" ? "Quiz" : stage === "recomendacao" ? "Seu perfil ideal" : "Lista de aviso do lançamento"}
                 </span>
               </div>
-              <div className="h-1.5 w-28 overflow-hidden rounded-full bg-[#1E120D]/[0.04] sm:w-40" aria-hidden="true">
-                <div className="h-full rounded-full bg-[#C21A35] transition-all duration-300" style={{ width: `${(stageNum / 4) * 100}%` }} />
+              <div className="h-1.5 w-28 overflow-hidden rounded-full bg-[#1B3B2B]/[0.04] sm:w-40" aria-hidden="true">
+                <div className="h-full rounded-full bg-[#C9A86A] transition-all duration-300" style={{ width: `${(stageNum / 4) * 100}%` }} />
               </div>
             </div>
           </div>
@@ -203,8 +203,8 @@ function ProdutoQuizFunnel({ product, media }: { product: CatalogProductRecord; 
           <section className="mx-auto max-w-[1160px] px-4 py-10 sm:px-6 md:py-16" aria-labelledby="pq-hero-title">
             <div className="grid items-stretch gap-8 lg:grid-cols-[1.05fr_1fr] lg:gap-12">
               <div className="flex flex-col justify-center">
-                <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#1E120D]/60 sm:text-[13px]">
-                  <span className="font-bold text-[#C21A35]">Pré-lançamento Lacrê</span>
+                <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#1B3B2B]/60 sm:text-[13px]">
+                  <span className="font-bold text-[#C9A86A]">Pré-lançamento Lacrê</span>
                   <span aria-hidden="true">·</span>
                   <span>{product.category}</span>
                   <span aria-hidden="true">·</span>
@@ -212,34 +212,34 @@ function ProdutoQuizFunnel({ product, media }: { product: CatalogProductRecord; 
                 </div>
                 <h1
                   id="pq-hero-title"
-                  className="mt-3 text-[clamp(2.1rem,4.2vw,3.45rem)] font-extrabold leading-[1.06] tracking-[-0.03em] text-[#1E120D]"
+                  className="mt-3 text-[clamp(2.1rem,4.2vw,3.45rem)] font-extrabold leading-[1.06] tracking-[-0.03em] text-[#1B3B2B]"
                   style={{ textWrap: "balance" }}
                 >
                   {media.heroTitle.before}
-                  <em className="font-['Lora',Georgia,serif] font-semibold italic text-[#C21A35]">{media.heroTitle.italic}</em>
+                  <em className="font-['Lora',Georgia,serif] font-semibold italic text-[#C9A86A]">{media.heroTitle.italic}</em>
                   {media.heroTitle.after}
                 </h1>
-                <p className="mt-4 max-w-xl text-base leading-relaxed text-[#1E120D]/80 sm:text-lg">{media.heroLead}</p>
-                <p className="mt-3 text-sm font-semibold text-[#1E120D] sm:text-[15px]">
+                <p className="mt-4 max-w-xl text-base leading-relaxed text-[#1B3B2B]/80 sm:text-lg">{media.heroLead}</p>
+                <p className="mt-3 text-sm font-semibold text-[#1B3B2B] sm:text-[15px]">
                   Em 20 segundos, descubra a combinação ideal de {short} e entre na lista de aviso para quando a ficha técnica oficial for liberada.
                 </p>
                 <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
                   <button
                     type="button"
                     onClick={() => goStage("diagnostico")}
-                    className="inline-flex h-13 shrink-0 items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-[#C21A35] px-8 text-[15px] font-extrabold tracking-[0.02em] text-[#FFFDF9] shadow-[0_10px_24px_rgb(194_26_53_/_0.28)] transition-all duration-150 hover:bg-[#C21A35]/90 active:scale-[0.99]"
+                    className="inline-flex h-13 shrink-0 items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-[#1B3B2B] px-8 text-[15px] font-extrabold tracking-[0.02em] text-[#FBF9F5] shadow-[0_10px_24px_rgb(27_59_43_/_0.28)] transition-all duration-150 hover:bg-[#1B3B2B]/90 hover:ring-2 hover:ring-[#C9A86A]/70 active:scale-[0.99]"
                   >
                     Descobrir meu {short}
                     {ARROW}
                   </button>
                   <a
                     href="/#comprar"
-                    className="inline-flex h-13 shrink-0 items-center justify-center whitespace-nowrap rounded-full border border-[#1E120D]/12 bg-[#FFFDF9] px-6 text-sm font-bold text-[#1E120D] transition-colors hover:border-[#C21A35] hover:text-[#C21A35]"
+                    className="inline-flex h-13 shrink-0 items-center justify-center whitespace-nowrap rounded-full border border-[#1B3B2B]/12 bg-[#FBF9F5] px-6 text-sm font-bold text-[#1B3B2B] transition-colors hover:border-[#C9A86A] hover:text-[#C9A86A]"
                   >
                     Comprar Morango disponível hoje
                   </a>
                 </div>
-                <div className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-[#1E120D]/12 pt-5 text-xs text-[#1E120D]/70 sm:text-[13px]">
+                <div className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-[#1B3B2B]/12 pt-5 text-xs text-[#1B3B2B]/70 sm:text-[13px]">
                   <span>Rotulagem oficial em validação</span>
                   <span aria-hidden="true">·</span>
                   <span>Correios Grátis para todo o Brasil</span>
@@ -249,14 +249,14 @@ function ProdutoQuizFunnel({ product, media }: { product: CatalogProductRecord; 
               </div>
 
               <div className="flex flex-col">
-                <div className="relative aspect-square w-full overflow-hidden rounded-3xl border border-[#1E120D]/12 bg-[#1E120D] shadow-[0_14px_36px_rgb(30_18_13_/_0.12)] lg:h-full">
+                <div className="relative aspect-square w-full overflow-hidden rounded-3xl border border-[#1B3B2B]/12 bg-[#1B3B2B] shadow-[0_14px_36px_rgb(27_59_43_/_0.12)] lg:h-full">
                   {heroSlide.type === "video" ? (
                     <>
                       <video ref={heroVideoRef} src={heroSlide.src} poster={heroSlide.poster} autoPlay muted={heroMuted} playsInline loop preload="auto" aria-label={heroSlide.caption} className="size-full object-cover" />
-                      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#1E120D]/80 via-[#1E120D]/35 to-transparent" />
+                      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#1B3B2B]/80 via-[#1B3B2B]/35 to-transparent" />
                       <div className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-3 sm:inset-x-5 sm:bottom-5">
-                        <p className="max-w-[75%] text-xs font-medium leading-snug text-[#FFFDF9] sm:text-sm">{heroSlide.caption}</p>
-                        <button type="button" onClick={() => toggleVideo(heroVideoRef, heroMuted, setHeroMuted)} aria-pressed={!heroMuted} className="inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#FFFDF9]/95 px-3.5 text-xs font-bold text-[#1E120D] shadow-sm transition-colors hover:bg-[#FFFDF9]">
+                        <p className="max-w-[75%] text-xs font-medium leading-snug text-[#FBF9F5] sm:text-sm">{heroSlide.caption}</p>
+                        <button type="button" onClick={() => toggleVideo(heroVideoRef, heroMuted, setHeroMuted)} aria-pressed={!heroMuted} className="inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#FBF9F5]/95 px-3.5 text-xs font-bold text-[#1B3B2B] shadow-sm transition-colors hover:bg-[#FBF9F5]">
                           {heroMuted ? "Ouvir" : "Som ligado"}
                         </button>
                       </div>
@@ -264,8 +264,8 @@ function ProdutoQuizFunnel({ product, media }: { product: CatalogProductRecord; 
                   ) : (
                     <>
                       <ProductImage src={heroSlide.src} alt={heroSlide.caption} fallbackTitle={product.name} width={1000} height={1000} loading="eager" className="size-full object-cover" />
-                      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#1E120D]/75 via-[#1E120D]/30 to-transparent" />
-                      <p className="absolute inset-x-5 bottom-4 text-xs font-medium text-[#FFFDF9] sm:text-sm">{heroSlide.caption}</p>
+                      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#1B3B2B]/75 via-[#1B3B2B]/30 to-transparent" />
+                      <p className="absolute inset-x-5 bottom-4 text-xs font-medium text-[#FBF9F5] sm:text-sm">{heroSlide.caption}</p>
                     </>
                   )}
                 </div>
@@ -279,11 +279,11 @@ function ProdutoQuizFunnel({ product, media }: { product: CatalogProductRecord; 
                         onClick={() => setHeroIdx(idx)}
                         aria-label={`Visualizar: ${slide.label}`}
                         aria-current={active ? "true" : undefined}
-                        className={`relative aspect-square overflow-hidden rounded-xl border-2 bg-[#FFFDF9] transition-all ${active ? "border-[#C21A35] shadow-xs" : "border-[#1E120D]/12 opacity-75 hover:border-[#C21A35]/50 hover:opacity-100"}`}
+                        className={`relative aspect-square overflow-hidden rounded-xl border-2 bg-[#FBF9F5] transition-all ${active ? "border-[#C9A86A] shadow-xs" : "border-[#1B3B2B]/12 opacity-75 hover:border-[#C9A86A]/50 hover:opacity-100"}`}
                       >
                         <ProductImage src={slide.thumb} alt="" fallbackTitle={slide.label} width={160} height={160} className="size-full object-cover" />
                         {slide.type === "video" && (
-                          <span className="absolute inset-0 flex items-center justify-center bg-[#1E120D]/25 text-[#FFFDF9]" aria-hidden="true">
+                          <span className="absolute inset-0 flex items-center justify-center bg-[#1B3B2B]/25 text-[#FBF9F5]" aria-hidden="true">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
                           </span>
                         )}
@@ -299,26 +299,26 @@ function ProdutoQuizFunnel({ product, media }: { product: CatalogProductRecord; 
         {/* TELA 2 — DIAGNÓSTICO */}
         {stage === "diagnostico" && (
           <section className="mx-auto max-w-[960px] px-4 py-10 sm:px-6 md:py-14" aria-labelledby="pq-diag-title">
-            <div className="rounded-3xl border border-[#1E120D]/12 bg-[#FFFDF9] shadow-[0_12px_32px_rgb(30_18_13_/_0.06)]">
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-t-3xl border-b border-[#1E120D]/12 bg-[#FFFDF9] px-5 py-4 sm:px-7">
+            <div className="rounded-3xl border border-[#1B3B2B]/12 bg-[#FBF9F5] shadow-[0_12px_32px_rgb(27_59_43_/_0.06)]">
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-t-3xl border-b border-[#1B3B2B]/12 bg-[#FBF9F5] px-5 py-4 sm:px-7">
                 <div className="flex items-center gap-3">
-                  <div className="flex size-11 shrink-0 items-center justify-center rounded-full border border-[#1E120D]/12 bg-[#FFFDF9] p-2">
+                  <div className="flex size-11 shrink-0 items-center justify-center rounded-full border border-[#1B3B2B]/12 bg-[#FBF9F5] p-2">
                     <img src="/lacre/symbol.svg" alt="" width="28" height="28" className="size-full object-contain" />
                   </div>
                   <div>
-                    <h1 id="pq-diag-title" className="text-base font-extrabold text-[#1E120D]">Quiz de sabor Lacrê</h1>
-                    <p className="text-xs text-[#1E120D]/70">{product.name} · Prévia de pré-lançamento</p>
+                    <h1 id="pq-diag-title" className="text-base font-extrabold text-[#1B3B2B]">Quiz de sabor Lacrê</h1>
+                    <p className="text-xs text-[#1B3B2B]/70">{product.name} · Prévia de pré-lançamento</p>
                   </div>
                 </div>
-                <span className="text-xs font-semibold text-[#1E120D]/60">3 perguntas rápidas · Sem cobrança</span>
+                <span className="text-xs font-semibold text-[#1B3B2B]/60">3 perguntas rápidas · Sem cobrança</span>
               </div>
 
               <div className="space-y-8 p-5 sm:p-8">
                 <div className="space-y-4">
-                  <div className="max-w-xl rounded-2xl rounded-tl-sm bg-[#FFFDF9] px-5 py-4 text-[15px] leading-relaxed text-[#1E120D]">
+                  <div className="max-w-xl rounded-2xl rounded-tl-sm bg-[#FBF9F5] px-5 py-4 text-[15px] leading-relaxed text-[#1B3B2B]">
                     <p className="font-bold">Vamos montar seu perfil de pré-lançamento para o {short}?</p>
-                    <p className="mt-1 text-[#1E120D]/80">
-                      Primeiro: <strong className="font-bold text-[#1E120D]">em que momento você pretende aproveitar?</strong>
+                    <p className="mt-1 text-[#1B3B2B]/80">
+                      Primeiro: <strong className="font-bold text-[#1B3B2B]">em que momento você pretende aproveitar?</strong>
                     </p>
                   </div>
                   <div className="grid gap-3 sm:grid-cols-2" role="radiogroup" aria-label="Em que momento você pretende aproveitar?">
@@ -332,15 +332,15 @@ function ProdutoQuizFunnel({ product, media }: { product: CatalogProductRecord; 
                           aria-checked={active}
                           onClick={() => setAnswers((p) => ({ ...p, momento: idx }))}
                           className={`group flex items-center gap-3.5 rounded-2xl border p-3.5 text-left transition-all ${
-                            active ? "border-[#C21A35] bg-[#1E120D]/[0.04] shadow-xs" : "border-[#1E120D]/12 bg-[#FFFDF9] hover:border-[#C21A35]/50 hover:bg-[#FFFDF9]/60"
+                            active ? "border-[#C9A86A] bg-[#1B3B2B]/[0.04] shadow-xs" : "border-[#1B3B2B]/12 bg-[#FBF9F5] hover:border-[#C9A86A]/50 hover:bg-[#FBF9F5]/60"
                           }`}
                         >
-                          <div className="size-14 shrink-0 overflow-hidden rounded-xl border border-[#1E120D]/12 bg-[#FFFDF9]">
+                          <div className="size-14 shrink-0 overflow-hidden rounded-xl border border-[#1B3B2B]/12 bg-[#FBF9F5]">
                             <ProductImage src={media.heroSlides[idx % 3]!.thumb} alt="" fallbackTitle={m.title} width={96} height={96} className="size-full object-cover" />
                           </div>
                           <div className="min-w-0 flex-1">
-                            <span className="block text-sm font-extrabold text-[#1E120D] sm:text-[15px]">{m.title}</span>
-                            <span className="mt-0.5 block text-xs leading-snug text-[#1E120D]/70">{m.description}</span>
+                            <span className="block text-sm font-extrabold text-[#1B3B2B] sm:text-[15px]">{m.title}</span>
+                            <span className="mt-0.5 block text-xs leading-snug text-[#1B3B2B]/70">{m.description}</span>
                           </div>
                         </button>
                       );
@@ -349,13 +349,13 @@ function ProdutoQuizFunnel({ product, media }: { product: CatalogProductRecord; 
                 </div>
 
                 {answers.momento !== null && (
-                  <div className="space-y-4 border-t border-[#1E120D]/12 pt-7">
+                  <div className="space-y-4 border-t border-[#1B3B2B]/12 pt-7">
                     <div className="flex justify-end">
-                      <p className="rounded-2xl rounded-tr-sm bg-[#1E120D] px-4 py-2.5 text-xs font-semibold text-[#FFFDF9] sm:text-sm">
+                      <p className="rounded-2xl rounded-tr-sm bg-[#1B3B2B] px-4 py-2.5 text-xs font-semibold text-[#FBF9F5] sm:text-sm">
                         {product.consumptionMoments[answers.momento]?.title}
                       </p>
                     </div>
-                    <div className="max-w-xl rounded-2xl rounded-tl-sm bg-[#FFFDF9] px-5 py-4 text-[15px] leading-relaxed text-[#1E120D]">
+                    <div className="max-w-xl rounded-2xl rounded-tl-sm bg-[#FBF9F5] px-5 py-4 text-[15px] leading-relaxed text-[#1B3B2B]">
                       <p>
                         Ótima escolha! E <strong className="font-bold">para quem é?</strong>
                       </p>
@@ -371,11 +371,11 @@ function ProdutoQuizFunnel({ product, media }: { product: CatalogProductRecord; 
                             aria-checked={active}
                             onClick={() => setAnswers((p) => ({ ...p, paraQuem: opt.value as ParaQuem }))}
                             className={`flex flex-col rounded-2xl border p-4 text-left transition-all ${
-                              active ? "border-[#C21A35] bg-[#1E120D]/[0.04] shadow-xs" : "border-[#1E120D]/12 bg-[#FFFDF9] hover:border-[#C21A35]/50 hover:bg-[#FFFDF9]/60"
+                              active ? "border-[#C9A86A] bg-[#1B3B2B]/[0.04] shadow-xs" : "border-[#1B3B2B]/12 bg-[#FBF9F5] hover:border-[#C9A86A]/50 hover:bg-[#FBF9F5]/60"
                             }`}
                           >
-                            <span className="text-sm font-extrabold text-[#1E120D]">{opt.label}</span>
-                            <span className="mt-1 text-xs leading-relaxed text-[#1E120D]/70">{opt.hint}</span>
+                            <span className="text-sm font-extrabold text-[#1B3B2B]">{opt.label}</span>
+                            <span className="mt-1 text-xs leading-relaxed text-[#1B3B2B]/70">{opt.hint}</span>
                           </button>
                         );
                       })}
@@ -384,13 +384,13 @@ function ProdutoQuizFunnel({ product, media }: { product: CatalogProductRecord; 
                 )}
 
                 {answers.momento !== null && answers.paraQuem && (
-                  <div className="space-y-4 border-t border-[#1E120D]/12 pt-7">
+                  <div className="space-y-4 border-t border-[#1B3B2B]/12 pt-7">
                     <div className="flex justify-end">
-                      <p className="rounded-2xl rounded-tr-sm bg-[#1E120D] px-4 py-2.5 text-xs font-semibold text-[#FFFDF9] sm:text-sm">
+                      <p className="rounded-2xl rounded-tr-sm bg-[#1B3B2B] px-4 py-2.5 text-xs font-semibold text-[#FBF9F5] sm:text-sm">
                         {PARA_QUEM_OPTIONS.find((o) => o.value === answers.paraQuem)?.label}
                       </p>
                     </div>
-                    <div className="max-w-xl rounded-2xl rounded-tl-sm bg-[#FFFDF9] px-5 py-4 text-[15px] leading-relaxed text-[#1E120D]">
+                    <div className="max-w-xl rounded-2xl rounded-tl-sm bg-[#FBF9F5] px-5 py-4 text-[15px] leading-relaxed text-[#1B3B2B]">
                       <p>
                         Último detalhe: <strong className="font-bold">com que frequência você belisca um doce?</strong>
                       </p>
@@ -406,22 +406,22 @@ function ProdutoQuizFunnel({ product, media }: { product: CatalogProductRecord; 
                             aria-checked={active}
                             onClick={() => setAnswers((p) => ({ ...p, frequencia: opt.value as Frequencia }))}
                             className={`flex flex-col rounded-2xl border p-4 text-left transition-all ${
-                              active ? "border-[#C21A35] bg-[#1E120D]/[0.04] shadow-xs" : "border-[#1E120D]/12 bg-[#FFFDF9] hover:border-[#C21A35]/50 hover:bg-[#FFFDF9]/60"
+                              active ? "border-[#C9A86A] bg-[#1B3B2B]/[0.04] shadow-xs" : "border-[#1B3B2B]/12 bg-[#FBF9F5] hover:border-[#C9A86A]/50 hover:bg-[#FBF9F5]/60"
                             }`}
                           >
-                            <span className="text-sm font-extrabold text-[#1E120D]">{opt.label}</span>
-                            <span className="mt-1 text-xs leading-relaxed text-[#1E120D]/70">{opt.hint}</span>
+                            <span className="text-sm font-extrabold text-[#1B3B2B]">{opt.label}</span>
+                            <span className="mt-1 text-xs leading-relaxed text-[#1B3B2B]/70">{opt.hint}</span>
                           </button>
                         );
                       })}
                     </div>
                     {answers.frequencia && (
                       <div className="flex flex-col items-stretch justify-between gap-3 pt-4 sm:flex-row sm:items-center">
-                        <p className="text-xs text-[#1E120D]/70">Sem cobrança: apenas para salvar sua preferência no lançamento.</p>
+                        <p className="text-xs text-[#1B3B2B]/70">Sem cobrança: apenas para salvar sua preferência no lançamento.</p>
                         <button
                           type="button"
                           onClick={reveal}
-                          className="inline-flex h-13 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#C21A35] px-8 text-[15px] font-extrabold text-[#FFFDF9] shadow-[0_8px_22px_rgb(194_26_53_/_0.26)] transition-all hover:bg-[#C21A35]/90"
+                          className="inline-flex h-13 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#1B3B2B] px-8 text-[15px] font-extrabold text-[#FBF9F5] shadow-[0_8px_22px_rgb(27_59_43_/_0.26)] transition-all hover:bg-[#1B3B2B]/90 hover:ring-2 hover:ring-[#C9A86A]/70"
                         >
                           Ver meu perfil ideal
                           {ARROW}
@@ -439,56 +439,56 @@ function ProdutoQuizFunnel({ product, media }: { product: CatalogProductRecord; 
         {stage === "recomendacao" && (
           <section className="mx-auto max-w-[1160px] px-4 py-10 sm:px-6 md:py-14" aria-labelledby="pq-rec-title">
             <div className="mx-auto max-w-2xl text-center">
-              <p className="text-xs font-bold tracking-[0.08em] text-[#C21A35]">Perfil sugerido · Pré-lançamento</p>
-              <h1 id="pq-rec-title" className="mt-2 text-2xl font-extrabold leading-tight tracking-[-0.025em] text-[#1E120D] sm:text-4xl" style={{ textWrap: "balance" }}>
+              <p className="text-xs font-bold tracking-[0.08em] text-[#C9A86A]">Perfil sugerido · Pré-lançamento</p>
+              <h1 id="pq-rec-title" className="mt-2 text-2xl font-extrabold leading-tight tracking-[-0.025em] text-[#1B3B2B] sm:text-4xl" style={{ textWrap: "balance" }}>
                 {recommendation.headline}
               </h1>
-              <p className="mt-3 text-sm leading-relaxed text-[#1E120D]/80 sm:text-base">{recommendation.momentTip}</p>
+              <p className="mt-3 text-sm leading-relaxed text-[#1B3B2B]/80 sm:text-base">{recommendation.momentTip}</p>
             </div>
 
             <div className="mt-9 grid items-stretch gap-6 lg:grid-cols-2">
-              <article className="flex flex-col justify-between rounded-3xl border border-[#1E120D]/12 bg-[#FFFDF9] p-6 shadow-[0_8px_24px_rgb(30_18_13_/_0.05)] sm:p-7">
+              <article className="flex flex-col justify-between rounded-3xl border border-[#1B3B2B]/12 bg-[#FBF9F5] p-6 shadow-[0_8px_24px_rgb(27_59_43_/_0.05)] sm:p-7">
                 <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#1E120D]/60">
-                    <span className="font-bold text-[#C21A35]">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#1B3B2B]/60">
+                    <span className="font-bold text-[#C9A86A]">
                       Sugestão para você · {recommendation.qty} {recommendation.qty === 1 ? "pacote" : "pacotes"}
                     </span>
                     <span>Pré-lançamento</span>
                   </div>
                   <div className="mt-4 grid items-center gap-5 sm:grid-cols-[0.95fr_1.15fr]">
-                    <div className="aspect-square w-full overflow-hidden rounded-2xl border border-[#1E120D]/12 bg-[#FFFDF9]">
+                    <div className="aspect-square w-full overflow-hidden rounded-2xl border border-[#1B3B2B]/12 bg-[#FBF9F5]">
                       <ProductImage src={product.mainImage} alt={product.name} fallbackTitle={product.name} width={460} height={460} className="size-full object-cover" />
                     </div>
                     <div>
-                      <h2 className="text-xl font-extrabold text-[#1E120D] sm:text-2xl">{product.name}</h2>
-                      <p className="mt-1 text-xs font-semibold text-[#C21A35]">{product.shortDescription}</p>
-                      <p className="mt-3 text-sm leading-relaxed text-[#1E120D]/80">{recommendation.reason}</p>
+                      <h2 className="text-xl font-extrabold text-[#1B3B2B] sm:text-2xl">{product.name}</h2>
+                      <p className="mt-1 text-xs font-semibold text-[#C9A86A]">{product.shortDescription}</p>
+                      <p className="mt-3 text-sm leading-relaxed text-[#1B3B2B]/80">{recommendation.reason}</p>
                     </div>
                   </div>
                 </div>
-                <div className="mt-6 border-t border-[#1E120D]/12 pt-5">
-                  <p className="text-xs font-bold text-[#1E120D]">Vendas suspensas até conclusão da ficha técnica oficial</p>
-                  <p className="mt-1 text-xs text-[#1E120D]/70">
+                <div className="mt-6 border-t border-[#1B3B2B]/12 pt-5">
+                  <p className="text-xs font-bold text-[#1B3B2B]">Vendas suspensas até conclusão da ficha técnica oficial</p>
+                  <p className="mt-1 text-xs text-[#1B3B2B]/70">
                     Preço, peso líquido definitivo, ingredientes e alergênicos serão divulgados na abertura das vendas.
                   </p>
                   <button
                     type="button"
                     onClick={() => chooseSingle(recommendation.qty)}
-                    className="mt-4 inline-flex h-12 w-full items-center justify-center rounded-full border-2 border-[#1E120D] bg-[#FFFDF9] px-6 text-sm font-extrabold text-[#1E120D] transition-colors hover:bg-[#1E120D] hover:text-[#FFFDF9]"
+                    className="mt-4 inline-flex h-12 w-full items-center justify-center rounded-full border-2 border-[#1B3B2B] bg-[#FBF9F5] px-6 text-sm font-extrabold text-[#1B3B2B] transition-colors hover:bg-[#1B3B2B] hover:text-[#FBF9F5]"
                   >
                     Salvar interesse · {recommendation.qty} {recommendation.qty === 1 ? "pacote" : "pacotes"} de {short}
                   </button>
                 </div>
               </article>
 
-              <article className="flex flex-col justify-between rounded-3xl border-2 border-[#C21A35] bg-[#FFFDF9] p-6 shadow-[0_12px_30px_rgb(194_26_53_/_0.1)] sm:p-7">
+              <article className="flex flex-col justify-between rounded-3xl border-2 border-[#C9A86A] bg-[#FBF9F5] p-6 shadow-[0_12px_30px_rgb(27_59_43_/_0.1)] sm:p-7">
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <span className="font-extrabold text-[#C21A35]">Combinação de 3 pacotes</span>
-                    <span className="font-bold text-[#1E120D]/60">Pré-lançamento · Personalizável</span>
+                    <span className="font-extrabold text-[#C9A86A]">Combinação de 3 pacotes</span>
+                    <span className="font-bold text-[#1B3B2B]/60">Pré-lançamento · Personalizável</span>
                   </div>
-                  <h2 className="mt-2.5 text-xl font-extrabold text-[#1E120D] sm:text-2xl">{short} + uma combinação para conhecer</h2>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#1E120D]/80">
+                  <h2 className="mt-2.5 text-xl font-extrabold text-[#1B3B2B] sm:text-2xl">{short} + uma combinação para conhecer</h2>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#1B3B2B]/80">
                     Dois pacotes de {short} e um item relacionado. Toque em qualquer pacote para personalizar sua lista de aviso.
                   </p>
                   <div className="mt-4 grid grid-cols-3 gap-2.5">
@@ -501,22 +501,22 @@ function ProdutoQuizFunnel({ product, media }: { product: CatalogProductRecord; 
                           type="button"
                           onClick={() => setEditingSlot(isEditing ? null : slotIdx)}
                           aria-expanded={isEditing}
-                          className={`flex flex-col items-center rounded-2xl border bg-[#FFFDF9] p-2.5 text-center transition-all ${
-                            isEditing ? "border-[#C21A35] ring-2 ring-[#C21A35]/20" : "border-[#1E120D]/12 hover:border-[#C21A35]/50"
+                          className={`flex flex-col items-center rounded-2xl border bg-[#FBF9F5] p-2.5 text-center transition-all ${
+                            isEditing ? "border-[#C9A86A] ring-2 ring-[#C9A86A]/20" : "border-[#1B3B2B]/12 hover:border-[#C9A86A]/50"
                           }`}
                         >
                           <div className="aspect-square w-full max-w-[92px] overflow-hidden rounded-lg">
                             <ProductImage src={kit?.image ?? product.mainImage} alt={kitTitle(id)} fallbackTitle={kitTitle(id)} width={140} height={140} className="size-full object-cover" />
                           </div>
-                          <span className="mt-2 text-xs font-extrabold leading-tight text-[#1E120D]">{kitTitle(id)}</span>
-                          <span className="mt-0.5 text-[11px] font-semibold text-[#C21A35]">{isEditing ? "Fechar" : "Trocar"}</span>
+                          <span className="mt-2 text-xs font-extrabold leading-tight text-[#1B3B2B]">{kitTitle(id)}</span>
+                          <span className="mt-0.5 text-[11px] font-semibold text-[#C9A86A]">{isEditing ? "Fechar" : "Trocar"}</span>
                         </button>
                       );
                     })}
                   </div>
                   {editingSlot !== null && (
-                    <div className="mt-3 rounded-2xl border border-[#1E120D]/12 bg-[#FFFDF9] p-3">
-                      <p className="text-xs font-bold text-[#1E120D]">Escolha o produto para o pacote {editingSlot + 1}:</p>
+                    <div className="mt-3 rounded-2xl border border-[#1B3B2B]/12 bg-[#FBF9F5] p-3">
+                      <p className="text-xs font-bold text-[#1B3B2B]">Escolha o produto para o pacote {editingSlot + 1}:</p>
                       <div className="mt-2 flex flex-wrap gap-1.5">
                         {choices.map((c) => (
                           <button
@@ -531,7 +531,7 @@ function ProdutoQuizFunnel({ product, media }: { product: CatalogProductRecord; 
                               setEditingSlot(null);
                             }}
                             className={`rounded-lg border px-2.5 py-1.5 text-xs font-bold transition-colors ${
-                              kitIds[editingSlot] === c.id ? "border-[#C21A35] bg-[#C21A35] text-[#FFFDF9]" : "border-[#1E120D]/12 bg-[#FFFDF9] text-[#1E120D] hover:border-[#C21A35]"
+                              kitIds[editingSlot] === c.id ? "border-[#C9A86A] bg-[#1B3B2B] text-[#FBF9F5]" : "border-[#1B3B2B]/12 bg-[#FBF9F5] text-[#1B3B2B] hover:border-[#C9A86A]"
                             }`}
                           >
                             {c.name.replace(/^Lacrê\s+/, "")}
@@ -541,15 +541,15 @@ function ProdutoQuizFunnel({ product, media }: { product: CatalogProductRecord; 
                     </div>
                   )}
                 </div>
-                <div className="mt-6 border-t border-[#1E120D]/12 pt-5">
-                  <p className="text-xs font-bold text-[#1E120D]">Receba o aviso com ficha técnica completa no lançamento</p>
-                  <p className="mt-1 text-xs text-[#1E120D]/80">
+                <div className="mt-6 border-t border-[#1B3B2B]/12 pt-5">
+                  <p className="text-xs font-bold text-[#1B3B2B]">Receba o aviso com ficha técnica completa no lançamento</p>
+                  <p className="mt-1 text-xs text-[#1B3B2B]/80">
                     Correios Grátis para todo o Brasil em qualquer pedido quando as vendas forem liberadas.
                   </p>
                   <button
                     type="button"
                     onClick={chooseKit}
-                    className="mt-4 inline-flex h-12 w-full items-center justify-center rounded-full bg-[#C21A35] px-6 text-sm font-extrabold text-[#FFFDF9] shadow-[0_8px_20px_rgb(194_26_53_/_0.26)] transition-colors hover:bg-[#C21A35]/90"
+                    className="mt-4 inline-flex h-12 w-full items-center justify-center rounded-full bg-[#1B3B2B] px-6 text-sm font-extrabold text-[#FBF9F5] shadow-[0_8px_20px_rgb(27_59_43_/_0.26)] transition-colors hover:bg-[#1B3B2B]/90 hover:ring-2 hover:ring-[#C9A86A]/70"
                   >
                     Salvar interesse nesta combinação
                   </button>
@@ -558,7 +558,7 @@ function ProdutoQuizFunnel({ product, media }: { product: CatalogProductRecord; 
             </div>
 
             <div className="mt-6 text-center">
-              <button type="button" onClick={() => goStage("diagnostico")} className="text-xs font-bold text-[#1E120D]/70 underline-offset-4 hover:text-[#C21A35] hover:underline">
+              <button type="button" onClick={() => goStage("diagnostico")} className="text-xs font-bold text-[#1B3B2B]/70 underline-offset-4 hover:text-[#C9A86A] hover:underline">
                 Refazer o quiz
               </button>
             </div>
@@ -569,49 +569,49 @@ function ProdutoQuizFunnel({ product, media }: { product: CatalogProductRecord; 
         {stage === "finalizacao" && (
           <section className="mx-auto max-w-[1160px] px-4 py-10 sm:px-6 md:py-14" aria-labelledby="pq-close-title">
             <div className="mx-auto max-w-2xl text-center">
-              <p className="text-xs font-bold tracking-[0.08em] text-[#C21A35]">Última etapa · Lista de aviso</p>
-              <h1 id="pq-close-title" className="mt-2 text-2xl font-extrabold leading-tight tracking-[-0.025em] text-[#1E120D] sm:text-4xl" style={{ textWrap: "balance" }}>
-                Avise-me quando o <em className="font-['Lora',Georgia,serif] font-semibold italic text-[#C21A35]">{short}</em> abrir vendas
+              <p className="text-xs font-bold tracking-[0.08em] text-[#C9A86A]">Última etapa · Lista de aviso</p>
+              <h1 id="pq-close-title" className="mt-2 text-2xl font-extrabold leading-tight tracking-[-0.025em] text-[#1B3B2B] sm:text-4xl" style={{ textWrap: "balance" }}>
+                Avise-me quando o <em className="font-['Lora',Georgia,serif] font-semibold italic text-[#C9A86A]">{short}</em> abrir vendas
               </h1>
             </div>
 
             <div className="mt-9 grid items-start gap-8 lg:grid-cols-[1.05fr_1fr] lg:gap-10">
               <div className="space-y-6">
-                <div className="rounded-3xl border border-[#1E120D]/12 bg-[#FFFDF9] p-5 shadow-[0_8px_24px_rgb(30_18_13_/_0.05)] sm:p-7">
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1E120D]/12 pb-4">
-                    <h2 className="text-lg font-extrabold text-[#1E120D]">Sua seleção de interesse</h2>
-                    <span className="text-xs font-bold tabular-nums text-[#1E120D]/60">
+                <div className="rounded-3xl border border-[#1B3B2B]/12 bg-[#FBF9F5] p-5 shadow-[0_8px_24px_rgb(27_59_43_/_0.05)] sm:p-7">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1B3B2B]/12 pb-4">
+                    <h2 className="text-lg font-extrabold text-[#1B3B2B]">Sua seleção de interesse</h2>
+                    <span className="text-xs font-bold tabular-nums text-[#1B3B2B]/60">
                       {totalCount} {totalCount === 1 ? "pacote" : "pacotes"} · Pré-lançamento
                     </span>
                   </div>
                   {selectedItems.length === 0 ? (
                     <div className="py-8 text-center">
-                      <p className="text-sm text-[#1E120D]/70">Nenhum item selecionado ainda.</p>
-                      <button type="button" onClick={() => chooseSingle(1)} className="mt-3 inline-flex h-10 items-center justify-center rounded-full bg-[#C21A35] px-5 text-xs font-bold text-[#FFFDF9]">
+                      <p className="text-sm text-[#1B3B2B]/70">Nenhum item selecionado ainda.</p>
+                      <button type="button" onClick={() => chooseSingle(1)} className="mt-3 inline-flex h-10 items-center justify-center rounded-full bg-[#1B3B2B] px-5 text-xs font-bold text-[#FBF9F5]">
                         Selecionar {short}
                       </button>
                     </div>
                   ) : (
-                    <ul className="divide-y divide-[#1E120D]/12">
+                    <ul className="divide-y divide-[#1B3B2B]/12">
                       {selectedItems.map((line) => {
                         const kit = findKit(line.id);
                         const title = kit?.title ?? short;
                         const image = kit?.image ?? product.mainImage;
                         return (
                           <li key={line.id} className="flex items-center gap-4 py-4">
-                            <div className="size-16 shrink-0 overflow-hidden rounded-xl border border-[#1E120D]/12 bg-[#FFFDF9]">
+                            <div className="size-16 shrink-0 overflow-hidden rounded-xl border border-[#1B3B2B]/12 bg-[#FBF9F5]">
                               <ProductImage src={image} alt={title} fallbackTitle={title} width={120} height={120} className="size-full object-cover" />
                             </div>
                             <div className="min-w-0 flex-1">
-                              <p className="truncate text-sm font-extrabold text-[#1E120D]">Lacrê {title}</p>
-                              <p className="text-xs text-[#1E120D]/60">Pré-lançamento · Preço e rótulo a confirmar</p>
+                              <p className="truncate text-sm font-extrabold text-[#1B3B2B]">Lacrê {title}</p>
+                              <p className="text-xs text-[#1B3B2B]/60">Pré-lançamento · Preço e rótulo a confirmar</p>
                             </div>
-                            <div className="inline-flex items-center rounded-full border border-[#1E120D]/12 bg-[#FFFDF9] p-0.5">
-                              <button type="button" onClick={() => setSelectedItems((p) => setSelectionQty(p, line.id, line.qty - 1))} aria-label={`Diminuir quantidade de ${title}`} className="inline-flex size-8 items-center justify-center rounded-full text-sm font-bold text-[#1E120D] hover:bg-[#FFFDF9]">
+                            <div className="inline-flex items-center rounded-full border border-[#1B3B2B]/12 bg-[#FBF9F5] p-0.5">
+                              <button type="button" onClick={() => setSelectedItems((p) => setSelectionQty(p, line.id, line.qty - 1))} aria-label={`Diminuir quantidade de ${title}`} className="inline-flex size-8 items-center justify-center rounded-full text-sm font-bold text-[#1B3B2B] hover:bg-[#FBF9F5]">
                                 −
                               </button>
-                              <span className="min-w-7 text-center text-xs font-extrabold tabular-nums text-[#1E120D]">{line.qty}</span>
-                              <button type="button" onClick={() => setSelectedItems((p) => setSelectionQty(p, line.id, Math.min(20, line.qty + 1)))} aria-label={`Aumentar quantidade de ${title}`} className="inline-flex size-8 items-center justify-center rounded-full text-sm font-bold text-[#1E120D] hover:bg-[#FFFDF9]">
+                              <span className="min-w-7 text-center text-xs font-extrabold tabular-nums text-[#1B3B2B]">{line.qty}</span>
+                              <button type="button" onClick={() => setSelectedItems((p) => setSelectionQty(p, line.id, Math.min(20, line.qty + 1)))} aria-label={`Aumentar quantidade de ${title}`} className="inline-flex size-8 items-center justify-center rounded-full text-sm font-bold text-[#1B3B2B] hover:bg-[#FBF9F5]">
                                 +
                               </button>
                             </div>
@@ -620,15 +620,15 @@ function ProdutoQuizFunnel({ product, media }: { product: CatalogProductRecord; 
                       })}
                     </ul>
                   )}
-                  <div className="mt-4 border-t border-[#1E120D]/12 pt-4">
-                    <p className="text-xs font-bold text-[#1E120D]/70">Adicionar outro pré-lançamento à lista:</p>
+                  <div className="mt-4 border-t border-[#1B3B2B]/12 pt-4">
+                    <p className="text-xs font-bold text-[#1B3B2B]/70">Adicionar outro pré-lançamento à lista:</p>
                     <div className="mt-2.5 flex flex-wrap gap-1.5">
                       {choices.map((c) => (
                         <button
                           key={c.id}
                           type="button"
                           onClick={() => setSelectedItems((p) => addSelection(p, c.id, 1))}
-                          className="rounded-lg border border-[#1E120D]/12 bg-[#FFFDF9] px-2.5 py-1.5 text-xs font-semibold text-[#1E120D] transition-colors hover:border-[#C21A35] hover:text-[#C21A35]"
+                          className="rounded-lg border border-[#1B3B2B]/12 bg-[#FBF9F5] px-2.5 py-1.5 text-xs font-semibold text-[#1B3B2B] transition-colors hover:border-[#C9A86A] hover:text-[#C9A86A]"
                         >
                           + {c.name.replace(/^Lacrê\s+/, "")}
                         </button>
@@ -638,24 +638,24 @@ function ProdutoQuizFunnel({ product, media }: { product: CatalogProductRecord; 
                 </div>
               </div>
 
-              <div className="rounded-3xl border border-[#1E120D]/12 bg-[#FFFDF9] p-5 shadow-[0_10px_28px_rgb(30_18_13_/_0.06)] sm:p-7">
-                <p className="text-xs font-extrabold uppercase tracking-[0.06em] text-[#C21A35]">
+              <div className="rounded-3xl border border-[#1B3B2B]/12 bg-[#FBF9F5] p-5 shadow-[0_10px_28px_rgb(27_59_43_/_0.06)] sm:p-7">
+                <p className="text-xs font-extrabold uppercase tracking-[0.06em] text-[#C9A86A]">
                   Vendas suspensas até confirmação do rótulo oficial
                 </p>
-                <p className="mt-2 text-sm leading-relaxed text-[#1E120D]/80">
+                <p className="mt-2 text-sm leading-relaxed text-[#1B3B2B]/80">
                   Não abrimos cobrança para alimentos sem ingredientes, tabela nutricional, alergênicos e validade definitivos. Deixe seu e-mail para ser avisado em primeira mão quando o {product.name} for lançado.
                 </p>
 
                 {waitlistSaved ? (
-                  <div className="mt-5 rounded-2xl border border-[#C21A35]/25 bg-[#1E120D]/[0.05] p-5 text-sm text-[#C21A35]" role="status">
+                  <div className="mt-5 rounded-2xl border border-[#C9A86A]/25 bg-[#1B3B2B]/[0.05] p-5 text-sm text-[#C9A86A]" role="status">
                     <strong className="block font-extrabold">Preferência salva na lista de aviso!</strong>
-                    <p className="mt-1.5 text-xs leading-relaxed text-[#C21A35]">
+                    <p className="mt-1.5 text-xs leading-relaxed text-[#C9A86A]">
                       Assim que a ficha técnica oficial do {product.name} for aprovada e as vendas abrirem, enviaremos um aviso para você.
                     </p>
                   </div>
                 ) : (
                   <form onSubmit={handleWaitlistSubmit} className="mt-5 space-y-3">
-                    <label htmlFor="pq-waitlist-email" className="block text-sm font-extrabold text-[#1E120D]">
+                    <label htmlFor="pq-waitlist-email" className="block text-sm font-extrabold text-[#1B3B2B]">
                       Seu melhor e-mail
                     </label>
                     <input
@@ -665,12 +665,12 @@ function ProdutoQuizFunnel({ product, media }: { product: CatalogProductRecord; 
                       placeholder="seu@email.com.br"
                       value={waitlistEmail}
                       onChange={(e) => setWaitlistEmail(e.target.value)}
-                      className="h-12 w-full rounded-xl border border-[#1E120D]/12 bg-[#FFFDF9] px-4 text-sm font-medium text-[#1E120D] outline-none transition-colors focus:border-[#C21A35] focus:bg-[#FFFDF9]"
+                      className="h-12 w-full rounded-xl border border-[#1B3B2B]/12 bg-[#FBF9F5] px-4 text-sm font-medium text-[#1B3B2B] outline-none transition-colors focus:border-[#C9A86A] focus:bg-[#FBF9F5]"
                     />
                     <button
                       type="submit"
                       disabled={selectedItems.length === 0}
-                      className="inline-flex h-13 w-full items-center justify-center gap-2 rounded-full bg-[#C21A35] px-7 text-[15px] font-extrabold text-[#FFFDF9] shadow-[0_10px_22px_rgb(194_26_53_/_0.28)] transition-all hover:bg-[#C21A35]/90 disabled:opacity-45"
+                      className="inline-flex h-13 w-full items-center justify-center gap-2 rounded-full bg-[#1B3B2B] px-7 text-[15px] font-extrabold text-[#FBF9F5] shadow-[0_10px_22px_rgb(27_59_43_/_0.28)] transition-all hover:bg-[#1B3B2B]/90 hover:ring-2 hover:ring-[#C9A86A]/70 disabled:opacity-45"
                     >
                       Salvar interesse e avisar no lançamento
                       {ARROW}
@@ -678,21 +678,21 @@ function ProdutoQuizFunnel({ product, media }: { product: CatalogProductRecord; 
                   </form>
                 )}
 
-                <div className="mt-6 border-t border-[#1E120D]/12 pt-5">
-                  <p className="text-xs font-bold text-[#1E120D]">Quer pedir Lacrê hoje mesmo?</p>
-                  <p className="mt-1 text-xs leading-relaxed text-[#1E120D]/70">
+                <div className="mt-6 border-t border-[#1B3B2B]/12 pt-5">
+                  <p className="text-xs font-bold text-[#1B3B2B]">Quer pedir Lacrê hoje mesmo?</p>
+                  <p className="mt-1 text-xs leading-relaxed text-[#1B3B2B]/70">
                     Nossa linha oficial de Morango Lacrente com Chocolate (7 sabores · 250 g) já está disponível com Correios Grátis para todo o Brasil.
                   </p>
                   <div className="mt-3 flex flex-col gap-2">
                     <Link
                       to="/quizz"
-                      className="inline-flex h-11 w-full items-center justify-center rounded-full bg-[#1E120D] px-6 text-xs font-extrabold text-[#FFFDF9] transition-colors hover:bg-[#C21A35]"
+                      className="inline-flex h-11 w-full items-center justify-center rounded-full bg-[#1B3B2B] px-6 text-xs font-extrabold text-[#FBF9F5] transition-colors hover:bg-[#C9A86A] hover:text-[#1B3B2B]"
                     >
                       Fazer quizz da linha de Morango (disponível hoje)
                     </Link>
                     <a
                       href="/#comprar"
-                      className="inline-flex h-10 w-full items-center justify-center rounded-full border border-[#1E120D]/12 bg-[#FFFDF9] px-6 text-xs font-bold text-[#1E120D] transition-colors hover:border-[#C21A35] hover:text-[#C21A35]"
+                      className="inline-flex h-10 w-full items-center justify-center rounded-full border border-[#1B3B2B]/12 bg-[#FBF9F5] px-6 text-xs font-bold text-[#1B3B2B] transition-colors hover:border-[#C9A86A] hover:text-[#C9A86A]"
                     >
                       Ver os 7 sabores de Morango na página inicial
                     </a>
@@ -705,24 +705,24 @@ function ProdutoQuizFunnel({ product, media }: { product: CatalogProductRecord; 
       </div>
 
       {/* A experiência — mídia central + 3 sensações */}
-      <section className="border-t border-[#1E120D]/12 bg-[#1E120D]/[0.04] py-14 md:py-20" aria-labelledby="pq-sensacao-title">
+      <section className="border-t border-[#1B3B2B]/12 bg-[#1B3B2B]/[0.04] py-14 md:py-20" aria-labelledby="pq-sensacao-title">
         <div className="mx-auto max-w-[1160px] px-4 sm:px-6">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-bold tracking-[0.08em] text-[#C21A35]">A experiência</p>
-            <h2 id="pq-sensacao-title" className="mt-2 text-2xl font-extrabold leading-tight tracking-[-0.02em] text-[#1E120D] sm:text-4xl" style={{ textWrap: "balance" }}>
+            <p className="text-xs font-bold tracking-[0.08em] text-[#C9A86A]">A experiência</p>
+            <h2 id="pq-sensacao-title" className="mt-2 text-2xl font-extrabold leading-tight tracking-[-0.02em] text-[#1B3B2B] sm:text-4xl" style={{ textWrap: "balance" }}>
               {media.sensationTitle.before}
-              <em className="font-['Lora',Georgia,serif] font-semibold italic text-[#C21A35]">{media.sensationTitle.italic}</em>
+              <em className="font-['Lora',Georgia,serif] font-semibold italic text-[#C9A86A]">{media.sensationTitle.italic}</em>
               {media.sensationTitle.after}
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#1E120D]/80 sm:text-base">{media.sensationLead}</p>
+            <p className="mt-3 text-sm leading-relaxed text-[#1B3B2B]/80 sm:text-base">{media.sensationLead}</p>
           </div>
 
           <div className="mx-auto mt-8 max-w-lg">
-            <div className="relative aspect-square w-full overflow-hidden rounded-3xl border border-[#1E120D]/12 bg-[#1E120D] shadow-[0_12px_30px_rgb(30_18_13_/_0.12)]">
+            <div className="relative aspect-square w-full overflow-hidden rounded-3xl border border-[#1B3B2B]/12 bg-[#1B3B2B] shadow-[0_12px_30px_rgb(27_59_43_/_0.12)]">
               {media.sensationMedia.type === "video" ? (
                 <>
                   <video ref={sensationVideoRef} src={media.sensationMedia.src} poster={media.sensationMedia.poster} autoPlay muted={sensationMuted} playsInline loop preload="metadata" aria-label={media.sensationMedia.caption} className="size-full object-cover" />
-                  <button type="button" onClick={() => toggleVideo(sensationVideoRef, sensationMuted, setSensationMuted)} aria-pressed={!sensationMuted} className="absolute bottom-4 right-4 inline-flex h-10 items-center gap-1.5 rounded-full bg-[#FFFDF9]/95 px-4 text-xs font-bold text-[#1E120D] shadow-sm transition-colors hover:bg-[#FFFDF9]">
+                  <button type="button" onClick={() => toggleVideo(sensationVideoRef, sensationMuted, setSensationMuted)} aria-pressed={!sensationMuted} className="absolute bottom-4 right-4 inline-flex h-10 items-center gap-1.5 rounded-full bg-[#FBF9F5]/95 px-4 text-xs font-bold text-[#1B3B2B] shadow-sm transition-colors hover:bg-[#FBF9F5]">
                     {sensationMuted ? "Ouvir" : "Som ligado"}
                   </button>
                 </>
@@ -730,19 +730,19 @@ function ProdutoQuizFunnel({ product, media }: { product: CatalogProductRecord; 
                 <ProductImage src={media.sensationMedia.src} alt={media.sensationMedia.caption} fallbackTitle={product.name} width={1000} height={1000} className="size-full object-cover" />
               )}
             </div>
-            <p className="mt-3 text-center text-sm text-[#1E120D]/80">{media.sensationCaption}</p>
+            <p className="mt-3 text-center text-sm text-[#1B3B2B]/80">{media.sensationCaption}</p>
           </div>
 
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {product.experienceCards.map((card) => (
-              <article key={card.num} className="flex flex-col overflow-hidden rounded-2xl border border-[#1E120D]/12 bg-[#FFFDF9] shadow-[0_6px_20px_rgb(30_18_13_/_0.04)]">
-                <div className="aspect-[4/3] w-full overflow-hidden bg-[#FFFDF9]">
+              <article key={card.num} className="flex flex-col overflow-hidden rounded-2xl border border-[#1B3B2B]/12 bg-[#FBF9F5] shadow-[0_6px_20px_rgb(27_59_43_/_0.04)]">
+                <div className="aspect-[4/3] w-full overflow-hidden bg-[#FBF9F5]">
                   <ProductImage src={card.image} alt={card.alt} fallbackTitle={card.title} width={800} height={600} className="size-full object-cover" />
                 </div>
                 <div className="p-5">
-                  <span className="text-xs font-extrabold tracking-wider text-[#C21A35] tabular-nums">{card.num}</span>
-                  <h3 className="mt-1.5 text-lg font-extrabold text-[#1E120D]">{card.title}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#1E120D]/70">{card.description}</p>
+                  <span className="text-xs font-extrabold tracking-wider text-[#C9A86A] tabular-nums">{card.num}</span>
+                  <h3 className="mt-1.5 text-lg font-extrabold text-[#1B3B2B]">{card.title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#1B3B2B]/70">{card.description}</p>
                 </div>
               </article>
             ))}
@@ -751,10 +751,10 @@ function ProdutoQuizFunnel({ product, media }: { product: CatalogProductRecord; 
       </section>
 
       {/* Como é feito */}
-      <section className="bg-[#1E120D] py-14 text-[#FFFDF9] md:py-20" aria-labelledby="pq-como-title">
+      <section className="bg-[#1B3B2B] py-14 text-[#FBF9F5] md:py-20" aria-labelledby="pq-como-title">
         <div className="mx-auto max-w-[1160px] px-4 sm:px-6">
           <div className="grid items-center gap-8 lg:grid-cols-[1.05fr_1fr] lg:gap-12">
-            <div className="relative overflow-hidden rounded-3xl border border-[#FFFDF9]/15 bg-[#1E120D] shadow-[0_18px_40px_rgb(0_0_0_/_0.3)]">
+            <div className="relative overflow-hidden rounded-3xl border border-[#FBF9F5]/15 bg-[#1B3B2B] shadow-[0_18px_40px_rgb(27_59_43_/_0.3)]">
               <div className="aspect-video w-full overflow-hidden lg:aspect-[4/3]">
                 {activeStep.type === "video" ? (
                   <video key={activeStep.src} src={activeStep.src} poster={activeStep.poster} autoPlay muted={processMuted} playsInline loop preload="metadata" aria-label={`Vídeo da etapa ${activeStep.title}`} className="size-full object-cover" />
@@ -762,10 +762,10 @@ function ProdutoQuizFunnel({ product, media }: { product: CatalogProductRecord; 
                   <ProductImage src={activeStep.src} alt={activeStep.alt} fallbackTitle={activeStep.title} width={960} height={720} className="size-full object-cover" />
                 )}
               </div>
-              <div className="flex items-center justify-between gap-3 border-t border-[#FFFDF9]/10 bg-[#1E120D]/95 px-5 py-3.5 text-xs sm:text-sm">
-                <span className="font-bold text-[#FFFDF9]/80">{activeStep.badge}</span>
+              <div className="flex items-center justify-between gap-3 border-t border-[#FBF9F5]/10 bg-[#1B3B2B]/95 px-5 py-3.5 text-xs sm:text-sm">
+                <span className="font-bold text-[#FBF9F5]/80">{activeStep.badge}</span>
                 {activeStep.type === "video" && (
-                  <button type="button" onClick={() => setProcessMuted((m) => !m)} aria-pressed={!processMuted} className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[#FFFDF9]/20 px-3 text-xs font-bold text-[#FFFDF9] transition-colors hover:bg-[#FFFDF9]/10">
+                  <button type="button" onClick={() => setProcessMuted((m) => !m)} aria-pressed={!processMuted} className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[#FBF9F5]/20 px-3 text-xs font-bold text-[#FBF9F5] transition-colors hover:bg-[#FBF9F5]/10">
                     {processMuted ? "Ouvir vídeo" : "Som ligado"}
                   </button>
                 )}
@@ -773,13 +773,13 @@ function ProdutoQuizFunnel({ product, media }: { product: CatalogProductRecord; 
             </div>
 
             <div>
-              <p className="text-xs font-bold tracking-[0.08em] text-[#FFFDF9]/80">Como é feito</p>
-              <h2 id="pq-como-title" className="mt-2 text-2xl font-extrabold leading-tight tracking-[-0.02em] text-[#FFFDF9] sm:text-4xl" style={{ textWrap: "balance" }}>
+              <p className="text-xs font-bold tracking-[0.08em] text-[#FBF9F5]/80">Como é feito</p>
+              <h2 id="pq-como-title" className="mt-2 text-2xl font-extrabold leading-tight tracking-[-0.02em] text-[#FBF9F5] sm:text-4xl" style={{ textWrap: "balance" }}>
                 {media.processTitle.before}
-                <em className="font-['Lora',Georgia,serif] font-semibold italic text-[#FFFDF9]/80">{media.processTitle.italic}</em>
+                <em className="font-['Lora',Georgia,serif] font-semibold italic text-[#FBF9F5]/80">{media.processTitle.italic}</em>
                 {media.processTitle.after}
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#FFFDF9]/80 sm:text-base">{product.howItIsMade.lead}</p>
+              <p className="mt-3 text-sm leading-relaxed text-[#FBF9F5]/80 sm:text-base">{product.howItIsMade.lead}</p>
               <ol className="mt-6 space-y-2.5" role="list">
                 {steps.map((item, idx) => {
                   const isActive = idx === processIdx;
@@ -789,12 +789,12 @@ function ProdutoQuizFunnel({ product, media }: { product: CatalogProductRecord; 
                         type="button"
                         onClick={() => setProcessIdx(idx)}
                         aria-pressed={isActive}
-                        className={`flex w-full items-start gap-3.5 rounded-2xl border p-4 text-left transition-all ${isActive ? "border-[#FFFDF9]/50 bg-[#FFFDF9]/12 text-[#FFFDF9]" : "border-[#FFFDF9]/10 bg-[#FFFDF9]/[0.03] text-[#FFFDF9]/80 hover:border-[#FFFDF9]/25 hover:bg-[#FFFDF9]/[0.07]"}`}
+                        className={`flex w-full items-start gap-3.5 rounded-2xl border p-4 text-left transition-all ${isActive ? "border-[#FBF9F5]/50 bg-[#FBF9F5]/12 text-[#FBF9F5]" : "border-[#FBF9F5]/10 bg-[#FBF9F5]/[0.03] text-[#FBF9F5]/80 hover:border-[#FBF9F5]/25 hover:bg-[#FBF9F5]/[0.07]"}`}
                       >
-                        <span className={`mt-0.5 inline-flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-extrabold tabular-nums ${isActive ? "bg-[#C21A35] text-[#FFFDF9]" : "bg-[#FFFDF9]/12 text-[#FFFDF9]/80"}`}>{item.step}</span>
+                        <span className={`mt-0.5 inline-flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-extrabold tabular-nums ${isActive ? "bg-[#1B3B2B] text-[#FBF9F5]" : "bg-[#FBF9F5]/12 text-[#FBF9F5]/80"}`}>{item.step}</span>
                         <span className="block">
-                          <strong className="block text-sm font-extrabold text-[#FFFDF9] sm:text-[15px]">{item.title}</strong>
-                          <span className="mt-1 block text-xs leading-relaxed text-[#FFFDF9]/75 sm:text-[13px]">{item.description}</span>
+                          <strong className="block text-sm font-extrabold text-[#FBF9F5] sm:text-[15px]">{item.title}</strong>
+                          <span className="mt-1 block text-xs leading-relaxed text-[#FBF9F5]/75 sm:text-[13px]">{item.description}</span>
                         </span>
                       </button>
                     </li>
@@ -807,22 +807,22 @@ function ProdutoQuizFunnel({ product, media }: { product: CatalogProductRecord; 
       </section>
 
       {/* Pré-lançamento — sem avaliações inventadas */}
-      <section className="bg-[#FFFDF9] py-14 md:py-16" aria-labelledby="pq-lancamento-title">
+      <section className="bg-[#FBF9F5] py-14 md:py-16" aria-labelledby="pq-lancamento-title">
         <div className="mx-auto max-w-[1160px] px-4 sm:px-6">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-bold tracking-[0.08em] text-[#C21A35]">Pré-lançamento transparente</p>
-            <h2 id="pq-lancamento-title" className="mt-2 text-2xl font-extrabold leading-tight tracking-[-0.02em] text-[#1E120D] sm:text-4xl">
-              Seja um dos <em className="font-['Lora',Georgia,serif] font-semibold italic text-[#C21A35]">primeiros</em> a saber.
+            <p className="text-xs font-bold tracking-[0.08em] text-[#C9A86A]">Pré-lançamento transparente</p>
+            <h2 id="pq-lancamento-title" className="mt-2 text-2xl font-extrabold leading-tight tracking-[-0.02em] text-[#1B3B2B] sm:text-4xl">
+              Seja um dos <em className="font-['Lora',Georgia,serif] font-semibold italic text-[#C9A86A]">primeiros</em> a saber.
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#1E120D]/70 sm:text-base">
+            <p className="mt-3 text-sm leading-relaxed text-[#1B3B2B]/70 sm:text-base">
               O {short} está em validação de ficha técnica. As avaliações reais deste produto serão publicadas aqui somente após a entrega dos primeiros pedidos.
             </p>
           </div>
           <div className="mt-9 grid gap-5 md:grid-cols-3">
             {product.highlights.slice(0, 3).map((h, idx) => (
-              <div key={h} className="flex flex-col rounded-2xl border border-[#1E120D]/12 bg-[#FFFDF9] p-6">
-                <span className="text-xs font-extrabold tabular-nums text-[#C21A35]">0{idx + 1}</span>
-                <p className="mt-3 text-[15px] font-bold leading-relaxed text-[#1E120D]">{h}</p>
+              <div key={h} className="flex flex-col rounded-2xl border border-[#1B3B2B]/12 bg-[#FBF9F5] p-6">
+                <span className="text-xs font-extrabold tabular-nums text-[#C9A86A]">0{idx + 1}</span>
+                <p className="mt-3 text-[15px] font-bold leading-relaxed text-[#1B3B2B]">{h}</p>
               </div>
             ))}
           </div>
@@ -830,32 +830,32 @@ function ProdutoQuizFunnel({ product, media }: { product: CatalogProductRecord; 
       </section>
 
       {/* Comparativo de proposta + momentos */}
-      <section className="border-t border-[#1E120D]/12 bg-[#FFFDF9] py-14 md:py-16" aria-labelledby="pq-compare-title">
+      <section className="border-t border-[#1B3B2B]/12 bg-[#FBF9F5] py-14 md:py-16" aria-labelledby="pq-compare-title">
         <div className="mx-auto max-w-[1000px] px-4 sm:px-6">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-bold tracking-[0.08em] text-[#C21A35]">Diferenças de proposta</p>
-            <h2 id="pq-compare-title" className="mt-2 text-2xl font-extrabold leading-tight tracking-[-0.02em] text-[#1E120D] sm:text-3xl">
+            <p className="text-xs font-bold tracking-[0.08em] text-[#C9A86A]">Diferenças de proposta</p>
+            <h2 id="pq-compare-title" className="mt-2 text-2xl font-extrabold leading-tight tracking-[-0.02em] text-[#1B3B2B] sm:text-3xl">
               {media.compareTitle.before}
-              <em className="font-['Lora',Georgia,serif] font-semibold italic text-[#C21A35]">{media.compareTitle.italic}</em>
+              <em className="font-['Lora',Georgia,serif] font-semibold italic text-[#C9A86A]">{media.compareTitle.italic}</em>
               {media.compareTitle.after}
             </h2>
-            <p className="mt-2.5 text-sm text-[#1E120D]/70 sm:text-base">{media.compareLead}</p>
+            <p className="mt-2.5 text-sm text-[#1B3B2B]/70 sm:text-base">{media.compareLead}</p>
           </div>
-          <div className="mt-8 overflow-x-auto rounded-2xl border border-[#1E120D]/12 bg-[#FFFDF9]">
+          <div className="mt-8 overflow-x-auto rounded-2xl border border-[#1B3B2B]/12 bg-[#FBF9F5]">
             <table className="w-full min-w-[520px] border-collapse text-left text-sm">
               <thead>
-                <tr className="border-b border-[#1E120D]/12 bg-[#FFFDF9]">
-                  <th scope="col" className="px-5 py-3.5 font-bold text-[#1E120D]/60">Característica</th>
-                  <th scope="col" className="bg-[#1E120D]/[0.04] px-5 py-3.5 font-extrabold text-[#C21A35]">{product.name}</th>
-                  <th scope="col" className="px-5 py-3.5 font-bold text-[#1E120D]/70">{media.competitor}</th>
+                <tr className="border-b border-[#1B3B2B]/12 bg-[#FBF9F5]">
+                  <th scope="col" className="px-5 py-3.5 font-bold text-[#1B3B2B]/60">Característica</th>
+                  <th scope="col" className="bg-[#1B3B2B]/[0.04] px-5 py-3.5 font-extrabold text-[#C9A86A]">{product.name}</th>
+                  <th scope="col" className="px-5 py-3.5 font-bold text-[#1B3B2B]/70">{media.competitor}</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#1E120D]/12">
+              <tbody className="divide-y divide-[#1B3B2B]/12">
                 {media.compareRows.map((row) => (
                   <tr key={row.label}>
-                    <th scope="row" className="px-5 py-3.5 font-bold text-[#1E120D]">{row.label}</th>
-                    <td className="bg-[#1E120D]/[0.04] px-5 py-3.5 font-semibold text-[#1E120D]">{row.lacre}</td>
-                    <td className="px-5 py-3.5 text-[#1E120D]/70">{row.other}</td>
+                    <th scope="row" className="px-5 py-3.5 font-bold text-[#1B3B2B]">{row.label}</th>
+                    <td className="bg-[#1B3B2B]/[0.04] px-5 py-3.5 font-semibold text-[#1B3B2B]">{row.lacre}</td>
+                    <td className="px-5 py-3.5 text-[#1B3B2B]/70">{row.other}</td>
                   </tr>
                 ))}
               </tbody>
@@ -863,10 +863,10 @@ function ProdutoQuizFunnel({ product, media }: { product: CatalogProductRecord; 
           </div>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {product.consumptionMoments.map((m, idx) => (
-              <div key={m.title} className="rounded-2xl border border-[#1E120D]/12 bg-[#FFFDF9] p-5">
-                <p className="text-xs font-extrabold tabular-nums text-[#C21A35]">0{idx + 1}</p>
-                <h3 className="mt-2 text-base font-extrabold text-[#1E120D]">{m.title}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-[#1E120D]/70">{m.description}</p>
+              <div key={m.title} className="rounded-2xl border border-[#1B3B2B]/12 bg-[#FBF9F5] p-5">
+                <p className="text-xs font-extrabold tabular-nums text-[#C9A86A]">0{idx + 1}</p>
+                <h3 className="mt-2 text-base font-extrabold text-[#1B3B2B]">{m.title}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-[#1B3B2B]/70">{m.description}</p>
               </div>
             ))}
           </div>
@@ -874,50 +874,50 @@ function ProdutoQuizFunnel({ product, media }: { product: CatalogProductRecord; 
       </section>
 
       {/* Perguntas frequentes + chamada final */}
-      <section className="border-t border-[#1E120D]/12 bg-[#FFFDF9] py-14 md:py-16" aria-labelledby="pq-faq-title">
+      <section className="border-t border-[#1B3B2B]/12 bg-[#FBF9F5] py-14 md:py-16" aria-labelledby="pq-faq-title">
         <div className="mx-auto max-w-[820px] px-4 sm:px-6">
           <div className="text-center">
-            <p className="text-xs font-bold tracking-[0.08em] text-[#C21A35]">Dúvidas</p>
-            <h2 id="pq-faq-title" className="mt-2 text-2xl font-extrabold tracking-[-0.02em] text-[#1E120D] sm:text-3xl">Perguntas frequentes</h2>
+            <p className="text-xs font-bold tracking-[0.08em] text-[#C9A86A]">Dúvidas</p>
+            <h2 id="pq-faq-title" className="mt-2 text-2xl font-extrabold tracking-[-0.02em] text-[#1B3B2B] sm:text-3xl">Perguntas frequentes</h2>
           </div>
           <div className="mt-8 space-y-3">
             {product.faqs.map((item) => (
-              <details key={item.question} className="group rounded-2xl border border-[#1E120D]/12 bg-[#FFFDF9] px-5 py-4">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] font-bold text-[#1E120D] marker:content-none">
+              <details key={item.question} className="group rounded-2xl border border-[#1B3B2B]/12 bg-[#FBF9F5] px-5 py-4">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] font-bold text-[#1B3B2B] marker:content-none">
                   <span>{item.question}</span>
-                  <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-[#FFFDF9] text-[#C21A35] transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+                  <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-[#FBF9F5] text-[#C9A86A] transition-transform group-open:rotate-45" aria-hidden="true">+</span>
                 </summary>
-                <p className="mt-3 border-t border-[#1E120D]/12 pt-3 text-sm leading-relaxed text-[#1E120D]/80">{item.answer}</p>
+                <p className="mt-3 border-t border-[#1B3B2B]/12 pt-3 text-sm leading-relaxed text-[#1B3B2B]/80">{item.answer}</p>
               </details>
             ))}
           </div>
 
-          <div className="mt-12 rounded-3xl bg-[#1E120D] p-8 text-center text-[#FFFDF9] sm:p-10">
+          <div className="mt-12 rounded-3xl bg-[#1B3B2B] p-8 text-center text-[#FBF9F5] sm:p-10">
             <h2 className="text-2xl font-extrabold leading-tight sm:text-3xl" style={{ textWrap: "balance" }}>
               {media.finalTitle.before}
-              <em className="font-['Lora',Georgia,serif] italic text-[#FFFDF9]/80">{media.finalTitle.italic}</em>
+              <em className="font-['Lora',Georgia,serif] italic text-[#FBF9F5]/80">{media.finalTitle.italic}</em>
               {media.finalTitle.after}
             </h2>
-            <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-[#FFFDF9]/80 sm:text-base">
+            <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-[#FBF9F5]/80 sm:text-base">
               Responda ao quiz de pré-lançamento ou conheça os 7 sabores de Morango disponíveis para compra hoje.
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
-              <button type="button" onClick={() => goStage("diagnostico")} className="inline-flex h-12 items-center justify-center rounded-full bg-[#C21A35] px-7 text-sm font-extrabold text-[#FFFDF9] transition-colors hover:bg-[#C21A35]">
+              <button type="button" onClick={() => goStage("diagnostico")} className="inline-flex h-12 items-center justify-center rounded-full bg-[#1B3B2B] px-7 text-sm font-extrabold text-[#FBF9F5] transition-colors hover:bg-[#C9A86A] hover:text-[#1B3B2B]">
                 Começar o quiz
               </button>
-              <Link to="/produtos" className="inline-flex h-12 items-center justify-center rounded-full border border-[#FFFDF9]/25 px-6 text-sm font-bold text-[#FFFDF9] transition-colors hover:bg-[#FFFDF9]/10">
+              <Link to="/produtos" className="inline-flex h-12 items-center justify-center rounded-full border border-[#FBF9F5]/25 px-6 text-sm font-bold text-[#FBF9F5] transition-colors hover:bg-[#FBF9F5]/10">
                 Ver catálogo completo
               </Link>
             </div>
           </div>
 
           <div className="mt-12">
-            <p className="text-center text-xs font-bold tracking-[0.08em] text-[#C21A35]">Descubra também</p>
+            <p className="text-center text-xs font-bold tracking-[0.08em] text-[#C9A86A]">Descubra também</p>
             <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
               {related.map((r) => (
-                <Link key={r.slug} to="/quizz/$slug" params={{ slug: r.slug }} className="group overflow-hidden rounded-2xl border border-[#1E120D]/12 bg-[#FFFDF9] transition-shadow hover:shadow-[0_10px_24px_rgb(30_18_13_/_0.08)]">
+                <Link key={r.slug} to="/quizz/$slug" params={{ slug: r.slug }} className="group overflow-hidden rounded-2xl border border-[#1B3B2B]/12 bg-[#FBF9F5] transition-shadow hover:shadow-[0_10px_24px_rgb(27_59_43_/_0.08)]">
                   <ProductImage src={r.mainImage} alt={r.name} fallbackTitle={r.name} width={300} height={300} className="aspect-square w-full object-cover" />
-                  <p className="p-3 text-xs font-extrabold text-[#1E120D] group-hover:text-[#C21A35]">{r.name}</p>
+                  <p className="p-3 text-xs font-extrabold text-[#1B3B2B] group-hover:text-[#C9A86A]">{r.name}</p>
                 </Link>
               ))}
             </div>

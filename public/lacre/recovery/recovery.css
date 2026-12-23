@@ -1,4 +1,4 @@
-/* Lacrê Smart Exit & Recovery Modal — 3-color palette (#FFFDF9, #1E120D, #C21A35) */
+/* Lacrê Smart Exit & Recovery Modal — 3-color palette (#FBF9F5, #1B3B2B, #C9A86A) */
 
 .cr-rec-backdrop {
   position: fixed;
@@ -8,7 +8,7 @@
   align-items: center;
   justify-content: center;
   padding: 16px;
-  background: rgba(30, 18, 13, 0.62);
+  background: rgba(27, 59, 43, 0.62);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
   animation: crRecFadeIn 180ms ease-out;
@@ -27,10 +27,10 @@
   max-height: 92vh;
   overflow-y: auto;
   border-radius: 20px;
-  background: #FFFDF9;
-  color: #1E120D;
-  border: 1px solid rgba(30, 18, 13, 0.14);
-  box-shadow: 0 24px 60px rgba(30, 18, 13, 0.34);
+  background: #FBF9F5;
+  color: #1B3B2B;
+  border: 1px solid rgba(27, 59, 43, 0.14);
+  box-shadow: 0 24px 60px rgba(27, 59, 43, 0.34);
   padding: 24px 22px 20px;
   text-align: center;
   animation: crRecSlideUp 220ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -48,9 +48,9 @@
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  border: 1px solid rgba(30, 18, 13, 0.14);
-  background: #FFFDF9;
-  color: #1E120D;
+  border: 1px solid rgba(27, 59, 43, 0.14);
+  background: #FBF9F5;
+  color: #1B3B2B;
   font-size: 20px;
   line-height: 1;
   cursor: pointer;
@@ -62,8 +62,8 @@
 
 .cr-rec-close:hover,
 .cr-rec-close:focus-visible {
-  background: rgba(30, 18, 13, 0.06);
-  border-color: rgba(30, 18, 13, 0.35);
+  background: rgba(27, 59, 43, 0.06);
+  border-color: rgba(27, 59, 43, 0.35);
   outline: none;
 }
 
@@ -74,7 +74,7 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #C21A35;
+  color: #C9A86A;
 }
 
 .cr-rec-hero {
@@ -83,8 +83,8 @@
   margin: 0 auto 14px;
   border-radius: 14px;
   overflow: hidden;
-  background: rgba(30, 18, 13, 0.04);
-  border: 1px solid rgba(30, 18, 13, 0.1);
+  background: rgba(27, 59, 43, 0.04);
+  border: 1px solid rgba(27, 59, 43, 0.1);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -103,7 +103,7 @@
   font-size: 21px;
   line-height: 1.25;
   font-weight: 700;
-  color: #1E120D;
+  color: #1B3B2B;
 }
 
 .cr-rec-discount {
@@ -112,7 +112,7 @@
   line-height: 1.05;
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: #C21A35;
+  color: #C9A86A;
   font-variant-numeric: tabular-nums;
 }
 
@@ -120,14 +120,14 @@
   margin: 0 0 6px;
   font-size: 15px;
   font-weight: 700;
-  color: #1E120D;
+  color: #1B3B2B;
 }
 
 .cr-rec-body {
   margin: 0 0 16px;
   font-size: 13.5px;
   line-height: 1.48;
-  color: rgba(30, 18, 13, 0.65);
+  color: rgba(27, 59, 43, 0.65);
 }
 
 .cr-rec-kits {
@@ -144,28 +144,28 @@
   width: 100%;
   padding: 12px;
   border-radius: 14px;
-  border: 2px solid rgba(30, 18, 13, 0.14);
-  background: #FFFDF9;
-  color: #1E120D;
+  border: 2px solid rgba(27, 59, 43, 0.14);
+  background: #FBF9F5;
+  color: #1B3B2B;
   cursor: pointer;
   text-align: left;
   transition: border-color 150ms ease, background-color 150ms ease;
 }
 
 .cr-rec-kit:hover {
-  border-color: rgba(194, 26, 53, 0.45);
+  border-color: rgba(201, 168, 106, 0.45);
 }
 
 .cr-rec-kit.is-selected {
-  border-color: #C21A35;
-  background: rgba(194, 26, 53, 0.05);
+  border-color: #C9A86A;
+  background: rgba(201, 168, 106, 0.05);
 }
 
 .cr-rec-kit-radio {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  border: 2px solid rgba(30, 18, 13, 0.35);
+  border: 2px solid rgba(27, 59, 43, 0.35);
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
@@ -173,7 +173,7 @@
 }
 
 .cr-rec-kit.is-selected .cr-rec-kit-radio {
-  border-color: #C21A35;
+  border-color: #C9A86A;
 }
 
 .cr-rec-kit.is-selected .cr-rec-kit-radio::after {
@@ -181,7 +181,7 @@
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: #C21A35;
+  background: #C9A86A;
 }
 
 .cr-rec-kit-info {
@@ -193,7 +193,7 @@
   display: block;
   font-size: 14px;
   font-weight: 700;
-  color: #1E120D;
+  color: #1B3B2B;
   line-height: 1.25;
 }
 
@@ -201,7 +201,7 @@
   display: block;
   margin-top: 2px;
   font-size: 12px;
-  color: rgba(30, 18, 13, 0.65);
+  color: rgba(27, 59, 43, 0.65);
 }
 
 .cr-rec-kit-price {
@@ -213,7 +213,7 @@
 .cr-rec-kit-old {
   display: block;
   font-size: 11px;
-  color: rgba(30, 18, 13, 0.5);
+  color: rgba(27, 59, 43, 0.5);
   text-decoration: line-through;
 }
 
@@ -221,14 +221,14 @@
   display: block;
   font-size: 15px;
   font-weight: 800;
-  color: #C21A35;
+  color: #C9A86A;
 }
 
 .cr-rec-kit-save {
   display: block;
   font-size: 11px;
   font-weight: 700;
-  color: #C21A35;
+  color: #C9A86A;
 }
 
 .cr-rec-cta {
@@ -237,8 +237,8 @@
   padding: 13px 18px;
   border: none;
   border-radius: 12px;
-  background: #C21A35;
-  color: #FFFDF9;
+  background: #1B3B2B;
+  color: #FBF9F5;
   font-size: 15px;
   font-weight: 800;
   letter-spacing: 0.01em;
@@ -247,7 +247,7 @@
 }
 
 .cr-rec-cta:hover:not(:disabled) {
-  background: color-mix(in srgb, #C21A35 84%, #1E120D);
+  background: color-mix(in srgb, #1B3B2B 84%, #C9A86A);
 }
 
 .cr-rec-cta:active:not(:disabled) {
@@ -262,15 +262,15 @@
 .cr-rec-note {
   margin: 10px 0 6px;
   font-size: 12px;
-  color: rgba(30, 18, 13, 0.65);
+  color: rgba(27, 59, 43, 0.65);
 }
 
 .cr-rec-error {
   margin: 8px 0 0;
   padding: 8px 10px;
   border-radius: 8px;
-  background: rgba(194, 26, 53, 0.08);
-  color: #C21A35;
+  background: rgba(201, 168, 106, 0.08);
+  color: #C9A86A;
   font-size: 12.5px;
   font-weight: 600;
 }
@@ -280,7 +280,7 @@
   padding: 8px 12px;
   border: none;
   background: transparent;
-  color: rgba(30, 18, 13, 0.65);
+  color: rgba(27, 59, 43, 0.65);
   font-size: 13px;
   font-weight: 600;
   text-decoration: underline;
@@ -289,7 +289,7 @@
 }
 
 .cr-rec-dismiss:hover {
-  color: #1E120D;
+  color: #1B3B2B;
 }
 
 @media (max-width: 520px) {

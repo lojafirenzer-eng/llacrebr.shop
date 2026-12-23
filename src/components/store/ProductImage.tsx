@@ -24,11 +24,11 @@ export function ProductImage({
       <div
         role="img"
         aria-label={alt}
-        className={`flex flex-col items-center justify-center bg-[#1E120D]/[0.04] p-6 text-center text-[#1E120D] ${className}`}
+        className={`flex flex-col items-center justify-center bg-[#1B3B2B]/[0.04] p-6 text-center text-[#1B3B2B] ${className}`}
       >
         <img src="/lacre/symbol.svg" alt="" width={36} height={36} className="mb-3 opacity-80" />
         <p className="text-sm font-bold leading-snug">{fallbackTitle}</p>
-        <p className="mt-1 text-xs text-[#1E120D]/60">Imagem do produto em preparação</p>
+        <p className="mt-1 text-xs text-[#1B3B2B]/60">Imagem do produto em preparação</p>
       </div>
     );
   }

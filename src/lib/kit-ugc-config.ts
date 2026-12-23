@@ -694,7 +694,7 @@ export function buildPlaybookTextDocument(params: {
     `Preparado para: ${userName || "Criador(a) Lacrê"}`,
     `Produto foco selecionado: ${productName}`,
     `Objetivo principal: ${goalLabel}`,
-    `Loja oficial: https://www.lacre.shop/kit-ugc`,
+    `Loja oficial: https://lacrebr.shop/kit-ugc`,
     "",
     "----------------------------------------------------------------------",
     "ESTRUTURA DAS 3 BATIDAS (VÍDEO VERTICAL 9:16 DE 10 SEGUNDOS)",
@@ -719,7 +719,7 @@ export function buildPlaybookTextDocument(params: {
     ),
     "======================================================================",
     "Lacrê — Morango lacrente com chocolate & Coleção Atelier",
-    "www.lacre.shop",
+    "lacrebr.shop",
     "======================================================================",
   ];
   return lines.join("\n");

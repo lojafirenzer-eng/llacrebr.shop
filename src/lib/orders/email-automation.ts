@@ -321,7 +321,7 @@ export interface ResendSyncOutcome {
 }
 
 /**
- * Queries Resend API for recent emails sent from vendas@lacre.shop and syncs missing
+ * Queries Resend API for recent emails sent from vendas@lacrebr.shop and syncs missing
  * records into Supabase email_logs so the admin never duplicates previously sent emails.
  */
 export async function syncEmailsFromResend(): Promise<ResendSyncOutcome> {
@@ -363,7 +363,7 @@ export async function syncEmailsFromResend(): Promise<ResendSyncOutcome> {
   let unmatched = 0;
 
   for (const mail of listed.emails) {
-    if (!mail.from.toLowerCase().includes("vendas@lacre.shop")) continue;
+    if (!mail.from.toLowerCase().includes("vendas@lacrebr.shop")) continue;
     matchedFromLacre += 1;
 
     const etapa = inferEtapaFromSubject(mail.subject);

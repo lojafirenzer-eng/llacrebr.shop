@@ -14,7 +14,7 @@ describe("feed do catálogo do X", () => {
       const l = linhas.find((x) => x.startsWith(g.id + ","))!;
       expect(l).toContain(`,${g.price.toFixed(2)} BRL,`);
       expect(l).toContain(",in stock,new,");
-      expect(l).toContain("https://www.lacre.shop/colecao-presentes#");
+      expect(l).toContain("https://lacrebr.shop/colecao-presentes#");
       expect(l).toContain(",Lacrê,");
     }
   });

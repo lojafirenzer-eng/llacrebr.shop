@@ -24,8 +24,8 @@ describe("feed programado do catálogo Panetones & Brinde (/api/public/catalogo-
       const l = linhas.find((x) => x.startsWith(g.id + ","))!;
       expect(l).toContain(`,${g.price.toFixed(2)} BRL,`);
       expect(l).toContain(",in stock,new,");
-      expect(l).toContain(`https://www.lacre.shop/panetones#${item.slug}`);
-      expect(l).toContain(`https://www.lacre.shop/lacre/panetones/feed/${item.capaFeed}`);
+      expect(l).toContain(`https://lacrebr.shop/panetones#${item.slug}`);
+      expect(l).toContain(`https://lacrebr.shop/lacre/panetones/feed/${item.capaFeed}`);
       expect(l).toContain(",Lacrê,");
     }
   });

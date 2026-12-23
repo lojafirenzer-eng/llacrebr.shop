@@ -5,7 +5,7 @@ import { agruparSessoes, KB_LOCAL, limparCacheKb, type ConversaRow } from "@/lib
 
 const chamar = (body: unknown) =>
   handleChatConversao(
-    new Request("https://www.lacre.shop/api/chat-conversao", {
+    new Request("https://lacrebr.shop/api/chat-conversao", {
       method: "POST",
       headers: { "content-type": "application/json", "x-forwarded-for": `10.0.${Math.floor(Math.random() * 200)}.${Math.floor(Math.random() * 200)}` },
       body: JSON.stringify(body),
@@ -162,10 +162,10 @@ describe("admin da Camila", () => {
   });
 
   it("exige o login do painel", async () => {
-    const res = await handleAgenteAdmin(new Request("https://www.lacre.shop/api/admin/agente/resumo"));
+    const res = await handleAgenteAdmin(new Request("https://lacrebr.shop/api/admin/agente/resumo"));
     expect(res?.status).toBe(401);
   });
   it("ignora rotas que não são da Camila", async () => {
-    expect(await handleAgenteAdmin(new Request("https://www.lacre.shop/api/admin/pedidos"))).toBeNull();
+    expect(await handleAgenteAdmin(new Request("https://lacrebr.shop/api/admin/pedidos"))).toBeNull();
   });
 });
