@@ -1,0 +1,298 @@
+@import "tailwindcss" source(none);
+@import "tw-animate-css";
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@source "../src";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Tipografia oficial Lacrê: Lora (títulos) e DM Sans (corpo), carregadas em src/routes/__root.tsx. */
+@font-face { font-family: "Gilroy"; src: url("/fonts/Gilroy-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Gilroy"; src: url("/fonts/Gilroy-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Gilroy"; src: url("/fonts/Gilroy-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Gilroy"; src: url("/fonts/Gilroy-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Gilroy"; src: url("/fonts/Gilroy-ExtraBold.woff2") format("woff2"); font-weight: 800; font-style: normal; font-display: swap; }
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Lora", Georgia, "Times New Roman", serif;
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-soft: var(--success-soft);
+  --color-primary-strong: var(--primary-strong);
+  --color-primary-soft: var(--primary-soft);
+  --color-surface: var(--surface);
+  --shadow-card: var(--shadow-card);
+  --shadow-focus: var(--shadow-focus);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  /* Paleta oficial simplificada Lacrê (3 cores sólidas):
+     - Fundo e cards: #FFFDF9 (Warm Alabaster Cream)
+     - Textos, títulos, ícones, bordas sutis e rodapé: #1E120D (Deep Espresso Cocoa)
+     - Acento de conversão, CTAs, badges e estados ativos: #C21A35 (Crimson Berry) */
+  --radius: 0.75rem;
+  --background: #fffdf9;
+  --foreground: #1e120d;
+  --surface: #fffdf9;
+  --card: #fffdf9;
+  --card-foreground: #1e120d;
+  --popover: #fffdf9;
+  --popover-foreground: #1e120d;
+  --primary: #c21a35;
+  --primary-strong: #1e120d;
+  --primary-soft: rgb(194 26 53 / 0.08);
+  --primary-foreground: #fffdf9;
+  --secondary: rgb(30 18 13 / 0.04);
+  --secondary-foreground: #1e120d;
+  --muted: rgb(30 18 13 / 0.04);
+  --muted-foreground: rgb(30 18 13 / 0.65);
+  --accent: rgb(30 18 13 / 0.05);
+  --accent-foreground: #1e120d;
+  --success: #c21a35;
+  --success-foreground: #fffdf9;
+  --success-soft: rgb(194 26 53 / 0.08);
+  --destructive: #c21a35;
+  --destructive-foreground: #fffdf9;
+  --border: rgb(30 18 13 / 0.12);
+  --input: rgb(30 18 13 / 0.22);
+  --ring: #c21a35;
+  --shadow-card: 0 1px 2px rgb(30 18 13 / 0.04), 0 8px 24px rgb(30 18 13 / 0.06);
+  --shadow-focus: 0 0 0 3px rgb(194 26 53 / 0.2);
+  --chart-1: #c21a35;
+  --chart-2: #1e120d;
+  --chart-3: rgb(194 26 53 / 0.65);
+  --chart-4: rgb(30 18 13 / 0.55);
+  --chart-5: rgb(30 18 13 / 0.3);
+  --sidebar: #fffdf9;
+  --sidebar-foreground: #1e120d;
+  --sidebar-primary: #c21a35;
+  --sidebar-primary-foreground: #fffdf9;
+  --sidebar-accent: rgb(30 18 13 / 0.05);
+  --sidebar-accent-foreground: #1e120d;
+  --sidebar-border: rgb(30 18 13 / 0.12);
+  --sidebar-ring: #c21a35;
+}
+
+.dark {
+  --background: #1e120d;
+  --foreground: #fffdf9;
+  --surface: #1e120d;
+  --card: #1e120d;
+  --card-foreground: #fffdf9;
+  --popover: #1e120d;
+  --popover-foreground: #fffdf9;
+  --primary: #c21a35;
+  --primary-strong: #fffdf9;
+  --primary-soft: rgb(194 26 53 / 0.18);
+  --primary-foreground: #fffdf9;
+  --secondary: rgb(255 253 249 / 0.08);
+  --secondary-foreground: #fffdf9;
+  --muted: rgb(255 253 249 / 0.08);
+  --muted-foreground: rgb(255 253 249 / 0.7);
+  --accent: rgb(255 253 249 / 0.1);
+  --accent-foreground: #fffdf9;
+  --success: #c21a35;
+  --success-foreground: #fffdf9;
+  --success-soft: rgb(194 26 53 / 0.18);
+  --destructive: #c21a35;
+  --destructive-foreground: #fffdf9;
+  --border: rgb(255 253 249 / 0.14);
+  --input: rgb(255 253 249 / 0.22);
+  --ring: #c21a35;
+  --chart-1: #c21a35;
+  --chart-2: #fffdf9;
+  --chart-3: rgb(194 26 53 / 0.7);
+  --chart-4: rgb(255 253 249 / 0.65);
+  --chart-5: rgb(255 253 249 / 0.35);
+  --sidebar: #1e120d;
+  --sidebar-foreground: #fffdf9;
+  --sidebar-primary: #c21a35;
+  --sidebar-primary-foreground: #fffdf9;
+  --sidebar-accent: rgb(255 253 249 / 0.08);
+  --sidebar-accent-foreground: #fffdf9;
+  --sidebar-border: rgb(255 253 249 / 0.14);
+  --sidebar-ring: #c21a35;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-heading);
+  }
+}
+
+/* Checkout building blocks (used by /checkout). */
+@layer components {
+  .co-card {
+    background-color: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: calc(var(--radius) + 4px);
+    box-shadow: var(--shadow-card);
+  }
+  .co-input {
+    height: 3rem;
+    width: 100%;
+    border-radius: var(--radius);
+    border: 1px solid var(--color-input);
+    background-color: var(--color-surface);
+    padding: 0 0.875rem;
+    font-size: 1rem;
+    color: var(--color-foreground);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .co-input::placeholder { color: var(--color-muted-foreground); opacity: 0.7; }
+  .co-input:focus { outline: none; border-color: var(--color-primary); box-shadow: var(--shadow-focus); }
+  .co-input[aria-invalid="true"] { border-color: var(--color-destructive); }
+  .co-step-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 2rem; height: 2rem; border-radius: 9999px; flex-shrink: 0;
+    font-weight: 800; font-size: 0.9rem;
+    background-color: var(--color-primary); color: var(--color-primary-foreground);
+  }
+  .co-step-badge[data-state="done"] { background-color: var(--color-success); color: var(--color-success-foreground); }
+  .co-step-badge[data-state="locked"] { background-color: var(--color-muted); color: var(--color-muted-foreground); }
+  .co-qr svg { width: 100%; height: auto; display: block; }
+  .co-marquee { animation: co-marquee 28s linear infinite; }
+}
+
+@keyframes co-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .co-marquee { animation: none; }
+}
+
+/* GoIDE: oculta la insignia "Edit with Lovable" (v2) */
+#lovable-badge, [id^="lovable-badge"], [id*="lovable-badge"], [class*="lovable-badge"], aside[id*="lovable" i], a[href*="utm_source=lovable-badge"], a[href*="lovable.dev"][href*="utm_campaign=lovable-badge"] { display:none !important; visibility:hidden !important; opacity:0 !important; pointer-events:none !important }
+/* /GoIDE */
+
+/* GoIDE: sin zoom en celular al escribir (v2) */
+@media (hover: none) and (pointer: coarse) {
+  input, select, textarea { font-size: max(16px, 1em) !important; }
+}
+/* sin deslizar de lado: nada mas ancho que la pantalla (clip no rompe position: sticky) */
+html, body { max-width: 100%; }
+@supports (overflow-x: clip) { html, body { overflow-x: clip; } }
+@supports not (overflow-x: clip) { body { overflow-x: hidden; } }
+/* /GoIDE zoom */
+
+/* Zoom do site 10% menor em telas de computador/tablet (celular fica 100% para leitura e campos do checkout). */
+@media (min-width: 768px) {
+  html { zoom: 0.9; }
+  html .psc-drawer { height: auto; max-height: none; }
+  /* Páginas com "altura da tela" (checkout, admin) voltam a ocupar a tela toda com o zoom. */
+  html .min-h-screen { min-height: calc(100dvh / 0.9); }
+  html .h-screen { height: calc(100dvh / 0.9); }
+}
+
+/* Celular: sem zoom. Em vez de encolher tudo (deixava letras de 7–10 px e botões pequenos),
+   o celular tem letras legíveis e menos espaço vazio, para caber mais na tela. */
+@media (max-width: 767px) {
+  html { zoom: 1; }
+}
+@media (max-width: 639px) {
+  /* menos espaço vazio entre blocos */
+  html .py-20 { padding-block: 2.5rem; }
+  html .py-16 { padding-block: 2.25rem; }
+  html .py-14 { padding-block: 2rem; }
+  html .py-12 { padding-block: 1.75rem; }
+  html .py-10 { padding-block: 1.5rem; }
+  html .mt-12 { margin-top: 1.75rem; }
+  html .mt-10 { margin-top: 1.5rem; }
+  html .mt-9 { margin-top: 1.25rem; }
+  html .mt-8 { margin-top: 1.25rem; }
+  html .gap-10 { gap: 1.25rem; }
+  html .gap-8 { gap: 1rem; }
+  html .space-y-8 > :not(:last-child) { margin-bottom: 1.25rem; }
+  html .p-8 { padding: 1.25rem; }
+  html .p-7, html .p-6 { padding: 1rem; }
+  html .px-6 { padding-inline: 1rem; }
+  /* títulos proporcionais à tela */
+  html .text-5xl { font-size: 2rem; line-height: 1.12; }
+  html .text-4xl { font-size: 1.75rem; line-height: 1.15; }
+  html .text-3xl { font-size: 1.5rem; line-height: 1.2; }
+  /* nada de letra menor que 12 px */
+  html .text-\[10px\], html .text-\[11px\] { font-size: 12px; }
+  /* botões pequenos ficam do tamanho do dedo */
+  html button.size-8, html button.size-7 { width: 40px; height: 40px; }
+}
+
+/* Nenhuma coluna de grade fica mais larga que a tela: sem isso um texto comprido
+   empurrava o bloco para fora no celular (ex.: etapa 4 do quiz cortada à direita). */
+.grid > * { min-width: 0; }

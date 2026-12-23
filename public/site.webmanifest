@@ -1,0 +1,21 @@
+{
+  "name": "Lacrê — Presentes & Confeitaria Boutique",
+  "short_name": "Lacrê",
+  "description": "Daqui a um ano, ninguém lembra do que comeu. Lembra de quem deu.",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#1E120D",
+  "background_color": "#FFFDF9",
+  "icons": [
+    {
+      "src": "/lacre/symbol.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/logo-lacre.png",
+      "sizes": "512x180",
+      "type": "image/png"
+    }
+  ]
+}

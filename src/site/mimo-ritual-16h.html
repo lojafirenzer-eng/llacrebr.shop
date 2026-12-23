@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>O Ritual das 16h · Lacrê</title>
+<meta name="description" content="Uma pausa de 5 minutos com café e Lacrê: timer, passo a passo e a combinação ideal para o seu café da tarde.">
+<meta property="og:title" content="O Ritual das 16h · Lacrê">
+<meta property="og:description" content="Desligue por 5 minutos, passe um café e aproveite seu momento.">
+<meta property="og:image" content="/lacre/embalagens/detalhe.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/lacre/mimo/mimo.css">
+</head>
+<body class="mimo" data-mimo="ritual-16h">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/">Lacrê <span>Pausa das 16h</span></a>
+    <div class="progress-wrap"><div class="progress-label" id="pText">Capítulo 1 de 3</div><div class="progress-bar"><div class="progress-fill" id="pFill"></div></div></div>
+  </div>
+</header>
+<main class="container">
+  <nav class="tabs" role="tablist" aria-label="Capítulos">
+    <button class="tab-btn active" type="button">1. Início</button>
+    <button class="tab-btn" type="button">2. Timer da pausa</button>
+    <button class="tab-btn" type="button">3. Quiz do café</button>
+  </nav>
+
+  <section class="section active">
+    <div class="hero">
+      <div class="hero-media"><img class="hero-img" src="/mimo/img/ritual-hero.webp" data-fallback="/lacre/embalagens/detalhe.webp" alt="Mulher perto da janela com caneca de café e um pires de morangos Lacrê" fetchpriority="high"><span class="ilustrativa">Imagem ilustrativa</span></div>
+      <div class="hero-body">
+        <span class="eyebrow">Vida confortável · Comida e bebida</span>
+        <h1>O Ritual das 16h</h1>
+        <p>Desligue por 5 minutos, passe um café e aproveite seu momento de paz.</p>
+      </div>
+    </div>
+    <div class="card">
+      <h2>O ritual em 4 passos</h2>
+      <div class="checklist" data-key="ritual" data-items='["Passar um café ou um chá","Separar 3 ou 4 morangos num pires","Deixar o celular virado para baixo","Comer devagar, prestando atenção na crocância"]'></div>
+      <button class="btn-primary" type="button" data-go="1" style="margin-top:12px">Abrir o timer de 5 minutos</button>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="card" style="text-align:center">
+      <h2>Timer da sua pausa (5 minutos)</h2>
+      <div class="timer" id="timer" aria-live="polite">05:00</div>
+      <button class="btn-primary" type="button" id="iniciar">Iniciar pausa</button>
+      <button class="btn-back" type="button" id="parar">Parar</button>
+      <p class="note" id="fim"></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="card quiz" data-key="cafe">
+      <h2>Qual sabor combina com o seu café?</h2>
+      <button class="option" data-result="Combina: <strong>Ao Leite</strong>, clássico e cremoso." data-kit="lacre-leite" data-kit-label="Colocar 1 Ao Leite no carrinho (R$ 35,89)">Café com leite ou cappuccino</button>
+      <button class="option" data-result="Combina: <strong>70% Cacau</strong>, intenso e menos doce." data-kit="lacre-70" data-kit-label="Colocar 1 70% Cacau no carrinho (R$ 35,89)">Espresso ou café forte</button>
+      <button class="option" data-result="Combina: <strong>Limão Siciliano</strong>, cítrico e refrescante." data-kit="lacre-limao" data-kit-label="Colocar 1 Limão Siciliano no carrinho (R$ 35,89)">Chá gelado</button>
+      <div class="result" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="quiz-cta" aria-label="Quiz de sabor" hidden>
+    <img src="/lacre/embalagens/linha-completa.webp" alt="Os 7 sabores Lacrê lado a lado" loading="lazy">
+    <div class="quiz-cta-body">
+      <span class="buy-tag">Quiz de sabor · 1 minuto</span>
+      <h2>Descubra a sua combinação Lacrê</h2>
+      <p>Responda 3 perguntas rápidas e veja o sabor e o kit ideais para você, com o preço certinho.</p>
+      <ol class="quiz-steps">
+        <li>Qual chocolate você prefere</li>
+        <li>Para qual ocasião é</li>
+        <li>Tradicional ou Zero Açúcar &amp; Vegano</li>
+      </ol>
+      <a class="btn-primary btn-buy" href="/quizz">Fazer o quiz agora →</a>
+      <button class="btn-back" type="button" data-inicio>Voltar ao início</button>
+    </div>
+  </section>
+</main>
+<script src="/lacre/mimo/mimo.js" defer></script>
+<script>
+(function () {
+  var sec = 300, iv = null, el = document.getElementById("timer"), fim = document.getElementById("fim");
+  function mostra() { el.textContent = String(Math.floor(sec / 60)).padStart(2, "0") + ":" + String(sec % 60).padStart(2, "0"); }
+  document.getElementById("iniciar").addEventListener("click", function () {
+    if (iv) clearInterval(iv);
+    sec = 300; fim.textContent = ""; mostra();
+    iv = setInterval(function () {
+      sec--; mostra();
+      if (sec <= 0) { clearInterval(iv); iv = null; fim.textContent = "Sua pausa terminou. Volte com calma ☕"; window.mimoToast && window.mimoToast("Sua pausa de 5 minutos terminou ☕"); }
+    }, 1000);
+  });
+  document.getElementById("parar").addEventListener("click", function () { if (iv) clearInterval(iv); iv = null; sec = 300; mostra(); fim.textContent = ""; });
+})();
+</script>
+</body>
+</html>

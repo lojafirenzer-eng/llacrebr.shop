@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>O Roteiro do Encontro Inesquecível · Lacrê</title>
+<meta name="description" content="Roteiro da Lacrê para um encontro em casa: checklist, jogo dos sabores às cegas, perguntas para a conversa e cartão de dedicatória.">
+<meta property="og:title" content="O Roteiro do Encontro Inesquecível · Lacrê">
+<meta property="og:description" content="Checklist, jogo às cegas com placar, perguntas para a conversa e cartão de dedicatória.">
+<meta property="og:image" content="/lacre/embalagens/pov-corte.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/lacre/mimo/mimo.css">
+</head>
+<body class="mimo" data-mimo="encontro">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/">Lacrê <span>Encontro</span></a>
+    <div class="progress-wrap"><div class="progress-label" id="pText">Capítulo 1 de 3</div><div class="progress-bar"><div class="progress-fill" id="pFill"></div></div></div>
+  </div>
+</header>
+<main class="container">
+  <nav class="tabs" role="tablist" aria-label="Capítulos">
+    <button class="tab-btn active" type="button">1. Início</button>
+    <button class="tab-btn" type="button">2. Checklist</button>
+    <button class="tab-btn" type="button">3. Jogo & perguntas</button>
+  </nav>
+
+  <section class="section active">
+    <div class="hero">
+      <div class="hero-media"><img class="hero-img" src="/mimo/img/encontro-hero.webp" data-fallback="/lacre/embalagens/pov-corte.webp" alt="Mesa à meia-luz com velas, taças de vinho e morangos Lacrê" fetchpriority="high"><span class="ilustrativa">Imagem ilustrativa</span></div>
+      <div class="hero-body">
+        <span class="eyebrow">Atração · Proteger quem ama</span>
+        <h1>O Roteiro do Encontro Inesquecível</h1>
+        <p>Uma noite em casa que parece programa especial: um jogo divertido e boas perguntas para a conversa render.</p>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Como funciona</h2>
+      <ol>
+        <li>Arrume o clima com o checklist (5 minutos).</li>
+        <li>Jogue a prova dos sabores às cegas e marque o placar aqui.</li>
+        <li>Sorteie perguntas para a conversa render.</li>
+      </ol>
+      <button class="btn-primary" type="button" data-go="1">Começar pelo checklist</button>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="card">
+      <h2>Checklist do encontro</h2>
+      <p>Marque conforme for preparando. Fica salvo neste celular.</p>
+      <div class="checklist" data-key="encontro" data-items='["Luz baixa e uma playlist tranquila","Duas taças ou xícaras separadas","Os pacotes Lacrê escondidos para o jogo","Uma venda ou lenço para os olhos","Celular no silencioso","Um bilhete escrito à mão para entregar no fim da noite"]'></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <figure class="scene" data-opcional>
+      <img src="/mimo/img/encontro-jogo.webp" alt="Duas mãos partindo um morango Lacrê ao meio, mostrando a crocância por dentro" loading="lazy">
+      <figcaption>Imagem ilustrativa</figcaption>
+    </figure>
+    <div class="card">
+      <h2>Jogo dos sabores às cegas</h2>
+      <p>Um venda os olhos, o outro oferece um morango. Acertou o sabor? Ponto para quem provou. Quem fizer mais pontos escolhe o filme.</p>
+      <div class="score" id="placar">
+        <div class="player"><input id="nome1" aria-label="Nome do jogador 1" placeholder="Jogador 1"><div class="pts" id="pts1">0</div><button type="button" id="mais1">+1 ponto</button></div>
+        <div class="player"><input id="nome2" aria-label="Nome do jogador 2" placeholder="Jogador 2"><div class="pts" id="pts2">0</div><button type="button" id="mais2">+1 ponto</button></div>
+      </div>
+      <button class="btn-back" type="button" id="zerar">Zerar placar</button>
+    </div>
+    <div class="card">
+      <h2>Os 7 sabores para o jogo</h2>
+      <div class="flavors">
+        <div class="flavor"><img src="/lacre/embalagens/leite.webp" alt="Ao Leite" loading="lazy"><b>Ao Leite</b><small>Clássico e cremoso</small></div>
+        <div class="flavor"><img src="/lacre/embalagens/branco.webp" alt="Branco" loading="lazy"><b>Branco</b><small>Docinho e aveludado</small></div>
+        <div class="flavor"><img src="/lacre/embalagens/rubi.webp" alt="Rubi" loading="lazy"><b>Rubi</b><small>Delicado e frutado</small></div>
+        <div class="flavor"><img src="/lacre/embalagens/limao.webp" alt="Limão Siciliano" loading="lazy"><b>Limão Siciliano</b><small>Cítrico e refrescante</small></div>
+        <div class="flavor"><img src="/lacre/embalagens/70-cacau.webp" alt="70% Cacau" loading="lazy"><b>70% Cacau</b><small>Intenso, menos doce</small></div>
+        <div class="flavor"><img src="/lacre/embalagens/zero-preto.webp" alt="Preto Zero Açúcar e Vegano" loading="lazy"><b>Preto Zero</b><small>Zero açúcar e vegano</small></div>
+        <div class="flavor"><img src="/lacre/embalagens/zero-branco.webp" alt="Branco Zero Açúcar e Vegano" loading="lazy"><b>Branco Zero</b><small>Zero açúcar e vegano</small></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Sorteador de perguntas</h2>
+      <p>Toque para sortear. Vale responder com sinceridade.</p>
+      <div class="big-q" id="pergunta" aria-live="polite">Toque em “Sortear pergunta”</div>
+      <button class="btn-primary" type="button" id="sortear">Sortear pergunta</button>
+    </div>
+  </section>
+
+
+  <section class="quiz-cta" aria-label="Quiz de sabor" hidden>
+    <img src="/lacre/embalagens/linha-completa.webp" alt="Os 7 sabores Lacrê lado a lado" loading="lazy">
+    <div class="quiz-cta-body">
+      <span class="buy-tag">Quiz de sabor · 1 minuto</span>
+      <h2>Descubra a sua combinação Lacrê</h2>
+      <p>Responda 3 perguntas rápidas e veja o sabor e o kit ideais para você, com o preço certinho.</p>
+      <ol class="quiz-steps">
+        <li>Qual chocolate você prefere</li>
+        <li>Para qual ocasião é</li>
+        <li>Tradicional ou Zero Açúcar &amp; Vegano</li>
+      </ol>
+      <a class="btn-primary btn-buy" href="/quizz">Fazer o quiz agora →</a>
+      <button class="btn-back" type="button" data-inicio>Voltar ao início</button>
+    </div>
+  </section>
+</main>
+<script src="/lacre/mimo/mimo.js" defer></script>
+<script>
+(function () {
+  var KEY = "lacre-mimo-encontro-extra";
+  var s; try { s = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { s = {}; }
+  var save = function () { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} };
+  var $ = function (id) { return document.getElementById(id); };
+  s.p1 = s.p1 || 0; s.p2 = s.p2 || 0;
+  function placar() { $("pts1").textContent = s.p1; $("pts2").textContent = s.p2; }
+  $("nome1").value = s.n1 || ""; $("nome2").value = s.n2 || "";
+  $("nome1").addEventListener("input", function () { s.n1 = this.value; save(); });
+  $("nome2").addEventListener("input", function () { s.n2 = this.value; save(); });
+  $("mais1").addEventListener("click", function () { s.p1++; save(); placar(); });
+  $("mais2").addEventListener("click", function () { s.p2++; save(); placar(); });
+  $("zerar").addEventListener("click", function () { s.p1 = 0; s.p2 = 0; save(); placar(); });
+  placar();
+
+  var perguntas = [
+    "Qual foi o melhor doce que você já comeu na vida?",
+    "Se a gente pudesse viajar amanhã, para onde seria?",
+    "Qual lembrança sua de infância te faz sorrir até hoje?",
+    "O que você mais gosta de fazer num domingo sem compromisso?",
+    "Qual música te leva direto para uma fase boa da vida?",
+    "Qual foi a última coisa que te fez rir de verdade?",
+    "Qual sonho você ainda quer realizar nos próximos anos?",
+    "Que hábito meu você acha mais engraçado?",
+    "Qual seria o nosso jantar perfeito?",
+    "Se você pudesse aprender qualquer coisa num estalo, o que seria?",
+    "Qual foi o momento em que você se sentiu mais orgulhoso(a) de si?",
+    "Qual filme você assistiria de novo hoje?",
+    "O que te deixa com o dia ganho?",
+    "Qual lugar te faz sentir em paz?",
+    "O que você queria que a gente fizesse mais vezes?",
+    "Qual o seu sabor de Lacrê favorito até agora, e por quê?"
+  ];
+  var ult = -1;
+  $("sortear").addEventListener("click", function () {
+    var i; do { i = Math.floor(Math.random() * perguntas.length); } while (i === ult && perguntas.length > 1);
+    ult = i; $("pergunta").textContent = perguntas[i];
+  });
+
+})();
+</script>
+</body>
+</html>

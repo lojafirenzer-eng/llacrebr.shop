@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" role="img" aria-label="Lacrê">
+  <title>Lacrê</title>
+  <circle cx="500" cy="500" r="500" fill="#1E120D" />
+  <text x="500" y="720" text-anchor="middle" font-family="'Lora', Georgia, 'Times New Roman', serif" font-size="560" font-weight="600" fill="#FFFDF9">L</text>
+  <path d="M405 245 L500 160 L595 245 L555 258 L500 208 L445 258 Z" fill="#C21A35" />
+</svg>

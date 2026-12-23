@@ -1,0 +1,1051 @@
+/* Coleção Natal Lacrê — página /natal
+   Combina o topo de e-commerce da loja (/) com a narrativa editorial em papelaria fina de /presentes.
+   Paleta 60/30/10: papel marfim (#FFFDF9 / #FFFDF9), tinta cacau (#1E120D) e acento carmim natalino (#C21A35) com detalhes ouro fosco (#C21A35) e pinheiro (#C21A35). */
+
+.nt {
+  --nt-papel: #FFFDF9;
+  --nt-papel-2: rgba(30, 18, 13, 0.03);
+  --nt-tinta: #1E120D;
+  --nt-suave: rgba(30, 18, 13, 0.65);
+  --nt-carmim: #C21A35;
+  --nt-carmim-forte: color-mix(in srgb, #C21A35 84%, #1E120D);
+  --nt-ouro: #C21A35;
+  --nt-pinheiro: #C21A35;
+  --nt-linha: rgba(30, 18, 13, 0.12);
+  --nt-escuro: #1E120D;
+  background: var(--nt-papel);
+  color: var(--nt-tinta);
+}
+
+.nt main { overflow-x: clip; }
+
+/* Cabeçalho compacto (contrato 3 zonas sem envolver links em duas linhas) */
+.nt .header__in { gap: 28px; }
+.nt .nav { gap: 20px; }
+.nt .nav a[aria-current="page"] { color: var(--nt-carmim); }
+
+/* Topo e-commerce: galeria fixa à esquerda + módulo de compra contíguo à direita */
+.nt-shop {
+  padding: clamp(24px, 3.2vw, 44px) 0 clamp(44px, 5vw, 72px);
+  background: var(--nt-papel);
+  border-bottom: 1px solid var(--nt-linha);
+}
+
+.nt-shop .product__grid {
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: start;
+}
+
+.nt-shop .gallery {
+  position: sticky;
+  top: 88px;
+}
+
+.nt-gallery__stage {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--nt-papel-2);
+  border: 1px solid var(--nt-linha);
+  box-shadow: 0 24px 48px -32px rgba(30, 18, 13, 0.35);
+}
+
+.nt-gallery__stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.18s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nt-gallery__stage.is-zoom img {
+  transform: scale(1.38);
+  cursor: zoom-out;
+}
+
+.nt-gallery__zoom {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid rgba(30, 18, 13, 0.14);
+  border-radius: 10px;
+  background: rgba(255, 253, 249, 0.94);
+  color: var(--nt-tinta);
+  font: 700 0.8rem/1 var(--font-body);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.16s ease, transform 0.16s ease;
+}
+
+.nt-gallery__zoom:hover {
+  background: #FFFDF9;
+  transform: translateY(-1px);
+}
+
+.nt-gallery__thumbs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.nt-gallery__thumbs button {
+  padding: 0;
+  border: 2px solid var(--nt-linha);
+  border-radius: 10px;
+  overflow: hidden;
+  aspect-ratio: 1;
+  cursor: pointer;
+  background: var(--nt-papel-2);
+  transition: border-color 0.16s ease, transform 0.16s ease;
+}
+
+.nt-gallery__thumbs button:hover { transform: translateY(-1px); }
+.nt-gallery__thumbs button.is-active { border-color: var(--nt-carmim); }
+.nt-gallery__thumbs img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Metadados limpos sem cápsulas/pílulas */
+.nt-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font: 600 0.82rem/1.3 var(--font-body);
+  color: var(--nt-suave);
+}
+
+.nt-kicker strong {
+  color: var(--nt-carmim);
+  font-weight: 700;
+}
+
+.nt-shop .buy__title {
+  font: 700 clamp(1.9rem, 1.35rem + 2.1vw, 2.85rem)/1.08 var(--font-display);
+  margin: 0 0 10px;
+  color: var(--nt-tinta);
+  text-wrap: balance;
+}
+
+.nt-shop .buy__title em {
+  color: var(--nt-carmim);
+  font-style: italic;
+}
+
+.nt-shop .buy__sub {
+  margin: 0 0 18px;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--nt-suave);
+}
+
+.nt-price {
+  margin: 0 0 18px;
+  padding: 0 0 16px;
+  border-bottom: 1px solid var(--nt-linha);
+  font-variant-numeric: tabular-nums;
+}
+
+.nt-price__row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.nt-price__now {
+  font: 800 2.15rem/1 var(--font-body);
+  color: var(--nt-tinta);
+  letter-spacing: -0.02em;
+}
+
+.nt-price__note {
+  font: 700 0.9rem/1 var(--font-body);
+  color: var(--nt-pinheiro);
+}
+
+.nt-price__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--nt-suave);
+}
+
+.nt-price__meta strong {
+  color: var(--nt-pinheiro);
+  font-weight: 700;
+}
+
+/* Seletor visual das 7 peças natalinas */
+.nt-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.nt-choice {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 6px 8px;
+  background: #FFFDF9;
+  border: 1.5px solid var(--nt-linha);
+  border-radius: 12px;
+  cursor: pointer;
+  color: var(--nt-tinta);
+  font: 600 0.75rem/1.18 var(--font-body);
+  text-align: center;
+  transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.nt-choice img {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  object-fit: cover;
+  background: var(--nt-papel-2);
+}
+
+.nt-choice:hover { transform: translateY(-2px); border-color: rgba(30, 18, 13, 0.14); }
+
+.nt-choice.is-selected {
+  border-color: var(--nt-carmim);
+  box-shadow: 0 0 0 3px rgba(194, 26, 53, 0.14);
+}
+
+.nt-choice__price {
+  font: 700 0.72rem/1 var(--font-body);
+  color: var(--nt-suave);
+  font-variant-numeric: tabular-nums;
+}
+
+.nt-choice__role {
+  font: 700 0.66rem/1 var(--font-body);
+  color: var(--nt-carmim);
+  letter-spacing: 0.02em;
+}
+
+/* Ações de compra */
+.nt-actions {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.nt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 0 24px;
+  border-radius: 12px;
+  font: 700 0.98rem/1 var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+
+.nt-btn:active { transform: scale(0.99); }
+.nt-btn:focus-visible { outline: 3px solid var(--nt-ouro); outline-offset: 2px; }
+
+.nt-btn--primary {
+  background: var(--nt-carmim);
+  color: #FFFDF9;
+  box-shadow: 0 10px 24px -10px rgba(194, 26, 53, 0.55);
+}
+
+.nt-btn--primary:hover { background: var(--nt-carmim-forte); }
+
+.nt-btn--secondary {
+  background: var(--nt-papel-2);
+  color: var(--nt-tinta);
+  border-color: rgba(30, 18, 13, 0.14);
+}
+
+.nt-btn--secondary:hover {
+  background: #FFFDF9;
+  border-color: var(--nt-tinta);
+}
+
+.nt-btn--outline {
+  background: transparent;
+  color: var(--nt-tinta);
+  border-color: var(--nt-tinta);
+}
+
+.nt-btn--outline:hover {
+  background: var(--nt-tinta);
+  color: var(--nt-papel);
+}
+
+.nt-btn--full { width: 100%; }
+
+.nt-duo-hint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--nt-linha);
+  border-radius: 12px;
+  background: var(--nt-papel-2);
+  margin-bottom: 14px;
+}
+
+.nt-duo-hint__copy {
+  display: grid;
+  gap: 2px;
+  font-size: 0.84rem;
+  line-height: 1.35;
+}
+
+.nt-duo-hint__copy strong { color: var(--nt-tinta); font-weight: 700; }
+.nt-duo-hint__copy span { color: var(--nt-suave); font-variant-numeric: tabular-nums; }
+
+.nt-duo-hint__btn {
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--nt-tinta);
+  background: #FFFDF9;
+  color: var(--nt-tinta);
+  font: 700 0.8rem/1 var(--font-body);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.nt-duo-hint__btn:hover { background: var(--nt-tinta); color: #FFFDF9; }
+
+.nt-anchor-link {
+  display: inline-block;
+  margin: 0 0 12px;
+  color: var(--nt-carmim);
+  font: 700 0.88rem/1.3 var(--font-body);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* 2. Faixa dos 8 Desejos Primitivos (4 pilares sem caixas pesadas) */
+.nt-desires {
+  padding: clamp(40px, 5.5vw, 72px) 0;
+  border-bottom: 1px solid var(--nt-linha);
+  background: var(--nt-papel);
+}
+
+.nt-desires__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+}
+
+.nt-desire {
+  padding: 6px 26px;
+  border-left: 1px solid var(--nt-linha);
+}
+
+.nt-desire:first-child { border-left: 0; padding-left: 0; }
+.nt-desire__idx {
+  display: block;
+  margin-bottom: 8px;
+  font: 700 0.76rem/1 var(--font-body);
+  color: var(--nt-ouro);
+  letter-spacing: 0.08em;
+}
+.nt-desire h2 {
+  font: 700 1.2rem/1.25 var(--font-display);
+  margin: 0 0 8px;
+  color: var(--nt-tinta);
+}
+.nt-desire p {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--nt-suave);
+}
+
+/* 3. Ritual do Grande Cofre + Destaque da Cesta Luz de Natal */
+.nt-ritual {
+  padding: clamp(52px, 7.5vw, 104px) 0;
+  background: var(--nt-papel);
+}
+
+.nt-ritual__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(28px, 5vw, 72px);
+  align-items: center;
+}
+
+.nt-ritual__media {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--nt-linha);
+  box-shadow: 0 28px 56px -34px rgba(30, 18, 13, 0.42);
+  background: var(--nt-papel-2);
+}
+
+.nt-ritual__media img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transform: scale(1.07) translateY(var(--nt-y, 0px));
+  will-change: transform;
+}
+
+.nt-section-kicker {
+  margin: 0 0 10px;
+  font: 700 0.8rem/1.2 var(--font-body);
+  color: var(--nt-carmim);
+  letter-spacing: 0.08em;
+}
+
+.nt-heading {
+  font: 700 clamp(1.75rem, 1.2rem + 2.1vw, 2.7rem)/1.12 var(--font-display);
+  margin: 0 0 16px;
+  color: var(--nt-tinta);
+  text-wrap: balance;
+}
+
+.nt-heading em { color: var(--nt-carmim); font-style: italic; }
+.nt-heading--center { text-align: center; }
+.nt-heading--light { color: #FFFDF9; }
+.nt-heading--light em { color: rgba(255, 253, 249, 0.78); }
+
+.nt-steps {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 22px;
+}
+
+.nt-steps li {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.nt-steps__num {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--nt-carmim);
+  color: #FFFDF9;
+  font: 700 1.1rem/1 var(--font-display);
+}
+
+.nt-steps h3 {
+  font: 700 1.2rem/1.2 var(--font-display);
+  margin: 2px 0 6px;
+  color: var(--nt-tinta);
+}
+
+.nt-steps p {
+  margin: 0;
+  color: var(--nt-suave);
+  line-height: 1.6;
+}
+
+/* Destaque da Cesta Luz de Natal (Co-protagonista) */
+.nt-cesta {
+  padding: clamp(52px, 7.5vw, 96px) 0;
+  background: var(--nt-papel-2);
+  border-top: 1px solid var(--nt-linha);
+  border-bottom: 1px solid var(--nt-linha);
+}
+
+.nt-cesta__grid {
+  display: grid;
+  grid-template-columns: 0.96fr 1.04fr;
+  gap: clamp(28px, 5vw, 68px);
+  align-items: stretch;
+}
+
+.nt-cesta__media {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--nt-linha);
+  background: #FFFDF9;
+  box-shadow: 0 28px 56px -34px rgba(30, 18, 13, 0.35);
+}
+
+.nt-cesta__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.nt-cesta__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.nt-cesta__lead {
+  font: italic 600 1.18rem/1.45 var(--font-display);
+  color: var(--nt-carmim);
+  margin: -4px 0 18px;
+}
+
+.nt-checklist {
+  list-style: none;
+  margin: 0 0 22px;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.nt-checklist li {
+  position: relative;
+  padding-left: 22px;
+  line-height: 1.55;
+  color: var(--nt-tinta);
+}
+
+.nt-checklist li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.58em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--nt-ouro);
+}
+
+.nt-cesta__price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+  padding: 14px 0;
+  margin: 0 0 18px;
+  border-top: 1px solid var(--nt-linha);
+  border-bottom: 1px solid var(--nt-linha);
+  font-variant-numeric: tabular-nums;
+}
+
+.nt-cesta__price strong {
+  font: 800 1.65rem/1 var(--font-body);
+  color: var(--nt-tinta);
+}
+
+.nt-cesta__price span {
+  font-size: 0.9rem;
+  color: var(--nt-suave);
+}
+
+/* 4. Macro com zoom ao rolar (Grande Cofre 60 Doces Finos) */
+.nt-macro {
+  height: 220vh;
+  position: relative;
+  background: var(--nt-escuro);
+}
+
+.nt-macro__stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(300px, 38%) 1fr;
+}
+
+.nt-macro__copy {
+  align-self: center;
+  padding: 0 clamp(24px, 4vw, 64px);
+  color: #FFFDF9;
+}
+
+.nt-macro__copy p {
+  margin: 0 0 18px;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: rgba(255, 253, 249, 0.88);
+}
+
+.nt-macro__meta {
+  font-size: 0.84rem;
+  color: rgba(255, 253, 249, 0.78);
+  letter-spacing: 0.02em;
+}
+
+.nt-macro__photo {
+  position: relative;
+  overflow: hidden;
+  container-type: size;
+}
+
+.nt-macro__lens {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100cqw, 100cqh);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) scale(var(--nt-zoom, 1));
+  transform-origin: 50% 62%;
+  will-change: transform;
+}
+
+.nt-macro__lens img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.nt-pin {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  z-index: 2;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.nt-pin.is-visto { opacity: 1; }
+
+.nt-pin::after {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: -6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #FFFDF9;
+  box-shadow: 0 0 0 5px rgba(255, 253, 249, 0.25);
+  transform: scale(calc(1 / var(--nt-zoom, 1)));
+}
+
+.nt-pin > span {
+  position: absolute;
+  left: 16px;
+  top: -14px;
+  white-space: nowrap;
+  padding: 6px 11px;
+  border-radius: 8px;
+  background: rgba(255, 253, 249, 0.96);
+  color: var(--nt-tinta);
+  font: 700 0.82rem/1 var(--font-body);
+  box-shadow: 0 8px 20px rgba(30, 18, 13, 0.28);
+  transform: scale(calc(1 / var(--nt-zoom, 1)));
+  transform-origin: left center;
+}
+
+.nt-pin--left > span {
+  left: auto;
+  right: 16px;
+  transform-origin: right center;
+}
+
+/* Faixa sensorial macro (recheio trufado da Barra Ouro + Esfera na mão) */
+.nt-tasting {
+  padding: clamp(48px, 6.5vw, 88px) 0;
+  background: var(--nt-papel);
+  border-bottom: 1px solid var(--nt-linha);
+}
+
+.nt-tasting__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 28px;
+}
+
+.nt-tasting__card {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--nt-escuro);
+  border: 1px solid var(--nt-linha);
+}
+
+.nt-tasting__card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nt-tasting__card:hover img { transform: scale(1.05); }
+
+.nt-tasting__scrim {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: clamp(20px, 3vw, 32px);
+  background: linear-gradient(to top, rgba(30, 18, 13, 0.86) 0%, rgba(30, 18, 13, 0.32) 48%, transparent 100%);
+  color: #FFFDF9;
+}
+
+.nt-tasting__scrim span {
+  font: 700 0.76rem/1 var(--font-body);
+  color: rgba(255, 253, 249, 0.78);
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}
+
+.nt-tasting__scrim h3 {
+  font: 700 clamp(1.25rem, 1rem + 0.9vw, 1.65rem)/1.18 var(--font-display);
+  margin: 0 0 6px;
+  color: #FFFDF9;
+}
+
+.nt-tasting__scrim p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: rgba(255, 253, 249, 0.88);
+  max-width: 44ch;
+}
+
+/* 5. Grade de Complementos */
+.nt-collection {
+  padding: clamp(52px, 7.5vw, 100px) 0;
+  background: var(--nt-papel);
+}
+
+.nt-collection__intro {
+  text-align: center;
+  color: var(--nt-suave);
+  margin: -4px auto 38px;
+  max-width: 58ch;
+  line-height: 1.6;
+}
+
+.nt-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.nt-card {
+  display: flex;
+  flex-direction: column;
+  background: #FFFDF9;
+  border: 1px solid var(--nt-linha);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+}
+
+.nt-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 36px -24px rgba(30, 18, 13, 0.36);
+}
+
+.nt-card__media {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: var(--nt-papel-2);
+  aspect-ratio: 1;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+div.nt-card__media { cursor: default; }
+
+.nt-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+}
+
+.nt-card:hover .nt-card__media img { transform: scale(1.04); }
+.nt-card__media.is-macro img { transform: scale(1.07); }
+
+.nt-card__loupe {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  background: rgba(255, 253, 249, 0.94);
+  color: var(--nt-tinta);
+  font: 700 0.78rem/1 var(--font-body);
+  border: 1px solid rgba(30, 18, 13, 0.12);
+}
+
+.nt-card__media.is-macro .nt-card__loupe::after { content: " · voltar"; }
+
+.nt-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 20px;
+}
+
+.nt-card__kicker {
+  margin: 0 0 6px;
+  font: 700 0.78rem/1.2 var(--font-body);
+  color: var(--nt-carmim);
+}
+
+.nt-card h3 {
+  font: 700 1.32rem/1.18 var(--font-display);
+  margin: 0 0 8px;
+  color: var(--nt-tinta);
+}
+
+.nt-card__desc {
+  margin: 0 0 18px;
+  font-size: 0.93rem;
+  line-height: 1.58;
+  color: var(--nt-suave);
+  flex: 1;
+}
+
+.nt-card__price {
+  display: grid;
+  gap: 2px;
+  margin: 0 0 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.nt-card__price strong {
+  font: 800 1.32rem/1.15 var(--font-body);
+  color: var(--nt-tinta);
+}
+
+.nt-card__price span {
+  font-size: 0.84rem;
+  color: var(--nt-suave);
+}
+
+/* 6. FAQ */
+.nt-faq {
+  padding: clamp(44px, 6.5vw, 84px) 0;
+  background: var(--nt-papel-2);
+  border-top: 1px solid var(--nt-linha);
+}
+
+.nt-faq__wrap { max-width: 760px; }
+
+.nt-faq details {
+  border-bottom: 1px solid var(--nt-linha);
+  padding: 4px 0;
+}
+
+.nt-faq summary {
+  cursor: pointer;
+  padding: 16px 32px 16px 0;
+  font: 700 1.06rem/1.35 var(--font-display);
+  list-style: none;
+  position: relative;
+  color: var(--nt-tinta);
+}
+
+.nt-faq summary::-webkit-details-marker { display: none; }
+
+.nt-faq summary::after {
+  content: "+";
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  font: 400 1.5rem/1 var(--font-body);
+  color: var(--nt-carmim);
+  transition: transform 0.2s ease;
+}
+
+.nt-faq details[open] summary::after {
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.nt-faq details p {
+  margin: 0 0 16px;
+  color: var(--nt-suave);
+  line-height: 1.65;
+}
+
+/* 7. Fechamento cinematográfico */
+.nt-closing {
+  position: relative;
+  min-height: 64vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  overflow: hidden;
+  color: #FFFDF9;
+  background: var(--nt-escuro);
+}
+
+.nt-closing__bg {
+  position: absolute;
+  inset: 0;
+}
+
+.nt-closing__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.nt-closing__bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(30, 18, 13, 0.82), rgba(30, 18, 13, 0.56));
+}
+
+.nt-closing__content {
+  position: relative;
+  padding: 64px 24px;
+  max-width: 760px;
+}
+
+.nt-closing__content p {
+  margin: 0 auto 24px;
+  max-width: 56ch;
+  font-size: 1.02rem;
+  color: rgba(255, 253, 249, 0.88);
+}
+
+.nt-closing__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.nt-btn--light-outline {
+  background: rgba(255, 253, 249, 0.12);
+  color: #FFFDF9;
+  border-color: rgba(255, 253, 249, 0.65);
+}
+
+.nt-btn--light-outline:hover {
+  background: #FFFDF9;
+  color: var(--nt-tinta);
+}
+
+/* Animação de entrada suave (compositor-only) */
+.js [data-nt-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.js [data-nt-reveal].is-visto {
+  opacity: 1;
+  transform: none;
+}
+
+/* Barra fixa mobile (respeitando teto <= 15% da viewport) */
+.nt-buybar { display: none; }
+
+@media (max-width: 980px) {
+  .nt-shop .product__grid { grid-template-columns: 1fr; }
+  .nt-shop .gallery { position: static; }
+  .nt-desires__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 24px; }
+  .nt-desire:nth-child(3) { border-left: 0; padding-left: 0; }
+  .nt-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 767px) {
+  .nt-picker-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .nt-desires__grid { grid-template-columns: 1fr; row-gap: 0; }
+  .nt-desire {
+    border-left: 0;
+    border-top: 1px solid var(--nt-linha);
+    padding: 16px 0;
+  }
+  .nt-desire:first-child { border-top: 0; padding-top: 0; }
+  .nt-ritual__grid,
+  .nt-cesta__grid,
+  .nt-tasting__grid { grid-template-columns: 1fr; gap: 22px; }
+  .nt-cards { grid-template-columns: 1fr; gap: 18px; }
+  .nt-macro { height: 185vh; }
+  .nt-macro__stage {
+    height: 100svh;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+  .nt-macro__copy { padding: 76px 18px 16px; }
+  .nt-macro__copy p { font-size: 0.94rem; margin-bottom: 10px; }
+  .nt-pin > span { font-size: 0.74rem; padding: 5px 8px; }
+  .nt-pin--desktop-only { display: none; }
+  .nt-duo-hint { flex-direction: column; align-items: stretch; }
+  body.nt { padding-bottom: 72px; }
+  .nt-buybar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 45;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(255, 253, 249, 0.97);
+    border-top: 1px solid var(--nt-linha);
+    box-shadow: 0 -8px 24px rgba(30, 18, 13, 0.08);
+    transform: translateY(110%);
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .nt-buybar.is-visible { transform: none; }
+  .nt-buybar__info {
+    display: grid;
+    min-width: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .nt-buybar__info strong {
+    font: 700 0.94rem/1.2 var(--font-display);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .nt-buybar__info span {
+    font-size: 0.78rem;
+    color: var(--nt-suave);
+  }
+  .nt-buybar .nt-btn {
+    min-height: 44px;
+    padding: 0 18px;
+    font-size: 0.88rem;
+    flex-shrink: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-nt-reveal] { opacity: 1; transform: none; transition: none; }
+  .nt-macro { height: auto; }
+  .nt-macro__stage { position: relative; height: 86vh; }
+  .nt-macro__lens { transform: translate(-50%, -50%) !important; }
+  .nt-ritual__media img { transform: none !important; }
+  .nt-pin { opacity: 1; }
+}

@@ -1,0 +1,19 @@
+{
+  "crons": [
+    {
+      "path": "/api/rastreio/atualizar",
+      "schedule": "0 * * * *"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/lacre/social-x7k2/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    }
+  ]
+}
