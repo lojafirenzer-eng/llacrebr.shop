@@ -159,13 +159,13 @@ describe("mobile CRO storefront & lean cart drawer", () => {
     expect(html).toContain("5x");
     expect(html).not.toContain("PRIMEIRA15");
     expect(html).toContain("Mesmo preço no Pix e no cartão");
-    expect(html).toContain("Lacrê Presentes e Confeitaria Ltda.");
-    expect(html).toContain("00.000.000/0001-00");
+    expect(html).toContain("LACRE. LACRE DISTRIBUIDORA");
+    expect(html).toContain("35.556.099/0001-97");
     expect(html).toContain("vendas@lacrebr.shop");
     expect(html).toContain("contato@lacrebr.shop");
-    expect(html).toContain("(11) 99999-0000");
-    expect(html).toContain("(11) 3000-0000");
-    expect(html).toContain("São Paulo – SP · Atendimento exclusivo on-line");
+    expect(html).toContain("(11) 4817-0680");
+    expect(html).toContain("Estrada Tenente Marques, 4113");
+    expect(html).toContain("Santana de Parnaíba – SP");
     expect(html).toContain('class="buybar is-visible"');
     expect(html).not.toContain("data-cookie");
     expect(html).not.toContain("No momento, aceitamos Pix");

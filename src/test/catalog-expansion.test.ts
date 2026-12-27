@@ -148,13 +148,13 @@ describe("Lacrê 10-product catalog expansion (pré-lançamento suspenso até fi
     expect(garantiaHtml.toLowerCase()).not.toContain("lacrado");
     expect(garantiaHtml.toLowerCase()).toContain("art. 49");
     expect(garantiaHtml).toContain("vendas@lacrebr.shop");
-    expect(garantiaHtml).toContain("00.000.000/0001-00");
+    expect(garantiaHtml).toContain("35.556.099/0001-97");
 
     const privacidadeHtml = fs.readFileSync(path.join(siteDir, "politica-de-privacidade.html"), "utf8");
     expect(privacidadeHtml).toContain("privacidade@lacrebr.shop");
-    expect(privacidadeHtml).toContain("Lacrê Presentes e Confeitaria Ltda.");
-    expect(privacidadeHtml).toContain("00.000.000/0001-00");
-    expect(privacidadeHtml).toContain("São Paulo – SP · Atendimento exclusivo on-line");
+    expect(privacidadeHtml).toContain("LACRE. LACRE DISTRIBUIDORA");
+    expect(privacidadeHtml).toContain("35.556.099/0001-97");
+    expect(privacidadeHtml).toContain("Santana de Parnaíba – SP");
 
     const produtoRoute = fs.readFileSync(path.resolve(process.cwd(), "src/routes/produto.$slug.tsx"), "utf8");
     expect(produtoRoute).not.toContain("STORE_REVIEWS");

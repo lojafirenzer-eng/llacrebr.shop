@@ -221,6 +221,30 @@ function CheckoutPage() {
       })),
     };
     trackTikTokBrowser("InitiateCheckout", eventId, properties);
+    try {
+      const xCheckoutId = (X_EVENTS as { checkout?: string }).checkout || "";
+      const twq = (window as unknown as { twq?: (...a: unknown[]) => void }).twq;
+      if (xCheckoutId && typeof twq === "function") {
+        twq("event", xCheckoutId, {
+          ...(s.total > 0 ? { value: Math.round(s.total * 100) / 100, currency: "BRL" } : {}),
+          ...(s.lines.length
+            ? {
+                contents: s.lines.map((l) => ({
+                  content_type: "product",
+                  content_id: l.id,
+                  content_name: `Lacrê (${l.kit.title} · ${l.kit.dose})`,
+                  content_price: Math.round(l.kit.price * 100) / 100,
+                  num_items: l.qty,
+                  content_group_id: "lacre",
+                })),
+              }
+            : {}),
+          conversion_id: `co-${eventId}`,
+        });
+      }
+    } catch {
+      /* tracking must never interrupt checkout */
+    }
     void fetch("/api/public/tiktok-checkout", {
       method: "POST",
       headers: { "content-type": "application/json" },
@@ -237,7 +261,7 @@ function CheckoutPage() {
     }).catch(() => { /* tracking must never interrupt checkout */ });
   }, [cart, shippingMethod]);
 
-  // X "Adição de informações de pagamento" (tw-ro9yz-roctv): uma vez por visita ao checkout, só quando o cliente
+  // X "Adição de informações de pagamento" (tw-roilv-roimr): uma vez por visita ao checkout, só quando o cliente
   // realmente preencheu o pagamento (cartão completo e válido, ou clique para gerar o Pix).
   const xPaymentInfoFired = useRef(false);
   const fireXPaymentInfo = useCallback(

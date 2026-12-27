@@ -3,6 +3,7 @@
 // Never creates a second cart or duplicates checkout/payment state.
 
 import { findKit, normalizeCoupon, PRODUCT_NAME } from "../../cart/cart-core.js";
+import { X_EVENTS } from "/x/x-core.js";
 
 const STORAGE_KEY = "ps-cart-v1";
 const GIFT_NOTE_KEY = "lacre-gift-note-v1";
@@ -89,8 +90,8 @@ export function addBundleToCart(entries) {
       if (ttq && typeof ttq.track === "function") {
         ttq.track("AddToCart", { contents, value: rounded, currency: "BRL" }, { event_id: eventId });
       }
-      if (typeof window.twq === "function") {
-        window.twq("event", "tw-ro9yz-rocts", {
+      if (X_EVENTS?.addToCart && typeof window.twq === "function") {
+        window.twq("event", X_EVENTS.addToCart, {
           value: rounded,
           currency: "BRL",
           contents: xContents,

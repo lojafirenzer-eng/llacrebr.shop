@@ -9,7 +9,7 @@ const CONTENT = {
   "seja-um-revendedor": ["Seja um revendedor | Lacrê", "Conheça as informações para revender Lacrê na sua loja."],
   "seja-uma-influencer": ["Seja uma influencer | Lacrê", "Conheça as oportunidades para criar conteúdo com os produtos Lacrê."],
   "termos-e-condicoes": ["Termos de Uso | Lacrê", "Termos de uso do site e condições de compra na loja Lacrê."],
-  sobre: ["Sobre Nós | Lacrê", "Conheça a Lacrê, marca de morango liofilizado com chocolate da Lacrê Presentes e Confeitaria Ltda."],
+  sobre: ["Sobre Nós | Lacrê", "Conheça a Lacrê, marca de morango liofilizado com chocolate da LACRE. LACRE DISTRIBUIDORA."],
   contato: ["Contato | Lacrê", "Canais oficiais de atendimento da Lacrê: e-mail, WhatsApp, telefone e endereço."],
   "como-funciona": ["Como Funciona | Lacrê", "Como é feito o Lacrê e como funcionam pagamento, envio, rastreio e devolução."],
   "aviso-legal": ["Aviso Legal | Lacrê", "Aviso legal do site lacrebr.shop: responsável, uso do conteúdo e legislação aplicável."],

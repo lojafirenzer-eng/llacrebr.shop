@@ -257,6 +257,15 @@ p { margin: 0 0 var(--sp-4); }
 .footer__paybar { border-top: 1px solid rgba(251, 249, 245, .14); margin-top: var(--sp-6); padding-top: var(--sp-4); display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; flex-wrap: wrap; }
 .footer__badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .footer__badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 6px; border: 1px solid rgba(251, 249, 245, .18); background: rgba(251, 249, 245, .07); color: #FBF9F5; font-size: var(--fs-xs); font-weight: 600; }
+.footer__fiscal { border-top: 1px solid rgba(251, 249, 245, .14); margin-top: var(--sp-5); padding-top: var(--sp-4); font-size: 0.72rem; line-height: 1.55; color: rgba(251, 249, 245, .74); }
+.footer__fiscal h4 { color: #C9A86A; font-size: 0.7rem; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 12px; }
+.footer__fiscal-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.footer__fiscal-grid p { margin: 0; }
+.footer__fiscal-grid strong { color: #FBF9F5; display: block; margin-bottom: 4px; font-weight: 700; }
+.footer__fiscal a { color: rgba(251, 249, 245, .86); text-decoration: underline; }
+.footer__fiscal a:hover { color: #FBF9F5; }
+@media (max-width: 900px) { .footer__fiscal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .footer__fiscal-grid { grid-template-columns: 1fr; } }
 .footer__bottom { border-top: 1px solid rgba(251, 249, 245, .14); margin-top: var(--sp-4); padding-top: var(--sp-4); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: rgba(251, 249, 245, .62); font-size: var(--fs-xs); }
 
 /* Sticky mobile buy bar */

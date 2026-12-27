@@ -1,16 +1,20 @@
 // X (Twitter) ads settings shared by the browser pixel (x-pixel.js), the cart drawer, the checkout and the server
 // (src/lib/x-conversions.ts). Event IDs are public (they also appear in the browser pixel calls).
-// Pixel oficial Lacrê: ro9yz.
-export const X_PIXEL_ID = "ro9yz";
+// Pixel oficial Lacrê: roilv.
+export const X_PIXEL_ID = "roilv";
 export const X_EVENTS = {
-  siteVisit: "", // "Site visits": every page view
-  landingPageView: "", // "Landing page views": first page of each visit
-  // Compra / conversão principal (navegador + Conversion API no servidor, mesmo conversion_id)
-  purchase: "tw-ro9yz-roctr",
+  siteVisit: "", // "Site visits": coberto pelo twq('config', 'roilv')
+  landingPageView: "", // "Landing page views": coberto pelo pixel base
+  contentView: "", // "Content view": opcional
   // Add to Cart (dispara quando o cliente adiciona qualquer produto ou kit ao carrinho)
-  addToCart: "tw-ro9yz-rocts",
+  addToCart: "tw-roilv-roimp",
+  // Initiate Checkout (dispara uma vez ao entrar no /checkout com itens no carrinho)
+  checkout: "tw-roilv-roimt",
   // Add Payment Info (dispara quando o cliente preenche cartão válido ou clica para gerar o Pix no checkout)
-  addPaymentInfo: "tw-ro9yz-roctv",
+  addPaymentInfo: "tw-roilv-roimr",
+  // Compra / conversão principal (navegador + Conversion API no servidor, mesmo conversion_id)
+  purchase: "tw-roilv-roims",
+  lead: "",
 };
 // Version of the checkout notice the customer agreed to before email/phone are shared for matching.
 export const X_MATCH_NOTICE = "checkout-x-match-v1";

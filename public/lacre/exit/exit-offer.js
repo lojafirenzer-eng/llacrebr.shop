@@ -147,7 +147,7 @@
       if (typeof window.twq === "function") {
         var exitConvId = "atc-exit-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
         var totalQty = items.reduce(function (acc, it) { return acc + (Number(it.qty) || 1); }, 0);
-        window.twq("event", "tw-ro9yz-rocts", {
+        window.twq("event", "tw-roilv-roimp", {
           value: Math.round(discountedPrice * totalQty * 100) / 100,
           currency: "BRL",
           contents: items.map(function (it) {

@@ -25,6 +25,7 @@ import {
 } from "@/lib/kit-ugc-config";
 import { formatBRL, loadCart, summarize } from "@/lib/cart";
 import { COMPANY_INFO } from "@/lib/company";
+import { FooterFiscalInfo } from "@/components/store/FooterFiscalInfo";
 import { absUrl } from "@/lib/site-url";
 
 export const Route = createFileRoute("/kit-ugc")({
@@ -980,7 +981,9 @@ function KitUgcPage() {
             </div>
           </div>
 
-          <div className="mt-10 flex flex-col gap-2 border-t border-[#FBF9F5]/15 pt-6 text-xs text-[#FBF9F5]/65 sm:flex-row sm:items-center sm:justify-between">
+          <FooterFiscalInfo />
+
+          <div className="mt-6 flex flex-col gap-2 border-t border-[#FBF9F5]/15 pt-5 text-xs text-[#FBF9F5]/65 sm:flex-row sm:items-center sm:justify-between">
             <span>
               © 2026 Lacrê. Todos os direitos reservados · {COMPANY_INFO.legalName} · CNPJ{" "}
               {COMPANY_INFO.cnpjFormatted.replace(/^CNPJ:?\s*/, "")}.

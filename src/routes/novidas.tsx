@@ -22,6 +22,7 @@ import {
 } from "@/lib/novidas";
 import { BRAND_TRANSPARENCY_PILLARS } from "@/lib/catalog";
 import { COMPANY_INFO } from "@/lib/company";
+import { FooterFiscalInfo } from "@/components/store/FooterFiscalInfo";
 import {
   DISPATCH_ORIGIN,
   MAX_INSTALLMENTS,
@@ -1309,7 +1310,8 @@ function NovidasFunnelPage() {
               </p>
             </div>
           </div>
-          <div className="mt-7 flex flex-col gap-2 border-t border-[#FBF9F5]/15 pt-5 text-xs text-[#FBF9F5]/65 sm:flex-row sm:items-center sm:justify-between">
+          <FooterFiscalInfo />
+          <div className="mt-6 flex flex-col gap-2 border-t border-[#FBF9F5]/15 pt-5 text-xs text-[#FBF9F5]/65 sm:flex-row sm:items-center sm:justify-between">
             <span>
               © 2026 {COMPANY_INFO.brandName} | {COMPANY_INFO.legalName} - {COMPANY_INFO.cnpjFormatted} | Todos os direitos reservados
             </span>
