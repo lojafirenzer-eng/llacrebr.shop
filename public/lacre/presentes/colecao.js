@@ -5,7 +5,8 @@
   if (!CAIXAS.length) return;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var atual = CAIXAS[0];
+  var DEFAULT_ID = "presente-noite-real";
+  var atual = CAIXAS.filter(function (x) { return x.id === DEFAULT_ID; })[0] || CAIXAS[0];
   var qtd = 1;
   var MAX = 10;
 
@@ -78,9 +79,13 @@
     try { if (window.va) window.va("event", { name: "colecao_comprar", data: { produto: id, quantidade: n } }); } catch (e2) {}
   }
 
-  // Abre já na caixa do link (ex.: /colecao-presentes#bau-dourado)
+  // Abre já na caixa do link (ex.: /colecao-presentes#bau-dourado); sem hash, pré-seleciona Noite Real
   var hash = (location.hash || "").replace("#", "");
-  if (hash && hash !== "colecao") escolher("presente-" + hash);
+  if (hash && hash !== "colecao") {
+    escolher("presente-" + hash);
+  } else {
+    try { history.replaceState(null, "", "#" + DEFAULT_ID.replace("presente-", "")); } catch (e) {}
+  }
 
   // Barra fixa aparece quando o botão de compra sai da tela
   var barra = $("[data-cp-barra]");

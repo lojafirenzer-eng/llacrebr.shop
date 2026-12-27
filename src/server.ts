@@ -11,6 +11,7 @@ import { handleCatalogoNatal } from "./lib/catalogo-natal";
 import { handleCatalogoAmor } from "./lib/catalogo-amor";
 import { handleCatalogoPanetones } from "./lib/catalogo-panetones";
 import { handleCatalogoMorangos } from "./lib/catalogo-morangos";
+import { handleCatalogoPresentesX } from "./lib/catalogo-presentes-x";
 import { bindRuntimeEnv } from "./lib/recovery/edge-crypto";
 
 type ServerEntry = {
@@ -81,6 +82,9 @@ export default {
       }
       if ((request.method === "GET" || request.method === "HEAD") && new URL(request.url).pathname === "/api/public/catalogo-morangos.csv") {
         return handleCatalogoMorangos();
+      }
+      if ((request.method === "GET" || request.method === "HEAD") && new URL(request.url).pathname === "/api/public/catalogo-presentes-x.csv") {
+        return handleCatalogoPresentesX();
       }
       if (request.method === "POST" && new URL(request.url).pathname === "/api/chat-conversao") {
         return await handleChatConversao(request);
