@@ -159,12 +159,12 @@ export const CATALOG_PRODUCTS = [
 
 // Coleção Atelier & Kit UGC (/kit-ugc): Cesta Branca Atelier (principal) + 5 complementos gourmet.
 export const UGC_COLLECTION_PRODUCTS = [
-  natalGift("ugc-cesta-branca-atelier", "Cesta Branca Atelier — Bombons & Morangos Lacrê", "cesta branca minimalista com seleção de bombons finos e Lacrê", 149.9, "/lacre/presentes/carta-secreta-macro.webp"),
+  natalGift("ugc-cesta-branca-atelier", "Cesta Branca Atelier — Bombons & Morangos Lacrê", "cesta branca minimalista com seleção de bombons finos e Lacrê", 149.9, "/lacre/presentes/carta-secreta-macro.webp?v=2"),
   natalGift("ugc-caixa-ouro-3-sabores", "Caixa Ouro Lacrê — Degustação 3 Sabores", "caixa ouro com degustação de 3 sabores Lacrê", 107.67, "/lacre/presentes/bau-dourado-macro.webp"),
   natalGift("ugc-palha-ouro-chocolate", "Palha Ouro de Chocolate (Edição Boutique)", "edição boutique com acabamento brilhante em ouro", 39.9, "/lacre/presentes/lingote-macro.webp"),
   natalGift("ugc-giant-camafeu-artesanal", "Giant Camafeu Artesanal", "camafeu artesanal de confeitaria fina com nozes", 24.9, "/lacre/presentes/tronco-nozes-macro.webp"),
-  natalGift("ugc-mini-bolo-orquidea", "Mini Bolo com Orquídea", "mini bolo boutique com orquídea de açúcar e laço dourado", 69.9, "/lacre/presentes/orquidea.webp"),
-  natalGift("ugc-amanteigado-coracao", "Amanteigado de Coração (Lata Presente)", "biscoitos amanteigados de coração em embalagem presente", 34.9, "/lacre/presentes/coracao.webp"),
+  natalGift("ugc-mini-bolo-orquidea", "Mini Bolo com Orquídea", "mini bolo boutique com orquídea de açúcar e laço dourado", 69.9, "/lacre/presentes/orquidea.webp?v=2"),
+  natalGift("ugc-amanteigado-coracao", "Amanteigado de Coração (Lata Presente)", "biscoitos amanteigados de coração em embalagem presente", 34.9, "/lacre/presentes/coracao.webp?v=2"),
 ];
 
 export function findKit(idOrOption) {
