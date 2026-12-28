@@ -12,6 +12,7 @@ import { handleCatalogoAmor } from "./lib/catalogo-amor";
 import { handleCatalogoPanetones } from "./lib/catalogo-panetones";
 import { handleCatalogoMorangos } from "./lib/catalogo-morangos";
 import { handleCatalogoPresentesX } from "./lib/catalogo-presentes-x";
+import { handleCatalogoShopify } from "./lib/catalogo-shopify";
 import { bindRuntimeEnv } from "./lib/recovery/edge-crypto";
 
 type ServerEntry = {
@@ -85,6 +86,9 @@ export default {
       }
       if ((request.method === "GET" || request.method === "HEAD") && new URL(request.url).pathname === "/api/public/catalogo-presentes-x.csv") {
         return handleCatalogoPresentesX();
+      }
+      if ((request.method === "GET" || request.method === "HEAD") && new URL(request.url).pathname === "/api/public/catalogo-shopify.csv") {
+        return handleCatalogoShopify();
       }
       if (request.method === "POST" && new URL(request.url).pathname === "/api/chat-conversao") {
         return await handleChatConversao(request);
